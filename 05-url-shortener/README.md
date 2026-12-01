@@ -97,6 +97,9 @@ Part 2 is the one to show your team. With sequential codes, an attacker who sees
 3. "How do you stop people from guessing private links?" Use random codes long enough that the space is mostly empty, plus rate limiting on misses (chapter 01). Sequential codes can't be made safe without scrambling.
 4. "The redirect service gets 100x the traffic of the shorten service. What do you do?" Scale them separately. Reads go through caches and read replicas; writes go to a smaller, consistent path.
 5. "301 or 302?" 302 if you need analytics or the ability to disable links; 301 if you want browsers to skip you on repeat visits.
+6. "Estimate the storage for 100 million new links a month, kept for 5 years." That is 6 billion links. With roughly 500 bytes per link (a long URL averages around 100 bytes, plus the code, owner, timestamps and index overhead), it comes to about 3 TB. Say your assumptions out loud; the interviewer cares about the method more than the exact number.
+7. "One link gets a million clicks a minute. What do you do?" Make sure that traffic never reaches the database: an in-memory cache per redirect server, and a CDN in front that can cache the redirect for a short time. Analytics must not be a synchronous write per click. Record clicks as events on a queue (chapter 06) and process them separately.
+8. "How do you count clicks per link at that scale?" Not with `UPDATE links SET clicks = clicks + 1` per click: every click locks the same row, which serialises the hottest link. Emit click events, aggregate them in batches (say per link per minute), and write the totals. For "unique visitors", use an approximate counter such as HyperLogLog, which estimates distinct counts in a few kilobytes.
 
 ## Go further
 

@@ -100,6 +100,9 @@ What each part shows:
 3. "Sticky sessions: when and why?" Use them when a server keeps per-user state in memory, such as a WebSocket or an old-style session. The cost is uneven load and lost state when that server dies. Prefer stateless servers with shared session storage.
 4. "Your health check endpoint returns 200, but users get errors. Why?" The check is too shallow; it proves the process is up, not that its database connection works. Make the check exercise critical dependencies, but carefully: if every backend checks the same database and it blips, every backend is marked down at once.
 5. "A backend just came back. Should it get its full share of traffic immediately?" Usually not. Its caches are cold. Ramp it up gradually (slow start), or least connections will do some of that naturally.
+6. "The load balancer is now a single point of failure. How do you fix that?" Run at least two. Either active-passive with a floating IP address that moves to the standby when the primary dies, or active-active, with several balancers behind DNS or a cloud load balancer. *Likely follow-up:* why is DNS-based failover slow? Clients and resolvers cache DNS answers for the record's TTL, and some ignore short TTLs.
+7. "A new backend joins. How does least connections treat it?" It has zero connections, so it wins *every* pick until its count catches up. A cold server with empty caches suddenly takes a burst of traffic, which is exactly when it is slowest. That is why balancers offer slow start, ramping a new server's weight up over a period of time.
+8. "What is the 'power of two random choices'?" Pick two backends at random and send the request to the one with fewer connections. It gets close to least-connections balance without scanning every backend. It also avoids a herd problem: when several balancers each see the same "least loaded" server, they all pick it at once, while random pairs spread the picks out.
 
 ## Go further
 

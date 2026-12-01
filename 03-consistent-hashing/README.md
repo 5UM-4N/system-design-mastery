@@ -106,6 +106,9 @@ Three things to notice:
 3. "How would you replicate each key 3 times?" Walk clockwise and take the first 3 *distinct* physical servers. In production, also make them distinct racks or availability zones.
 4. "Does consistent hashing fix hot keys?" No. It balances key counts, not traffic. Replicate the hot key, cache it closer to clients, or split it into sub-keys.
 5. "Why not use the language's built-in hash function?" It may be randomised per process (Python's is, for strings) or differ between languages and versions. Every client must compute the same number, so use a fixed, documented hash.
+6. "How do clients learn which servers are on the ring?" Either a coordination service (such as ZooKeeper or etcd) holds the member list and clients watch it for changes, nodes spread membership by gossip (chapter 15), or a routing proxy owns the ring so clients never need it. *Likely follow-up:* what happens while clients disagree? Some requests reach the wrong node. Design for it: the old owner forwards, or, for a cache, it is simply a miss.
+7. "How many virtual nodes should each server have?" Enough for acceptable balance, which you measure. The demo shows the busiest server at 1.17x its fair share with 100 virtual nodes and 1.04x with 1,000. More points cost memory on every client, make membership changes slower, and mean more state to share. Lookup time barely changes, since it grows with the logarithm of the number of points.
+8. "Keys are moving to a new node. What happens to reads and writes during the move?" For a cache, nothing special: moved keys are misses and refill. For a database, the new node must copy the range from the old owner while traffic continues. Typically the range is marked as moving, writes go to both owners or are forwarded, reads fall back to the old owner until the copy is verified, and only then does ownership switch.
 
 ## Go further
 

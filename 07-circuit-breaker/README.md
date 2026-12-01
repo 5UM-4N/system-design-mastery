@@ -100,6 +100,9 @@ Read it the way an on-call engineer would:
 3. "Your breaker never trips even though the dependency is clearly failing. Why?" The minimum-calls threshold is higher than your traffic in the window, 4xx responses are counted as successes, or the timeout is so long that failures arrive too late to matter.
 4. "Where do you put the breaker: client, sidecar, or the dependency itself?" On the caller's side: client library or a service mesh sidecar. The point is to protect the caller and shed load *before* it reaches the dependency.
 5. "How do breakers and retries interact?" Retries go inside the decision to call, with a budget. When the breaker is open, don't retry; return the fallback.
+6. "Count-based or time-based window: which, and when?" A count-based window (last 100 calls) can cover minutes of history when traffic is low, so it reacts to old news. A time-based window (the last 10 seconds) reflects the present but may hold only a handful of calls, which is why both kinds need a minimum number of calls before tripping.
+7. "You run 100 instances, each with its own breaker. The dependency fails and then recovers. What happens?" They tripped at about the same time, so with the same open duration they all half-open at the same moment and probe together: 100 instances times the trial calls each, all at once. Add random jitter to the open duration so the probes spread out.
+8. "How do you know the breaker and fallback actually work?" Inject faults on purpose: add latency or errors to the dependency in staging, or carefully in production, and check that the breaker opens, the fallback is served, and the alert fires. Unit-test the state machine with a fake clock, as this chapter does, so timing edge cases run in milliseconds.
 
 ## Go further
 
