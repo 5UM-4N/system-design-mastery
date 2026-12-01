@@ -132,14 +132,10 @@ Corrections, new chapters and translations are welcome. Read [CONTRIBUTING.md](C
 <table>
   <tr>
     <td align="center" width="160">
-      <a href="https://github.com/mannietech15"><img src="https://avatars.githubusercontent.com/u/221562541?v=4&s=200" width="100" alt="Manasseh's GitHub avatar"><br><b>Manasseh</b></a><br>
-      <sub>@mannietech15</sub><br>
-      <sub>Author and maintainer</sub>
+      <a href="https://github.com/mannietech15"><img src="https://avatars.githubusercontent.com/u/221562541?v=4&s=200" width="100" alt="Manasseh's GitHub avatar"><br><b>Manasseh</b></a>
     </td>
     <td align="center" width="160">
-      <a href="https://github.com/Codre01"><img src="https://avatars.githubusercontent.com/u/133000578?v=4&s=200" width="100" alt="Olaoye Paul Kolade's GitHub avatar"><br><b>Olaoye Paul Kolade</b></a><br>
-      <sub>@Codre01</sub><br>
-      <sub>Contributor</sub>
+      <a href="https://github.com/Codre01"><img src="https://avatars.githubusercontent.com/u/133000578?v=4&s=200" width="100" alt="Olaoye Paul Kolade's GitHub avatar"><br><b>Olaoye Paul Kolade</b></a>
     </td>
   </tr>
 </table>
