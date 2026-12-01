@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 430" width="900" height="430" role="img" aria-label="Five Raft logs. Entries 1 to 4 are stored on a majority and committed. A crashed old leader holds an uncommitted entry z=9 at index 4 that is replaced by the committed z=5. A bar chart shows 0 of 200 chaos runs unsafe with the vote rule and 190 of 200 without it.">
+<rect width="900" height="430" rx="12" fill="#0B0D10" stroke="#262B33" stroke-width="1.5"/>
+<g font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+<text x="40" y="42" font-size="20" font-weight="700" fill="#ECE8E1">One log, copied to a majority, never rewritten once committed</text>
+<text x="194" y="78" font-size="13" fill="#8B919B" text-anchor="middle">index 1</text>
+<text x="290" y="78" font-size="13" fill="#8B919B" text-anchor="middle">index 2</text>
+<text x="386" y="78" font-size="13" fill="#8B919B" text-anchor="middle">index 3</text>
+<text x="482" y="78" font-size="13" fill="#8B919B" text-anchor="middle">index 4</text>
+<text x="40" y="115" font-size="14" fill="#FFB224">n3 leader</text>
+<rect x="150" y="90" width="88" height="34" rx="5" fill="#151A21" stroke="#3DD6B5" stroke-width="1.8"/>
+<text x="194" y="112" font-size="14" fill="#ECE8E1" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">x=1 t1</text>
+<rect x="246" y="90" width="88" height="34" rx="5" fill="#151A21" stroke="#3DD6B5" stroke-width="1.8"/>
+<text x="290" y="112" font-size="14" fill="#ECE8E1" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">x=2 t1</text>
+<rect x="342" y="90" width="88" height="34" rx="5" fill="#151A21" stroke="#3DD6B5" stroke-width="1.8"/>
+<text x="386" y="112" font-size="14" fill="#ECE8E1" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">y=7 t1</text>
+<rect x="438" y="90" width="88" height="34" rx="5" fill="#151A21" stroke="#3DD6B5" stroke-width="1.8"/>
+<text x="482" y="112" font-size="14" fill="#ECE8E1" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">z=5 t2</text>
+<text x="40" y="159" font-size="14" fill="#ECE8E1">n0</text>
+<rect x="150" y="134" width="88" height="34" rx="5" fill="#151A21" stroke="#3DD6B5" stroke-width="1.8"/>
+<text x="194" y="156" font-size="14" fill="#ECE8E1" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">x=1 t1</text>
+<rect x="246" y="134" width="88" height="34" rx="5" fill="#151A21" stroke="#3DD6B5" stroke-width="1.8"/>
+<text x="290" y="156" font-size="14" fill="#ECE8E1" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">x=2 t1</text>
+<rect x="342" y="134" width="88" height="34" rx="5" fill="#151A21" stroke="#3DD6B5" stroke-width="1.8"/>
+<text x="386" y="156" font-size="14" fill="#ECE8E1" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">y=7 t1</text>
+<rect x="438" y="134" width="88" height="34" rx="5" fill="#151A21" stroke="#3DD6B5" stroke-width="1.8"/>
+<text x="482" y="156" font-size="14" fill="#ECE8E1" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">z=5 t2</text>
+<text x="40" y="203" font-size="14" fill="#ECE8E1">n1</text>
+<rect x="150" y="178" width="88" height="34" rx="5" fill="#151A21" stroke="#3DD6B5" stroke-width="1.8"/>
+<text x="194" y="200" font-size="14" fill="#ECE8E1" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">x=1 t1</text>
+<rect x="246" y="178" width="88" height="34" rx="5" fill="#151A21" stroke="#3DD6B5" stroke-width="1.8"/>
+<text x="290" y="200" font-size="14" fill="#ECE8E1" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">x=2 t1</text>
+<rect x="342" y="178" width="88" height="34" rx="5" fill="#151A21" stroke="#3DD6B5" stroke-width="1.8"/>
+<text x="386" y="200" font-size="14" fill="#ECE8E1" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">y=7 t1</text>
+<rect x="438" y="178" width="88" height="34" rx="5" fill="#151A21" stroke="#3DD6B5" stroke-width="1.8"/>
+<text x="482" y="200" font-size="14" fill="#ECE8E1" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">z=5 t2</text>
+<text x="40" y="247" font-size="14" fill="#ECE8E1">n2</text>
+<rect x="150" y="222" width="88" height="34" rx="5" fill="#151A21" stroke="#3DD6B5" stroke-width="1.8"/>
+<text x="194" y="244" font-size="14" fill="#ECE8E1" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">x=1 t1</text>
+<rect x="246" y="222" width="88" height="34" rx="5" fill="#151A21" stroke="#3DD6B5" stroke-width="1.8"/>
+<text x="290" y="244" font-size="14" fill="#ECE8E1" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">x=2 t1</text>
+<rect x="342" y="222" width="88" height="34" rx="5" fill="#151A21" stroke="#3DD6B5" stroke-width="1.8"/>
+<text x="386" y="244" font-size="14" fill="#ECE8E1" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">y=7 t1</text>
+<text x="444" y="244" font-size="13" fill="#8B919B">catching up</text>
+<text x="40" y="291" font-size="14" fill="#ECE8E1">n4 (restarted)</text>
+<rect x="150" y="266" width="88" height="34" rx="5" fill="#151A21" stroke="#3DD6B5" stroke-width="1.8"/>
+<text x="194" y="288" font-size="14" fill="#ECE8E1" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">x=1 t1</text>
+<rect x="246" y="266" width="88" height="34" rx="5" fill="#151A21" stroke="#3DD6B5" stroke-width="1.8"/>
+<text x="290" y="288" font-size="14" fill="#ECE8E1" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">x=2 t1</text>
+<rect x="342" y="266" width="88" height="34" rx="5" fill="#151A21" stroke="#3DD6B5" stroke-width="1.8"/>
+<text x="386" y="288" font-size="14" fill="#ECE8E1" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">y=7 t1</text>
+<rect x="438" y="266" width="88" height="34" rx="5" fill="#151A21" stroke="#FF5A4E" stroke-width="2"/>
+<text x="482" y="288" font-size="14" fill="#FF5A4E" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" text-decoration="line-through">z=9 t1</text>
+<text x="540" y="288" font-size="13" fill="#FF5A4E">never committed: replaced by z=5</text>
+<rect x="142" y="86" width="384" height="220" rx="8" fill="none" stroke="#3DD6B5" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="540" y="110" font-size="13" fill="#3DD6B5">committed: every entry is</text>
+<text x="540" y="128" font-size="13" fill="#3DD6B5">on at least 3 of 5 nodes</text>
+<text x="40" y="330" font-size="15" font-weight="700" fill="#ECE8E1">200 chaos runs: runs where two nodes applied different commands</text>
+<text x="40" y="365" font-size="13" fill="#ECE8E1">Raft vote rule (log must be current)</text>
+<rect x="330" y="352" width="3" height="18" rx="3" fill="#3DD6B5" opacity="0.85"/>
+<text x="340" y="366" font-size="14" font-weight="700" fill="#3DD6B5">0</text>
+<text x="40" y="401" font-size="13" fill="#ECE8E1">votes ignore the logs</text>
+<rect x="330" y="388" width="494" height="18" rx="3" fill="#FF5A4E" opacity="0.85"/>
+<text x="834" y="402" font-size="14" font-weight="700" fill="#FF5A4E">190</text>
+</g></svg>
