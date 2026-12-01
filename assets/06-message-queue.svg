@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" width="900" height="420" role="img" aria-label="Top: a producer publishes to a topic that copies each message into an email queue and a billing queue. Bottom: a message is visible, becomes in flight when received, is gone when acked, becomes visible again if the visibility timeout passes, and moves to a dead-letter queue after too many receives.">
+<defs><marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#FFB224"/></marker><marker id="mm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8B919B"/></marker><marker id="tm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3DD6B5"/></marker><marker id="cm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#FF5A4E"/></marker></defs>
+<rect width="900" height="420" rx="12" fill="#0B0D10" stroke="#262B33" stroke-width="1.5"/>
+<g font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+<text x="40" y="44" font-size="20" font-weight="700" fill="#ECE8E1">Fan-out, then at-least-once delivery</text>
+<rect x="40" y="90" width="120" height="50" rx="8" fill="#12151A" stroke="#ECE8E1" stroke-width="2"/>
+<text x="100.0" y="120.0" font-size="15" fill="#ECE8E1" text-anchor="middle">producer</text>
+<line x1="162" y1="115" x2="228" y2="115" stroke="#FFB224" stroke-width="2.2"  marker-end="url(#am)"/>
+<rect x="230" y="90" width="120" height="50" rx="8" fill="#12151A" stroke="#ECE8E1" stroke-width="2"/>
+<text x="290.0" y="114.0" font-size="15" fill="#ECE8E1" text-anchor="middle">topic</text>
+<text x="290.0" y="133.0" font-size="13" fill="#8B919B" text-anchor="middle">orders</text>
+<line x1="352" y1="108" x2="438" y2="80" stroke="#FFB224" stroke-width="2.2"  marker-end="url(#am)"/>
+<line x1="352" y1="122" x2="438" y2="150" stroke="#FFB224" stroke-width="2.2"  marker-end="url(#am)"/>
+<rect x="440" y="58" width="140" height="44" rx="8" fill="#12151A" stroke="#ECE8E1" stroke-width="2"/>
+<text x="510.0" y="85.0" font-size="15" fill="#ECE8E1" text-anchor="middle">email queue</text>
+<rect x="440" y="128" width="140" height="44" rx="8" fill="#12151A" stroke="#ECE8E1" stroke-width="2"/>
+<text x="510.0" y="155.0" font-size="15" fill="#ECE8E1" text-anchor="middle">billing queue</text>
+<line x1="582" y1="80" x2="648" y2="80" stroke="#8B919B" stroke-width="2.2"  marker-end="url(#mm)"/>
+<line x1="582" y1="150" x2="648" y2="150" stroke="#8B919B" stroke-width="2.2"  marker-end="url(#mm)"/>
+<rect x="650" y="58" width="170" height="44" rx="8" fill="#12151A" stroke="#8B919B" stroke-width="2"/>
+<text x="735.0" y="85.0" font-size="15" fill="#8B919B" text-anchor="middle">email workers</text>
+<rect x="650" y="128" width="170" height="44" rx="8" fill="#12151A" stroke="#8B919B" stroke-width="2"/>
+<text x="735.0" y="155.0" font-size="15" fill="#8B919B" text-anchor="middle">billing workers</text>
+<text x="650" y="196" font-size="13" fill="#8B919B">each queue: its own copy, its own pace</text>
+<line x1="40" y1="216" x2="860" y2="216" stroke="#262B33" stroke-width="1.5"/>
+<text x="40" y="244" font-size="15" font-weight="700" fill="#ECE8E1">One message in the billing queue</text>
+<rect x="60" y="300" width="140" height="56" rx="8" fill="#12151A" stroke="#ECE8E1" stroke-width="2"/>
+<text x="130.0" y="333.0" font-size="15" fill="#ECE8E1" text-anchor="middle">visible</text>
+<rect x="320" y="300" width="160" height="56" rx="8" fill="#12151A" stroke="#FFB224" stroke-width="2"/>
+<text x="400.0" y="327.0" font-size="15" fill="#FFB224" text-anchor="middle">in flight</text>
+<text x="400.0" y="346.0" font-size="13" fill="#8B919B" text-anchor="middle">hidden, has a receipt</text>
+<rect x="620" y="300" width="120" height="56" rx="8" fill="#12151A" stroke="#3DD6B5" stroke-width="2"/>
+<text x="680.0" y="333.0" font-size="15" fill="#3DD6B5" text-anchor="middle">gone</text>
+<rect x="40" y="378" width="180" height="36" rx="8" fill="#12151A" stroke="#FF5A4E" stroke-width="2"/>
+<text x="130.0" y="401.0" font-size="15" fill="#FF5A4E" text-anchor="middle">dead-letter queue</text>
+<line x1="202" y1="328" x2="316" y2="328" stroke="#FFB224" stroke-width="2.2" marker-end="url(#am)"/>
+<text x="259" y="348" font-size="13" fill="#FFB224" text-anchor="middle">receive</text>
+<line x1="482" y1="328" x2="616" y2="328" stroke="#3DD6B5" stroke-width="2.2" marker-end="url(#tm)"/>
+<text x="549" y="318" font-size="13" fill="#3DD6B5" text-anchor="middle">delete (ack)</text>
+<path d="M400,298 C400,258 130,258 130,296" fill="none" stroke="#8B919B" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#mm)"/>
+<text x="430" y="276" font-size="13" fill="#8B919B">timeout passed with no ack: visible again, receive count + 1</text>
+<line x1="130" y1="358" x2="130" y2="374" stroke="#FF5A4E" stroke-width="2.2" marker-end="url(#cm)"/>
+<text x="240" y="400" font-size="13" fill="#FF5A4E">after max receives: parked for a human to inspect</text>
+</g></svg>

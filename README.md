@@ -24,7 +24,7 @@ Each chapter folder has the same four files: `README.md` (the lesson), the imple
 | 03 | [Consistent Hashing](03-consistent-hashing/) | hash ring, virtual nodes | In review |
 | 04 | [Load Balancer](04-load-balancer/) | round robin, health checks | In review |
 | 05 | [URL Shortener](05-url-shortener/) | base62, caching | In review |
-| 06 | Message Queue | pub/sub, delivery guarantees | Planned |
+| 06 | [Message Queue](06-message-queue/) | pub/sub, delivery guarantees | In review |
 | 07 | Circuit Breaker | failure detection, half-open state | Planned |
 | 08 | Bloom Filter | bit array, false positives | Planned |
 | 09 | Distributed Lock | leases, fencing tokens | Planned |
