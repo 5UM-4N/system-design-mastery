@@ -20,7 +20,7 @@ Each chapter folder has the same four files: `README.md` (the lesson), the imple
 | # | Chapter | Concepts | Status |
 |---|---|---|---|
 | 01 | [Rate Limiter](01-rate-limiter/) | token bucket, sliding window | In review |
-| 02 | LRU Cache | eviction, O(1) design | Planned |
+| 02 | [LRU Cache](02-lru-cache/) | eviction, O(1) design | In review |
 | 03 | Consistent Hashing | hash ring, virtual nodes | Planned |
 | 04 | Load Balancer | round robin, health checks | Planned |
 | 05 | URL Shortener | base62, caching | Planned |
