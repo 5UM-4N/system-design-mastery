@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 430" width="900" height="430" role="img" aria-label="Left: where a write goes in cache-aside (database, then delete the cached copy), write-through (database and cache), and write-back (cache only, flushed later, lost on a crash). Right: a hot key expiring; naive caching sends about 41 reloads to the database, single-flight 1 load with 41 waiting requests, XFetch 1 load with 1 waiting request.">
+<defs><marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#FFB224"/></marker><marker id="tm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3DD6B5"/></marker><marker id="cm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#FF5A4E"/></marker><marker id="mm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8B919B"/></marker></defs>
+<rect width="900" height="430" rx="12" fill="#0B0D10" stroke="#262B33" stroke-width="1.5"/>
+<line x1="470" y1="30" x2="470" y2="400" stroke="#262B33" stroke-width="1.5"/>
+<g font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+<text x="40" y="44" font-size="18" font-weight="700" fill="#ECE8E1">Where does a write go?</text>
+<text x="500" y="44" font-size="18" font-weight="700" fill="#ECE8E1">A hot key expires (200 req/s)</text>
+<text x="40" y="80" font-size="14" font-weight="700" fill="#3DD6B5">cache-aside</text>
+<rect x="40" y="92" width="70" height="34" rx="7" fill="#151A21" stroke="#ECE8E1" stroke-width="1.8"/>
+<text x="75.0" y="114.0" font-size="13" fill="#ECE8E1" text-anchor="middle">write</text>
+<rect x="180" y="92" width="80" height="34" rx="7" fill="#151A21" stroke="#ECE8E1" stroke-width="1.8"/>
+<text x="220.0" y="114.0" font-size="13" fill="#ECE8E1" text-anchor="middle">cache</text>
+<rect x="330" y="92" width="90" height="34" rx="7" fill="#151A21" stroke="#ECE8E1" stroke-width="1.8"/>
+<text x="375.0" y="114.0" font-size="13" fill="#ECE8E1" text-anchor="middle">database</text>
+<path d="M112,100 C 190,72 260,72 326,102" fill="none" stroke="#ECE8E1" stroke-width="2" marker-end="url(#mm)"/>
+<line x1="112" y1="116" x2="176" y2="116" stroke="#FF5A4E" stroke-width="2" stroke-dasharray="4 4" marker-end="url(#cm)"/>
+<text x="144" y="142" font-size="12" fill="#FF5A4E" text-anchor="middle">delete</text>
+<text x="40" y="158" font-size="12.5" fill="#8B919B">db write, then DELETE cached copy</text>
+<text x="40" y="190" font-size="14" font-weight="700" fill="#FFB224">write-through</text>
+<rect x="40" y="202" width="70" height="34" rx="7" fill="#151A21" stroke="#ECE8E1" stroke-width="1.8"/>
+<text x="75.0" y="224.0" font-size="13" fill="#ECE8E1" text-anchor="middle">write</text>
+<rect x="180" y="202" width="80" height="34" rx="7" fill="#151A21" stroke="#ECE8E1" stroke-width="1.8"/>
+<text x="220.0" y="224.0" font-size="13" fill="#ECE8E1" text-anchor="middle">cache</text>
+<rect x="330" y="202" width="90" height="34" rx="7" fill="#151A21" stroke="#ECE8E1" stroke-width="1.8"/>
+<text x="375.0" y="224.0" font-size="13" fill="#ECE8E1" text-anchor="middle">database</text>
+<path d="M112,210 C 190,182 260,182 326,212" fill="none" stroke="#ECE8E1" stroke-width="2" marker-end="url(#mm)"/>
+<line x1="112" y1="226" x2="176" y2="226" stroke="#FFB224" stroke-width="2"  marker-end="url(#am)"/>
+<text x="40" y="268" font-size="12.5" fill="#8B919B">db write AND cache write</text>
+<text x="40" y="300" font-size="14" font-weight="700" fill="#FF5A4E">write-back</text>
+<rect x="40" y="312" width="70" height="34" rx="7" fill="#151A21" stroke="#ECE8E1" stroke-width="1.8"/>
+<text x="75.0" y="334.0" font-size="13" fill="#ECE8E1" text-anchor="middle">write</text>
+<rect x="180" y="312" width="80" height="34" rx="7" fill="#151A21" stroke="#ECE8E1" stroke-width="1.8"/>
+<text x="220.0" y="334.0" font-size="13" fill="#ECE8E1" text-anchor="middle">cache</text>
+<rect x="330" y="312" width="90" height="34" rx="7" fill="#151A21" stroke="#ECE8E1" stroke-width="1.8"/>
+<text x="375.0" y="334.0" font-size="13" fill="#ECE8E1" text-anchor="middle">database</text>
+<line x1="112" y1="329" x2="176" y2="329" stroke="#FFB224" stroke-width="2"  marker-end="url(#am)"/>
+<line x1="262" y1="329" x2="326" y2="329" stroke="#8B919B" stroke-width="2" stroke-dasharray="4 4" marker-end="url(#mm)"/>
+<text x="294" y="362" font-size="12" fill="#8B919B" text-anchor="middle">later</text>
+<text x="40" y="378" font-size="12.5" fill="#8B919B">cache only; flushed to db later</text>
+<text x="40" y="396" font-size="12.5" fill="#FF5A4E">write-back: 26% fewer db writes, but 13 updates lost in the crash</text>
+<text x="500" y="76" font-size="13" fill="#8B919B">db loads (solid) and waiting requests (outline), 200-run average</text>
+<text x="500" y="110" font-size="14" font-weight="700" fill="#FF5A4E">naive</text>
+<rect x="500" y="120" width="244" height="20" rx="3" fill="#FF5A4E" opacity="0.85"/>
+<text x="754" y="135" font-size="13" fill="#ECE8E1">40.6 loads</text>
+<rect x="500" y="146" width="244" height="20" rx="3" fill="none" stroke="#FF5A4E" stroke-width="2"/>
+<text x="754" y="161" font-size="13" fill="#ECE8E1">40.6 waited</text>
+<text x="500" y="200" font-size="14" font-weight="700" fill="#FFB224">single-flight</text>
+<rect x="500" y="210" width="6" height="20" rx="3" fill="#FFB224" opacity="0.85"/>
+<text x="516" y="225" font-size="13" fill="#ECE8E1">1 load</text>
+<rect x="500" y="236" width="244" height="20" rx="3" fill="none" stroke="#FFB224" stroke-width="2"/>
+<text x="754" y="251" font-size="13" fill="#ECE8E1">40.6 waited</text>
+<text x="500" y="290" font-size="14" font-weight="700" fill="#3DD6B5">xfetch</text>
+<rect x="500" y="300" width="6" height="20" rx="3" fill="#3DD6B5" opacity="0.85"/>
+<text x="516" y="315" font-size="13" fill="#ECE8E1">1 load</text>
+<rect x="500" y="326" width="6" height="20" rx="3" fill="none" stroke="#3DD6B5" stroke-width="2"/>
+<text x="516" y="341" font-size="13" fill="#ECE8E1">1 waited</text>
+<text x="500" y="396" font-size="12.5" fill="#8B919B">XFetch refreshed about 0.84 s early, so the entry never expired.</text>
+</g></svg>

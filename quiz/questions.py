@@ -310,4 +310,18 @@ QUESTIONS: list[Q] = [
      ("It's a bug", "The one replica that acknowledged them died along with the primary",
       "Clocks were wrong", "The writes were too big"), 1,
      "Semi-sync means a confirmed write is on at least two machines, not that it's safe."),
+    ("20", "In cache-aside, what should a write do to the cached copy?",
+     ("Update it", "Delete it", "Leave it", "Double its TTL"), 1,
+     "Two writers updating the cache out of order can leave the older value; deleting avoids it."),
+    ("20", "A hot key gets 200 requests/s and takes 0.2 s to recompute. With no protection, "
+     "about how many requests recompute it when it expires?", ("1", "About 40", "200", "2,000"), 1,
+     "Roughly request rate x recompute time; the demo averaged about 41."),
+    ("20", "What's the risk of write-back caching?",
+     ("Low hit rate", "Writes not yet flushed are lost if the cache dies",
+      "Too many database writes", "Stale reads"), 1,
+     "It saved 26% of database writes in the demo, and lost 13 updates in a crash."),
+    ("20", "How does XFetch prevent stampedes?",
+     ("A lock per key", "Requests refresh the entry early with a probability that rises near "
+      "expiry", "A longer TTL", "Serving stale data forever"), 1,
+     "One request usually refreshes it before it expires, so almost nobody waits."),
 ]
