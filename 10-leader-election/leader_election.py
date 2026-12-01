@@ -1,0 +1,141 @@
+"""Leader election the way Raft does it: terms, randomized timeouts, majority votes.
+
+Many systems need exactly one node in charge (to order writes, assign work, own a lock). If it
+dies, the others must notice and agree on a replacement, without two nodes both believing
+they're in charge for long, and without a human.
+
+Reading order:
+    1. Role, Node  - each node's state: role, term, who it voted for, when it gives up waiting.
+    2. Cluster     - an in-memory network with partitions, and a `tick` that advances time.
+
+Terms used below:
+    term              - an election round number. It only goes up. A node that sees a higher
+                        term than its own knows its information is stale and steps down.
+    heartbeat         - "I'm still the leader", sent regularly to everyone.
+    election timeout  - how long a follower waits without a heartbeat before starting an
+                        election. Randomized per node, so they rarely all start at once.
+    majority          - more than half of ALL nodes (3 of 5), reachable or not. Two groups can
+                        never both have a majority, so two leaders can't win the same term.
+
+This chapter covers only the election. Replicating data through the leader is chapter 18.
+"""
+
+from __future__ import annotations
+
+import random
+from dataclasses import dataclass
+from enum import Enum
+
+
+class Role(Enum):
+    FOLLOWER = "follower"
+    CANDIDATE = "candidate"
+    LEADER = "leader"
+
+
+@dataclass
+class Node:
+    id: int
+    role: Role = Role.FOLLOWER
+    term: int = 0
+    voted_for: int | None = None
+    election_deadline: float = 0.0  # ms; when to give up on the leader
+    alive: bool = True
+
+
+class Cluster:
+    def __init__(self, size: int, rng: random.Random,
+                 timeout_ms: tuple[float, float] = (150, 300), heartbeat_ms: float = 50) -> None:
+        if size < 1:
+            raise ValueError(f"size must be >= 1, got {size}")
+        if not 0 < timeout_ms[0] <= timeout_ms[1] or heartbeat_ms >= timeout_ms[0]:
+            raise ValueError("need 0 < timeout_min <= timeout_max and heartbeat < timeout_min")
+        self.nodes = [Node(i) for i in range(size)]
+        self.now = 0.0
+        self._rng = rng
+        self._timeout_ms = timeout_ms
+        self._heartbeat_ms = heartbeat_ms
+        self._next_heartbeat = 0.0
+        self._group = {node.id: 0 for node in self.nodes}  # same number = can talk
+        for node in self.nodes:
+            self._reset_timer(node)
+
+    # ---- the network ----
+
+    def partition(self, *groups: set[int]) -> None:
+        for number, group in enumerate(groups):
+            for node_id in group:
+                self._group[node_id] = number
+
+    def heal(self) -> None:
+        self._group = {node.id: 0 for node in self.nodes}
+
+    def _reachable(self, a: Node, b: Node) -> bool:
+        return a.alive and b.alive and self._group[a.id] == self._group[b.id]
+
+    # ---- the protocol ----
+
+    def _reset_timer(self, node: Node) -> None:
+        node.election_deadline = self.now + self._rng.uniform(*self._timeout_ms)
+
+    def _see_term(self, node: Node, term: int) -> None:
+        # Seeing a higher term means our own information is stale: step down and follow.
+        if term > node.term:
+            node.term, node.role, node.voted_for = term, Role.FOLLOWER, None
+
+    def _send_heartbeats(self, leader: Node) -> None:
+        for other in self.nodes:
+            if other is leader or not self._reachable(leader, other):
+                continue
+            if other.term > leader.term:
+                self._see_term(leader, other.term)  # a newer leader exists: step down
+                return
+            self._see_term(other, leader.term)
+            other.role = Role.FOLLOWER
+            self._reset_timer(other)
+
+    def _request_votes(self, candidate: Node) -> None:
+        votes = 1  # it voted for itself
+        for other in self.nodes:
+            if other is candidate or not self._reachable(candidate, other):
+                continue
+            self._see_term(other, candidate.term)
+            # One vote per term, first come first served: that's what makes "majority" unique.
+            if other.term == candidate.term and other.voted_for in (None, candidate.id):
+                other.voted_for = candidate.id
+                self._reset_timer(other)
+                votes += 1
+        if candidate.role is Role.CANDIDATE and votes > len(self.nodes) // 2:
+            candidate.role = Role.LEADER
+            self._send_heartbeats(candidate)  # announce at once, before anyone else times out
+
+    def tick(self, step_ms: float = 10) -> None:
+        self.now += step_ms
+        if self.now >= self._next_heartbeat:
+            for leader in [n for n in self.nodes if n.alive and n.role is Role.LEADER]:
+                self._send_heartbeats(leader)
+            self._next_heartbeat = self.now + self._heartbeat_ms
+        # Everyone whose timer ran out becomes a candidate *at the same moment*, before any
+        # votes are counted. That's what lets identical timeouts cause split votes.
+        timed_out = [n for n in self.nodes
+                     if n.alive and n.role is not Role.LEADER and self.now >= n.election_deadline]
+        for node in timed_out:
+            node.term += 1
+            node.role, node.voted_for = Role.CANDIDATE, node.id
+            self._reset_timer(node)
+        for node in timed_out:
+            if node.role is Role.CANDIDATE:
+                self._request_votes(node)
+
+    def leaders(self) -> list[tuple[int, int]]:
+        """(node id, term) of every live node that currently believes it is leader."""
+        return [(n.id, n.term) for n in self.nodes if n.alive and n.role is Role.LEADER]
+
+    def run_until_leader(self, limit_ms: float) -> float | None:
+        """Tick until some live node is leader; the time taken, or None if limit_ms passes."""
+        start = self.now
+        while self.now - start < limit_ms:
+            self.tick()
+            if self.leaders():
+                return self.now - start
+        return None

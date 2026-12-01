@@ -28,7 +28,7 @@ Each chapter folder has the same four files: `README.md` (the lesson), the imple
 | 07 | [Circuit Breaker](07-circuit-breaker/) | failure detection, half-open state | In review |
 | 08 | [Bloom Filter](08-bloom-filter/) | bit array, false positives | In review |
 | 09 | [Distributed Lock](09-distributed-lock/) | leases, fencing tokens | In review |
-| 10 | Leader Election | heartbeats, term numbers | Planned |
+| 10 | [Leader Election](10-leader-election/) | heartbeats, term numbers | In review |
 | 11 | Write-Ahead Log | append-only log, crash recovery | Planned |
 | 12 | Database Sharding | range vs. hash partitioning | Planned |
 | 13 | Idempotency Keys & Retries | deduplication, exponential backoff | Planned |
