@@ -1,0 +1,65 @@
+# Mock Interview 2 · Design TinyURL
+
+> "Design a URL shortening service like TinyURL or bit.ly."
+
+## 1. Clarify (5 min)
+
+- **Core features?** *Shorten a URL; redirect a short URL. Optional: custom aliases, expiry, click analytics.*
+- **Scale?** *Assume 100 million new links a month, and 100 reads per write.*
+- **How long do links live?** *Assume 5 years.*
+- **Can codes be guessable?** *No: links may point to private documents.*
+
+## 2. Estimate (5 min)
+
+- **Writes:** 100 million / (30 × 86,400 s) ≈ **39 per second**.
+- **Reads:** 100 × that ≈ **3,860 per second**. Read-heavy: the design is mostly about the read path.
+- **Storage:** 100 million × 12 months × 5 years = 6 billion links. At about 500 bytes each (long URL, code, owner, timestamps, index overhead): **3 TB**.
+- **Code length:** 62⁶ is 56.8 billion and 62⁷ is 3.5 trillion. Seven base62 characters leave the space mostly empty even after 6 billion links, which matters for guessability.
+
+## 3. API and data (5 min)
+
+- `POST /links {url} -> {code}`
+- `GET /{code} -> 302 Found, Location: <long url>`
+- Table `links(code PRIMARY KEY, url, owner, created_at, expires_at)`.
+
+## 4. High-level design (10 min)
+
+```
+create:   client -> API -> code generator -> links store
+redirect: client -> CDN/edge -> redirect service -> cache (LRU) -> links store
+                                          |
+                                          +--> click events -> queue -> analytics
+```
+
+Two separate paths, scaled separately: the redirect path takes 100 times the traffic.
+
+## 5. Deep dives (15 min)
+
+**Generating codes.** ([chapter 05](../05-url-shortener/))
+A sequential counter gives the shortest codes, but they're enumerable: in the chapter 05 demo, an attacker who saw one code found all 999 other links by counting upward. Use random 7-character codes, with a uniqueness check enforced by a unique index. Know the collision maths: expected collisions grow with n²/2N, roughly 1,400 after 100 million links and 142,000 after 1 billion. That's rare, but the retry path must exist.
+
+**Caching the read path.** ([chapter 02](../02-lru-cache/))
+Popularity is skewed, so a small cache absorbs most reads. In the chapter 02 demo, a cache holding 1% of the keys served 21% of requests, and 20% of the keys served 69%. Put an LRU cache in front of the store, and let a CDN cache redirects for viral links.
+
+**301 or 302?**
+A 301 is "heuristically cacheable", so browsers may stop asking you, and you lose analytics and the ability to disable a link. Choose 302 if analytics or abuse takedowns matter.
+
+**Sharding the store.** ([chapter 12](../12-database-sharding/))
+Lookups are always by exact code, so hash-shard by code: writes spread evenly, and every lookup goes to one shard.
+
+**Abuse.**
+Allow only `http(s)` targets, rate-limit link creation per user ([chapter 01](../01-rate-limiter/)), and rate-limit failed lookups to slow down guessing.
+
+## 6. Follow-ups you'll get
+
+1. **"One link gets a million clicks a minute."** CDN plus per-server in-memory caching: the database should barely notice. Count clicks asynchronously through a queue, never as one row update per click.
+2. **"Same URL shortened twice: same code?"** Different codes are simpler and keep per-user analytics separate. Reusing codes needs a reverse index and leaks that someone else shortened it.
+3. **"Custom aliases?"** Same table, a uniqueness check, and a reserved-word list.
+4. **"Deleting a link?"** Delete from the store *and* evict the cache entry, or the link keeps working until it expires from the cache.
+
+## 7. Red flags interviewers notice
+
+- Auto-increment IDs with no mention of enumeration.
+- No estimate of the read/write ratio, so no reason given for caching.
+- A 301 redirect chosen without discussing analytics.
+- Counting clicks with a database row update per click.

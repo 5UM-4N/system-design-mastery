@@ -65,18 +65,20 @@ Then read that chapter's README.
 
 ## Ace the interview: classic prompts and the chapters that answer them
 
+Each prompt has a **full 45-minute mock interview** in [`interviews/`](interviews/): clarifying questions, estimates, API, architecture, deep dives that cite the chapter demos, follow-ups, and the red flags interviewers notice.
+
 | When the interviewer says... | Read | What you'll be able to discuss |
 |---|---|---|
-| "Design a rate limiter" | 01, 13, 04 | Token bucket vs. sliding window, Redis + Lua atomicity, global limits across regions, 429 + `Retry-After` |
-| "Design TinyURL" | 05, 02, 12, 01 | Base62, collision maths, enumeration attacks, 301 vs. 302, caching the read path, sharding the store |
-| "Design a distributed cache" | 02, 03, 15, 17 | Eviction, consistent hashing with virtual nodes, hot keys, membership by gossip, repairing replicas |
-| "Design a key-value store" (Dynamo, Cassandra) | 03, 08, 11, 15, 17, 18 | Partitioning, Bloom filters on the read path, durability, failure detection, anti-entropy, consensus |
-| "Design a payment system" | 13, 06, 14, 09 | Idempotency keys, at-least-once delivery, an event-sourced ledger, optimistic concurrency, fencing |
-| "Design a notification or email service" | 06, 13, 07 | Queues and fan-out, dead-letter queues, retries with jitter, breakers on flaky providers |
-| "Design nearby drivers" (Uber, Yelp) | 16, 12, 02 | Geohash cells and neighbours, sharding by region, caching hot areas, moving objects |
-| "Design a job scheduler" | 09, 10, 06 | Leases and fencing so a job runs once, electing the scheduler, queues for the work |
-| "Design a config or coordination service" | 10, 18, 09 | Terms and majorities, log replication, odd cluster sizes, leases built on consensus |
-| "Design a chat or messaging app" | 06, 04, 12, 13 | Per-conversation ordering, connection balancing, sharding by user, duplicate-safe delivery |
+| ["Design a rate limiter"](interviews/01-rate-limiter.md) | 01, 13, 04 | Token bucket vs. sliding window, Redis + Lua atomicity, global limits across regions, 429 + `Retry-After` |
+| ["Design TinyURL"](interviews/02-url-shortener.md) | 05, 02, 12, 01 | Base62, collision maths, enumeration attacks, 301 vs. 302, caching the read path, sharding the store |
+| ["Design a distributed cache"](interviews/03-distributed-cache.md) | 02, 03, 15, 17 | Eviction, consistent hashing with virtual nodes, hot keys, membership by gossip, repairing replicas |
+| ["Design a key-value store"](interviews/04-key-value-store.md) (Dynamo, Cassandra) | 03, 08, 11, 15, 17, 18 | Partitioning, Bloom filters on the read path, durability, failure detection, anti-entropy, consensus |
+| ["Design a payment system"](interviews/05-payment-system.md) | 13, 06, 14, 09 | Idempotency keys, at-least-once delivery, an event-sourced ledger, optimistic concurrency, fencing |
+| ["Design a notification or email service"](interviews/06-notification-service.md) | 06, 13, 07, 01 | Queues and fan-out, dead-letter queues, retries with jitter, breakers on flaky providers |
+| ["Design nearby drivers"](interviews/07-nearby-drivers.md) (Uber, Yelp) | 16, 12, 02 | Geohash cells and neighbours, sharding by region, caching hot areas, moving objects |
+| ["Design a job scheduler"](interviews/08-job-scheduler.md) | 09, 10, 06, 13 | Leases and fencing so a job runs once, electing the scheduler, queues for the work |
+| ["Design a config or coordination service"](interviews/09-coordination-service.md) | 10, 18, 09, 11 | Terms and majorities, log replication, odd cluster sizes, leases built on consensus |
+| ["Design a chat or messaging app"](interviews/10-chat-app.md) | 06, 04, 12, 13 | Per-conversation ordering, connection balancing, sharding by user, duplicate-safe delivery |
 
 ## What's inside every chapter
 
