@@ -174,7 +174,7 @@ scene.append(f'<text class="title" x="54" y="104" font-size="60" letter-spacing=
 scene.append(f'<rect x="58" y="124" width="96" height="5" fill="{AMBER}"/>')
 scene.append(f'<text x="58" y="166" font-size="23" fill="{TEXT}">'
              'Learn system design by running it.</text>')
-scene.append(f'<text x="58" y="198" font-size="16" fill="{MUTED}">18 runnable chapters / '
+scene.append(f'<text x="58" y="198" font-size="16" fill="{MUTED}">24 runnable chapters / '
              'standard library only / every number comes from a real run</text>')
 scene.append(f'<defs><pattern id="g" width="22" height="22" patternUnits="userSpaceOnUse">'
              f'<circle cx="11" cy="11" r="1.1" fill="{GRID}"/></pattern></defs>')

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 703 654" width="703" height="654" role="img" aria-label="Terminal running python demo.py">
+<style>text{font-family:ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace;font-size:13px;white-space:pre}.l{opacity:0}@media (prefers-reduced-motion:reduce){*{animation:none!important}.l{opacity:1}.t{display:none}}@keyframes type{0%{transform:translateX(0)}12.10%,100%{transform:translateX(126px)}}.t{animation:type 9.92s steps(16) infinite}@keyframes a0{0%,12.10%{opacity:0}12.60%,96.98%{opacity:1}100%{opacity:0}}.a0{animation:a0 9.92s linear infinite}@keyframes a1{0%,13.31%{opacity:0}13.81%,96.98%{opacity:1}100%{opacity:0}}.a1{animation:a1 9.92s linear infinite}@keyframes a2{0%,14.52%{opacity:0}15.02%,96.98%{opacity:1}100%{opacity:0}}.a2{animation:a2 9.92s linear infinite}@keyframes a3{0%,15.73%{opacity:0}16.23%,96.98%{opacity:1}100%{opacity:0}}.a3{animation:a3 9.92s linear infinite}@keyframes a4{0%,16.94%{opacity:0}17.44%,96.98%{opacity:1}100%{opacity:0}}.a4{animation:a4 9.92s linear infinite}@keyframes a5{0%,18.15%{opacity:0}18.65%,96.98%{opacity:1}100%{opacity:0}}.a5{animation:a5 9.92s linear infinite}@keyframes a6{0%,19.35%{opacity:0}19.86%,96.98%{opacity:1}100%{opacity:0}}.a6{animation:a6 9.92s linear infinite}@keyframes a7{0%,20.56%{opacity:0}21.07%,96.98%{opacity:1}100%{opacity:0}}.a7{animation:a7 9.92s linear infinite}@keyframes a8{0%,21.77%{opacity:0}22.28%,96.98%{opacity:1}100%{opacity:0}}.a8{animation:a8 9.92s linear infinite}@keyframes a9{0%,22.98%{opacity:0}23.49%,96.98%{opacity:1}100%{opacity:0}}.a9{animation:a9 9.92s linear infinite}@keyframes a10{0%,24.19%{opacity:0}24.70%,96.98%{opacity:1}100%{opacity:0}}.a10{animation:a10 9.92s linear infinite}@keyframes a11{0%,25.40%{opacity:0}25.91%,96.98%{opacity:1}100%{opacity:0}}.a11{animation:a11 9.92s linear infinite}@keyframes a12{0%,26.61%{opacity:0}27.12%,96.98%{opacity:1}100%{opacity:0}}.a12{animation:a12 9.92s linear infinite}@keyframes a13{0%,27.82%{opacity:0}28.33%,96.98%{opacity:1}100%{opacity:0}}.a13{animation:a13 9.92s linear infinite}@keyframes a14{0%,29.03%{opacity:0}29.54%,96.98%{opacity:1}100%{opacity:0}}.a14{animation:a14 9.92s linear infinite}@keyframes a15{0%,30.24%{opacity:0}30.75%,96.98%{opacity:1}100%{opacity:0}}.a15{animation:a15 9.92s linear infinite}@keyframes a16{0%,31.45%{opacity:0}31.96%,96.98%{opacity:1}100%{opacity:0}}.a16{animation:a16 9.92s linear infinite}@keyframes a17{0%,32.66%{opacity:0}33.17%,96.98%{opacity:1}100%{opacity:0}}.a17{animation:a17 9.92s linear infinite}@keyframes a18{0%,33.87%{opacity:0}34.38%,96.98%{opacity:1}100%{opacity:0}}.a18{animation:a18 9.92s linear infinite}@keyframes a19{0%,35.08%{opacity:0}35.58%,96.98%{opacity:1}100%{opacity:0}}.a19{animation:a19 9.92s linear infinite}@keyframes a20{0%,36.29%{opacity:0}36.79%,96.98%{opacity:1}100%{opacity:0}}.a20{animation:a20 9.92s linear infinite}@keyframes a21{0%,37.50%{opacity:0}38.00%,96.98%{opacity:1}100%{opacity:0}}.a21{animation:a21 9.92s linear infinite}@keyframes a22{0%,38.71%{opacity:0}39.21%,96.98%{opacity:1}100%{opacity:0}}.a22{animation:a22 9.92s linear infinite}@keyframes a23{0%,39.92%{opacity:0}40.42%,96.98%{opacity:1}100%{opacity:0}}.a23{animation:a23 9.92s linear infinite}@keyframes a24{0%,41.13%{opacity:0}41.63%,96.98%{opacity:1}100%{opacity:0}}.a24{animation:a24 9.92s linear infinite}@keyframes a25{0%,42.34%{opacity:0}42.84%,96.98%{opacity:1}100%{opacity:0}}.a25{animation:a25 9.92s linear infinite}@keyframes a26{0%,43.55%{opacity:0}44.05%,96.98%{opacity:1}100%{opacity:0}}.a26{animation:a26 9.92s linear infinite}@keyframes a27{0%,44.76%{opacity:0}45.26%,96.98%{opacity:1}100%{opacity:0}}.a27{animation:a27 9.92s linear infinite}@keyframes a28{0%,45.97%{opacity:0}46.47%,96.98%{opacity:1}100%{opacity:0}}.a28{animation:a28 9.92s linear infinite}@keyframes a29{0%,47.18%{opacity:0}47.68%,96.98%{opacity:1}100%{opacity:0}}.a29{animation:a29 9.92s linear infinite}@keyframes a30{0%,48.39%{opacity:0}48.89%,96.98%{opacity:1}100%{opacity:0}}.a30{animation:a30 9.92s linear infinite}</style>
+<rect width="703" height="654" rx="10" fill="#0B0D10" stroke="#2A313B" stroke-width="1.5"/>
+<path d="M0,10 a10,10 0 0 1 10,-10 h683 a10,10 0 0 1 10,10 v18 h-703 z" fill="#151A21"/>
+<circle cx="18" cy="14" r="5" fill="#FF5A4E"/><circle cx="36" cy="14" r="5" fill="#FFB224"/><circle cx="54" cy="14" r="5" fill="#3DD6B5"/>
+<text x="351.5" y="18" fill="#8B919B" text-anchor="middle" font-size="12">python demo.py</text>
+<text x="24" y="58" fill="#FFB224">$ python demo.py</text>
+<rect class="t" x="23" y="44" width="126px" height="20" fill="#0B0D10"/>
+<text class="l a0" x="24" y="76" fill="#ECE8E1">SIMULATION: one checkout request fans out to 7 services; times are simulated ms</text>
+<text class="l a1" x="24" y="94" fill="#ECE8E1"></text>
+<text class="l a2" x="24" y="112" fill="#ECE8E1">[1/4] One trace. Every span shares a trace ID, carried in a header like:</text>
+<text class="l a3" x="24" y="130" fill="#ECE8E1">      traceparent: 00-1e2feb89414c343c1027c4d1c386bbc4-91b7584a2265b1f5-01</text>
+<text class="l a4" x="24" y="148" fill="#ECE8E1">      span                   start  took   (* = critical path, # = 5 ms)</text>
+<text class="l a5" x="24" y="166" fill="#ECE8E1">    * frontend                   0   160   ################################</text>
+<text class="l a6" x="24" y="184" fill="#ECE8E1">    *   auth                    12     7     #</text>
+<text class="l a7" x="24" y="202" fill="#ECE8E1">        cart                    19    34       #######</text>
+<text class="l a8" x="24" y="220" fill="#ECE8E1">        pricing                 19    43       #########</text>
+<text class="l a9" x="24" y="238" fill="#ECE8E1">    *   recommendations         19    72       ##############</text>
+<text class="l a10" x="24" y="256" fill="#ECE8E1">          inventory-db          24    29        ######</text>
+<text class="l a11" x="24" y="274" fill="#ECE8E1">    *   payment                 91    69                     ##############</text>
+<text class="l a12" x="24" y="292" fill="#ECE8E1"></text>
+<text class="l a13" x="24" y="310" fill="#ECE8E1">[2/4] Make one service twice as fast. Request took 160 ms.</text>
+<text class="l a14" x="24" y="328" fill="#ECE8E1">      pricing          (slowest span NOT on the critical path): 160 ms</text>
+<text class="l a15" x="24" y="346" fill="#ECE8E1">      recommendations  (slowest span on the critical path):     131 ms</text>
+<text class="l a16" x="24" y="364" fill="#ECE8E1"></text>
+<text class="l a17" x="24" y="382" fill="#ECE8E1">[3/4] The cart service forgets to forward the traceparent header</text>
+<text class="l a18" x="24" y="400" fill="#ECE8E1">      traces recorded: 2 instead of 1</text>
+<text class="l a19" x="24" y="418" fill="#ECE8E1">      1e2feb89...: frontend, auth, cart, recommendations, pricing, payment</text>
+<text class="l a20" x="24" y="436" fill="#ECE8E1">      e4b06ce6...: inventory-db</text>
+<text class="l a21" x="24" y="454" fill="#ECE8E1"></text>
+<text class="l a22" x="24" y="472" fill="#ECE8E1">[4/4] 4,000 requests. Which traces does each sampling strategy keep?</text>
+<text class="l a23" x="24" y="490" fill="#ECE8E1">      34 requests failed and 45 took 260 ms or more.</text>
+<text class="l a24" x="24" y="508" fill="#ECE8E1">      strategy                           traces kept  errors kept  slow kept</text>
+<text class="l a25" x="24" y="526" fill="#ECE8E1">      head: sample 10% at the start              421        4 / 34      8 / 45</text>
+<text class="l a26" x="24" y="544" fill="#ECE8E1">      tail: errors + slow + 5% of rest           262       34 / 34     45 / 45</text>
+<text class="l a27" x="24" y="562" fill="#ECE8E1">      Tail sampling had to buffer all 28,000 spans to decide.</text>
+<text class="l a28" x="24" y="580" fill="#ECE8E1"></text>
+<text class="l a29" x="24" y="598" fill="#FFB224">RESULT: halving pricing saved 0 ms; halving recommendations saved 29 ms.</text>
+<text class="l a30" x="24" y="616" fill="#FFB224">        Head sampling kept 4 of 34 failed requests; tail sampling kept all of them.</text>
+</svg>

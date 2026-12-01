@@ -4,13 +4,13 @@
 
 **Most system design resources tell you how things work. This one lets you run them.**
 
-18 core system design concepts, each as roughly 150 lines of readable Python that you run with one command, and that **shows you the idea working**: the double charge an idempotency key prevents, the 80% of keys that move when you add a server to `hash % N`, the committed write a Raft cluster refuses to lose. Each chapter then tells you what real systems do differently, and what interviewers will ask you about it.
+24 core system design concepts, each as roughly 150 lines of readable Python that you run with one command, and that **shows you the idea working**: the double charge an idempotency key prevents, the 80% of keys that move when you add a server to `hash % N`, the committed write a Raft cluster refuses to lose. Each chapter then tells you what real systems do differently, and what interviewers will ask you about it.
 
 - **Runnable, not just readable.** `python demo.py` prints the concept happening. No frameworks, no `pip install`: Python 3.11+ standard library only.
 - **Every number is real.** CI checks each README's output against a fresh run on Linux, macOS and Windows. Nothing is typed by hand.
-- **Built for interviews.** 144 interview questions, each with an answer hint and the follow-up you'll likely get next.
+- **Built for interviews.** 192 interview questions, each with an answer hint and the follow-up you'll likely get next.
 - **Sourced.** Every claim about Redis, Stripe, Cassandra, AWS, Raft and the rest links to a primary source: official docs, the original paper, or the engineering blog.
-- **Tested.** 195 unit tests, including property tests ("a hash ring only moves keys to the new node") and chaos tests ("no two Raft nodes ever apply different commands").
+- **Tested.** 264 unit tests, including property tests ("a hash ring only moves keys to the new node") and chaos tests ("no two Raft nodes ever apply different commands").
 
 ## Start in 30 seconds
 
@@ -35,6 +35,7 @@ That's chapter 03's real output: adding a server moves 80% of keys with `hash % 
 | 04 | [Load Balancer](04-load-balancer/) | Least connections cuts average request time from 4.67 to 2.53 ticks around one slow server; health checks let 2 requests hit a dead one first |
 | 07 | [Circuit Breaker](07-circuit-breaker/) | Turns 73 two-second timeouts into instant failures, saving 146 s of waiting, yet trips 2.4 s *after* the outage, for a reason you need to know |
 | 13 | [Idempotency Keys & Retries](13-idempotency-and-retries/) | Lost replies charge 181 customers twice without idempotency keys and none with them; jitter cuts a 1,000-request retry spike to 165 |
+| 24 | [Distributed Tracing](24-distributed-tracing/) | Halving a service off the critical path saves 0 ms, on it 29 ms; one service dropping `traceparent` splits a trace in two; head sampling keeps 4 of 34 failures, tail sampling all 34 |
 
 ### Part 2 · Storing and finding data at scale
 
@@ -94,11 +95,11 @@ python quiz.py        # 10 random questions across all chapters
 python quiz.py 03     # every question for one chapter
 ```
 
-72 questions, each with an explanation and the chapter to reread if you miss it. Every chapter also has two hands-on challenges: build the feature, then run `python challenges.py` to check it.
+96 questions, each with an explanation and the chapter to reread if you miss it. Every chapter also has two hands-on challenges: build the feature, then run `python challenges.py` to check it.
 
 ## Night-before cheat sheet
 
-[CHEATSHEET.md](CHEATSHEET.md) puts all 18 chapters on one page: the idea, the trade-off, the number to remember from each demo, and the interview question it answers.
+[CHEATSHEET.md](CHEATSHEET.md) puts all 24 chapters on one page: the idea, the trade-off, the number to remember from each demo, and the interview question it answers.
 
 ## What's inside every chapter
 
@@ -118,6 +119,7 @@ python quiz.py 03     # every question for one chapter
 - **Interview in two weeks:** 01, 05, 02, 03, 04, 13, 06, 12. Run each demo, then answer that chapter's interview questions out loud before reading the hints.
 - **Fundamentals first:** go in number order. Later chapters import earlier ones (05 uses 02's cache, 12 uses 03's hash, 18 builds on 10's election), so each one builds on what you've already read.
 - **Distributed systems deep dive:** 09, 10, 15, 17, 18, after 03 and 11.
+- **Data at scale:** 19, 20, 21, 22, 23, then 24 to see where a request's time goes.
 
 The best way to learn any chapter: change one constant in `demo.py`, predict the new output, then run it.
 

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" width="900" height="440" role="img" aria-label="Left: the frontend calls auth, cart, recommendations, pricing and payment, passing a traceparent header carrying the trace ID, parent span ID and sampled flag; cart calls the inventory database. Right: a waterfall of the spans of one request, with the critical path of frontend, auth, recommendations and payment highlighted.">
+<defs><marker id="mm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8B919B"/></marker><marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#FFB224"/></marker></defs>
+<rect width="900" height="440" rx="12" fill="#0B0D10" stroke="#262B33" stroke-width="1.5"/>
+<line x1="430" y1="30" x2="430" y2="410" stroke="#262B33" stroke-width="1.5"/>
+<g font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+<text x="40" y="44" font-size="18" font-weight="700" fill="#ECE8E1">Every call carries the trace ID</text>
+<text x="460" y="44" font-size="18" font-weight="700" fill="#ECE8E1">One request, as a waterfall</text>
+<rect x="40" y="72" width="120" height="30" rx="7" fill="#151A21" stroke="#FFB224" stroke-width="1.8"/>
+<text x="100.0" y="92" font-size="13" fill="#FFB224" text-anchor="middle">frontend</text>
+<path d="M70,102 L70,143 L126,143" fill="none" stroke="#8B919B" stroke-width="1.4" marker-end="url(#mm)"/>
+<rect x="130" y="128" width="140" height="30" rx="7" fill="#151A21" stroke="#3DD6B5" stroke-width="1.8"/>
+<text x="200.0" y="148" font-size="13" fill="#3DD6B5" text-anchor="middle">auth</text>
+<path d="M70,102 L70,183 L126,183" fill="none" stroke="#8B919B" stroke-width="1.4" marker-end="url(#mm)"/>
+<rect x="130" y="168" width="140" height="30" rx="7" fill="#151A21" stroke="#3DD6B5" stroke-width="1.8"/>
+<text x="200.0" y="188" font-size="13" fill="#3DD6B5" text-anchor="middle">cart</text>
+<path d="M70,102 L70,223 L126,223" fill="none" stroke="#8B919B" stroke-width="1.4" marker-end="url(#mm)"/>
+<rect x="130" y="208" width="140" height="30" rx="7" fill="#151A21" stroke="#3DD6B5" stroke-width="1.8"/>
+<text x="200.0" y="228" font-size="13" fill="#3DD6B5" text-anchor="middle">recommendations</text>
+<path d="M70,102 L70,263 L126,263" fill="none" stroke="#8B919B" stroke-width="1.4" marker-end="url(#mm)"/>
+<rect x="130" y="248" width="140" height="30" rx="7" fill="#151A21" stroke="#3DD6B5" stroke-width="1.8"/>
+<text x="200.0" y="268" font-size="13" fill="#3DD6B5" text-anchor="middle">pricing</text>
+<path d="M70,102 L70,303 L126,303" fill="none" stroke="#8B919B" stroke-width="1.4" marker-end="url(#mm)"/>
+<rect x="130" y="288" width="140" height="30" rx="7" fill="#151A21" stroke="#3DD6B5" stroke-width="1.8"/>
+<text x="200.0" y="308" font-size="13" fill="#3DD6B5" text-anchor="middle">payment</text>
+<path d="M270,183 L300,183" fill="none" stroke="#8B919B" stroke-width="1.4" marker-end="url(#mm)"/>
+<rect x="304" y="168" width="106" height="30" rx="7" fill="#151A21" stroke="#3DD6B5" stroke-width="1.8"/>
+<text x="357.0" y="188" font-size="13" fill="#3DD6B5" text-anchor="middle">inventory-db</text>
+<text x="40" y="350" font-size="13" fill="#8B919B">each arrow is a request with this header:</text>
+<rect x="40" y="360" width="370" height="30" rx="6" fill="#151A21" stroke="#FFB224" stroke-width="1.5"/>
+<text x="52" y="380" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" fill="#ECE8E1">traceparent: 00-<tspan fill="#FFB224">trace-id</tspan>-<tspan fill="#3DD6B5">parent-id</tspan>-01</text>
+<text x="40" y="410" font-size="12" fill="#8B919B">32 hex trace ID, 16 hex parent span ID, sampled flag</text>
+<text x="460" y="91" font-size="13" fill="#ECE8E1">frontend</text>
+<rect x="600.0" y="78" width="250.0" height="18" rx="4" fill="#FFB224"/>
+<text x="472" y="127" font-size="13" fill="#ECE8E1">auth</text>
+<rect x="618.8" y="114" width="10.9" height="18" rx="4" fill="#FFB224"/>
+<text x="472" y="163" font-size="13" fill="#8B919B">cart</text>
+<rect x="629.7" y="150" width="53.1" height="18" rx="4" fill="#3A414C"/>
+<text x="484" y="199" font-size="13" fill="#8B919B">inventory-db</text>
+<rect x="637.5" y="186" width="45.3" height="18" rx="4" fill="#3A414C"/>
+<text x="472" y="235" font-size="13" fill="#8B919B">pricing</text>
+<rect x="629.7" y="222" width="67.2" height="18" rx="4" fill="#3A414C"/>
+<text x="472" y="271" font-size="13" fill="#ECE8E1">recommendations</text>
+<rect x="629.7" y="258" width="112.5" height="18" rx="4" fill="#FFB224"/>
+<text x="472" y="307" font-size="13" fill="#ECE8E1">payment</text>
+<rect x="742.2" y="294" width="107.8" height="18" rx="4" fill="#FFB224"/>
+<line x1="600.0" y1="326" x2="600.0" y2="332" stroke="#8B919B" stroke-width="1.2"/>
+<text x="600.0" y="346" font-size="11" fill="#8B919B" text-anchor="middle">0 ms</text>
+<line x1="662.5" y1="326" x2="662.5" y2="332" stroke="#8B919B" stroke-width="1.2"/>
+<text x="662.5" y="346" font-size="11" fill="#8B919B" text-anchor="middle">40 ms</text>
+<line x1="725.0" y1="326" x2="725.0" y2="332" stroke="#8B919B" stroke-width="1.2"/>
+<text x="725.0" y="346" font-size="11" fill="#8B919B" text-anchor="middle">80 ms</text>
+<line x1="787.5" y1="326" x2="787.5" y2="332" stroke="#8B919B" stroke-width="1.2"/>
+<text x="787.5" y="346" font-size="11" fill="#8B919B" text-anchor="middle">120 ms</text>
+<line x1="850.0" y1="326" x2="850.0" y2="332" stroke="#8B919B" stroke-width="1.2"/>
+<text x="850.0" y="346" font-size="11" fill="#8B919B" text-anchor="middle">160 ms</text>
+<line x1="600" y1="326" x2="850" y2="326" stroke="#262B33" stroke-width="1.2"/>
+<rect x="460" y="364" width="14" height="14" rx="3" fill="#FFB224"/><text x="482" y="376" font-size="13" fill="#ECE8E1">critical path: what the request waited on</text>
+<text x="460" y="402" font-size="13" fill="#8B919B">Halving pricing saves 0 ms; halving recommendations saves 29 ms.</text>
+</g></svg>
