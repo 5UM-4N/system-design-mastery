@@ -25,6 +25,12 @@ python -m unittest      # see what it guarantees
 
 That's chapter 03's real output: adding a server moves 80% of keys with `hash % N` and 17% with a hash ring. Then read that chapter's README.
 
+No Python on this machine? Open the repo in your browser instead, with Python ready (needs a GitHub account):
+
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/mannietech15/system-design-mastery)
+
+Then run `cd 03-consistent-hashing && python demo.py` in its terminal.
+
 ## The chapters
 
 ### Part 1 · Handling traffic
