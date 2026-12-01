@@ -1,0 +1,112 @@
+# 11 · Write-Ahead Log
+
+> Make every acknowledged write survive a crash: write it to an append-only log first, and replay the log on restart.
+
+![Write path, log layout and recovery](../assets/11-write-ahead-log.svg)
+
+## The problem
+
+Your service keeps account balances in memory for speed. It tells a customer "payment received", and then the machine loses power. On restart, memory is empty. Either the payment is gone, or, if you were halfway through rewriting a data file, the file is now half old and half new and nothing is consistent.
+
+You need a rule that makes "I told the customer it's done" and "it survives a crash" the same thing, without rewriting large data files on every change.
+
+## How it works
+
+**Write ahead.** Before changing anything, append a small record describing the change (`set a=1`) to the end of a **log** file, and force it to disk with **fsync**. Only then update memory, and only then reply "done". After a crash, read the log from the start and **replay** every record. Memory ends up exactly as it was.
+
+Appending is cheap: it's a sequential write to the end of one file, with no seeking around and no rewriting of old data. That's why this works even for busy databases.
+
+**fsync matters.** "Written" usually means "handed to the operating system", which may keep it in memory for seconds. fsync asks the OS to push it to the disk itself. Skip it, and a power cut can lose writes you already acknowledged.
+
+**Torn writes.** A crash can land *in the middle* of appending a record, leaving half a record at the end of the file. So every record carries its **length** and a **checksum** (CRC32). On recovery, a record that's cut short or fails its checksum *at the very end* is a torn write. It was never fully written, so it was never acknowledged, and it's safe to cut off.
+
+**Corruption is different.** A bad record with valid records *after* it can't be a torn write, because a crash only damages the last thing being written. That means a bad disk, a bug, or something editing the file. The safe response is to **stop and ask a human**, not to "repair" the log by deleting everything after the damage.
+
+**Checkpoints.** The log grows forever, and recovery time grows with it. Periodically, write the whole current state to a **snapshot** file and start an empty log. Recovery then loads the snapshot and replays only the short log.
+
+## The code
+
+All in [write_ahead_log.py](write_ahead_log.py):
+
+- [`append`](write_ahead_log.py#L43-L49): `[length][crc32][json]`, then `flush` (Python's buffer to the OS), then `fsync` (the OS to the disk).
+- [`read_valid`](write_ahead_log.py#L55-L75): walks records until the first bad one, and reports *where* the damage is. Damage that reaches the end of the file is a torn write; anything else is corruption.
+- [`_recover`](write_ahead_log.py#L90-L105): raises `CorruptLogError` on mid-log damage, and cuts off a torn tail. The cut matters: otherwise new records would be appended *after* the junk and could never be read back.
+- [`set`](write_ahead_log.py#L113-L116): log, *then* apply. The comment explains why the other order loses acknowledged writes.
+- [`checkpoint`](write_ahead_log.py#L123-L137): writes the snapshot to a temporary file, fsyncs it, and swaps it in with `os.replace`, which is atomic. A crash between the swap and emptying the log leaves a new snapshot plus the old log. Replaying `set`/`delete` twice gives the same result, so that window is harmless. A test proves it.
+
+## Run it
+
+```bash
+python demo.py
+python -m unittest
+```
+
+The demo is a simulation: the files are real, in a temporary folder deleted afterwards, but the crashes are simulated by dropping the store and damaging bytes the way a crash or a bad disk would. Real output:
+
+<!-- demo-output:start -->
+```text
+SIMULATION: real files in a temporary folder; crashes are simulated
+
+[1/3] 5 writes and 1 delete, then the process crashes
+      recovered: replayed 6 records -> 4 keys, identical to before: True
+
+[2/3] Crash halfway through writing a 7th record (a torn write)
+      recovered: replayed 6 records, discarded 28 bytes of half-written junk at the end
+      user:6 present: False (it was never fully written, so it was never acknowledged)
+      Separately: flip one byte inside record 1 of 7. That's not a torn write:
+      there are good records after it. The store refused to start, and the log is still 374 bytes:
+      nothing was deleted. (Cutting at the damage would have thrown away 6 good records.)
+
+[3/3] 2,000 writes to 50 keys. Recovery time grows with the log, not the data:
+      before checkpoint: log 106,490 bytes, recovery replays 2,000 records
+      after checkpoint:  snapshot 1,090 bytes, recovery replays 0 records, 50 keys
+
+RESULT: every acknowledged write survived the crashes; the half-written record was
+        cut off, damage mid-log stopped recovery instead of deleting data; and a
+        checkpoint cut recovery from 2,000 replayed records to 0.
+```
+<!-- demo-output:end -->
+
+What to notice:
+
+- **The torn write cost nothing that was promised.** `user:6` was half-written when the "power went out", so it was never acknowledged, and recovery correctly treats it as never having happened.
+- **One flipped byte, two possible reactions.** A naive "stop at the first bad record and truncate" recovery would have silently deleted 6 good records after the damage. This store refuses to start instead and leaves the file untouched. That's a production outage instead of silent data loss, and a human can usually do better than either.
+- **Recovery time depends on the log, not the data.** 2,000 writes to only 50 keys meant replaying 2,000 records, about 104 KB of log, for a state that fits in a 1 KB snapshot. After the checkpoint, recovery replays nothing.
+
+## Trade-offs
+
+| | fsync every write | Group commit | No fsync |
+|---|---|---|---|
+| Durability of acknowledged writes | Full | Full | Lost on power failure |
+| Write latency | One disk flush per write | Waits briefly to share a flush | Lowest |
+| Throughput | Limited by disk flushes per second | Much higher | Highest |
+
+- **Group commit.** fsync is slow, roughly one disk flush each. Batching writes that arrive close together into a single fsync, and acknowledging all of them after it, keeps full durability with far higher throughput. The demo's part 3 turns fsync off entirely just to run quickly.
+- **Checkpoint frequency** trades write work (rewriting the snapshot) against recovery time (log length). Real databases checkpoint incrementally instead of rewriting everything at once.
+- **Renames aren't fully durable until the directory is synced.** On Linux, after `os.replace`, the directory entry itself can still be lost in a power cut unless the directory is fsynced too. This chapter skips that to stay portable to Windows.
+- **The log is also a replication stream.** Ship the same records to a replica and let it replay them, and you have a copy that follows the primary. Many databases replicate this way.
+- **What this chapter leaves out:** transactions (several changes committed together), log segments (many smaller files instead of one), and checksums on the snapshot itself.
+
+## How it's done in production
+
+- **PostgreSQL**'s documentation states the core rule: "changes to data files (where tables and indexes reside) must be written only after those changes have been logged". After a crash, "any changes that have not been applied to the data pages can be redone from the WAL records".
+- **SQLite** in WAL mode keeps the original content in the database file and appends changes "into a separate WAL file". Moving them back into the database is called a checkpoint, and by default SQLite runs one automatically when the WAL reaches 1,000 pages.
+- **Google's Bigtable** (2006 paper) commits updates to "a commit log that stores redo records", keeps recent updates in an in-memory sorted buffer, and on recovery rebuilds that buffer by applying the updates committed since the last saved point. It uses group commit "to improve the throughput of lots of small mutations".
+
+## Interview angle
+
+1. "How does a database avoid losing committed data in a crash?" Write-ahead logging: append the change to a log and fsync it before acknowledging; replay the log on restart. *Likely follow-up:* why is that faster than writing the data file directly? Appends are sequential and small; data-file updates are random and may rewrite whole pages.
+2. "What's a torn write and how do you detect it?" A crash mid-append leaves a partial record. Detect it with a length prefix and a checksum per record, and cut it off: it was never acknowledged.
+3. "Recovery finds a bad checksum in the middle of the log. What should it do?" Not truncate. A crash only damages the end, so mid-log damage means corruption. Stop, alert, and recover from a replica or backup. Truncating silently deletes acknowledged data.
+4. "fsync on every write is too slow. Options?" Group commit (batch several writes per fsync), faster durable storage, or relaxing durability for data that can tolerate loss, documented explicitly.
+5. "Why does recovery get slower over time, and how do you fix it?" The log grows. Checkpoint: snapshot the state and truncate the log, ideally incrementally so writes don't stall.
+6. "Is the checkpoint itself crash-safe?" Only if the snapshot is replaced atomically (write a temporary file, fsync, rename) and replaying the old log on top is harmless, which requires idempotent records. Records like "add 10 to the balance" would be applied twice; "set the balance to 110" would not.
+7. "How would you use the WAL for replication?" Stream log records to followers, which apply them in order. *Follow-up:* when do you acknowledge the client: after the leader's fsync (asynchronous replication, can lose recent writes on failover) or after a follower confirms (synchronous, slower but safer)?
+8. "Your disk says the fsync succeeded. Can the data still be lost?" Yes, if the drive has a volatile write cache that doesn't honour flush requests, or if the directory entry wasn't synced. That's why production systems use hardware with power-loss protection and test crash behaviour for real.
+
+## Go further
+
+- PostgreSQL, [Write-Ahead Logging (WAL)](https://www.postgresql.org/docs/current/wal-intro.html): the rule and crash recovery.
+- SQLite, [Write-Ahead Logging](https://www.sqlite.org/wal.html): WAL mode and checkpoints.
+- Chang et al., [Bigtable](https://static.googleusercontent.com/media/research.google.com/en//archive/bigtable-osdi06.pdf) (OSDI 2006), §5.3: the commit log, recovery, and group commit.
+- Python docs, [`os.fsync`](https://docs.python.org/3/library/os.html#os.fsync) and [`os.replace`](https://docs.python.org/3/library/os.html#os.replace).
