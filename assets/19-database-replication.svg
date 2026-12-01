@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 430" width="900" height="430" role="img" aria-label="A primary with 8 log entries streams them to two replicas: a nearby replica has 7, a far one has 4. A table compares async, semi-sync and sync replication by wait time before saying saved and by acknowledged writes lost in a failover.">
+<rect width="900" height="430" rx="12" fill="#0B0D10" stroke="#262B33" stroke-width="1.5"/>
+<g font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+<text x="40" y="42" font-size="20" font-weight="700" fill="#ECE8E1">Every write goes to the primary, then streams to the replicas</text>
+<text x="40" y="101" font-size="14" fill="#ECE8E1">primary</text>
+<rect x="190" y="78" width="38" height="34" rx="5" fill="#151A21" stroke="#FFB224" stroke-width="2" />
+<text x="209" y="100" font-size="13" fill="#ECE8E1" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">1</text>
+<rect x="234" y="78" width="38" height="34" rx="5" fill="#151A21" stroke="#FFB224" stroke-width="2" />
+<text x="253" y="100" font-size="13" fill="#ECE8E1" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">2</text>
+<rect x="278" y="78" width="38" height="34" rx="5" fill="#151A21" stroke="#FFB224" stroke-width="2" />
+<text x="297" y="100" font-size="13" fill="#ECE8E1" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">3</text>
+<rect x="322" y="78" width="38" height="34" rx="5" fill="#151A21" stroke="#FFB224" stroke-width="2" />
+<text x="341" y="100" font-size="13" fill="#ECE8E1" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">4</text>
+<rect x="366" y="78" width="38" height="34" rx="5" fill="#151A21" stroke="#FFB224" stroke-width="2" />
+<text x="385" y="100" font-size="13" fill="#ECE8E1" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">5</text>
+<rect x="410" y="78" width="38" height="34" rx="5" fill="#151A21" stroke="#FFB224" stroke-width="2" />
+<text x="429" y="100" font-size="13" fill="#ECE8E1" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">6</text>
+<rect x="454" y="78" width="38" height="34" rx="5" fill="#151A21" stroke="#FFB224" stroke-width="2" />
+<text x="473" y="100" font-size="13" fill="#ECE8E1" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">7</text>
+<rect x="498" y="78" width="38" height="34" rx="5" fill="#151A21" stroke="#FFB224" stroke-width="2" />
+<text x="517" y="100" font-size="13" fill="#ECE8E1" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">8</text>
+<text x="40" y="155" font-size="14" fill="#ECE8E1">replica-1 (near)</text>
+<rect x="190" y="132" width="38" height="34" rx="5" fill="#151A21" stroke="#3DD6B5" stroke-width="2" />
+<text x="209" y="154" font-size="13" fill="#ECE8E1" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">1</text>
+<rect x="234" y="132" width="38" height="34" rx="5" fill="#151A21" stroke="#3DD6B5" stroke-width="2" />
+<text x="253" y="154" font-size="13" fill="#ECE8E1" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">2</text>
+<rect x="278" y="132" width="38" height="34" rx="5" fill="#151A21" stroke="#3DD6B5" stroke-width="2" />
+<text x="297" y="154" font-size="13" fill="#ECE8E1" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">3</text>
+<rect x="322" y="132" width="38" height="34" rx="5" fill="#151A21" stroke="#3DD6B5" stroke-width="2" />
+<text x="341" y="154" font-size="13" fill="#ECE8E1" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">4</text>
+<rect x="366" y="132" width="38" height="34" rx="5" fill="#151A21" stroke="#3DD6B5" stroke-width="2" />
+<text x="385" y="154" font-size="13" fill="#ECE8E1" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">5</text>
+<rect x="410" y="132" width="38" height="34" rx="5" fill="#151A21" stroke="#3DD6B5" stroke-width="2" />
+<text x="429" y="154" font-size="13" fill="#ECE8E1" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">6</text>
+<rect x="454" y="132" width="38" height="34" rx="5" fill="#151A21" stroke="#3DD6B5" stroke-width="2" />
+<text x="473" y="154" font-size="13" fill="#ECE8E1" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">7</text>
+<rect x="498" y="132" width="38" height="34" rx="5" fill="#0B0D10" stroke="#262B33" stroke-width="1.2" stroke-dasharray="4 4"/>
+<text x="556" y="154" font-size="13" fill="#3DD6B5">1 entry behind</text>
+<text x="40" y="209" font-size="14" fill="#ECE8E1">replica-2 (far)</text>
+<rect x="190" y="186" width="38" height="34" rx="5" fill="#151A21" stroke="#FF5A4E" stroke-width="2" />
+<text x="209" y="208" font-size="13" fill="#ECE8E1" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">1</text>
+<rect x="234" y="186" width="38" height="34" rx="5" fill="#151A21" stroke="#FF5A4E" stroke-width="2" />
+<text x="253" y="208" font-size="13" fill="#ECE8E1" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">2</text>
+<rect x="278" y="186" width="38" height="34" rx="5" fill="#151A21" stroke="#FF5A4E" stroke-width="2" />
+<text x="297" y="208" font-size="13" fill="#ECE8E1" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">3</text>
+<rect x="322" y="186" width="38" height="34" rx="5" fill="#151A21" stroke="#FF5A4E" stroke-width="2" />
+<text x="341" y="208" font-size="13" fill="#ECE8E1" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">4</text>
+<rect x="366" y="186" width="38" height="34" rx="5" fill="#0B0D10" stroke="#262B33" stroke-width="1.2" stroke-dasharray="4 4"/>
+<rect x="410" y="186" width="38" height="34" rx="5" fill="#0B0D10" stroke="#262B33" stroke-width="1.2" stroke-dasharray="4 4"/>
+<rect x="454" y="186" width="38" height="34" rx="5" fill="#0B0D10" stroke="#262B33" stroke-width="1.2" stroke-dasharray="4 4"/>
+<rect x="498" y="186" width="38" height="34" rx="5" fill="#0B0D10" stroke="#262B33" stroke-width="1.2" stroke-dasharray="4 4"/>
+<text x="556" y="208" font-size="13" fill="#FF5A4E">4 entries behind: reads here are stale</text>
+<line x1="40" y1="250" x2="860" y2="250" stroke="#262B33" stroke-width="1.5"/>
+<text x="40" y="278" font-size="15" font-weight="700" fill="#ECE8E1">When do you tell the client "saved"? (from the demo)</text>
+<text x="40" y="304" font-size="13" fill="#8B919B">mode</text>
+<text x="170" y="304" font-size="13" fill="#8B919B">waits for</text>
+<text x="420" y="304" font-size="13" fill="#8B919B">average wait</text>
+<text x="560" y="304" font-size="13" fill="#8B919B">acked writes lost if the primary dies</text>
+<text x="40" y="332" font-size="14" font-weight="700" fill="#FF5A4E">async</text>
+<text x="170" y="332" font-size="14" fill="#ECE8E1">nobody</text>
+<text x="420" y="332" font-size="14" fill="#ECE8E1" font-family="ui-monospace, Menlo, Consolas, monospace">0.0 ms</text>
+<text x="560" y="332" font-size="14" fill="#ECE8E1">3</text>
+<text x="40" y="360" font-size="14" font-weight="700" fill="#FFB224">semi-sync</text>
+<text x="170" y="360" font-size="14" fill="#ECE8E1">the fastest replica</text>
+<text x="420" y="360" font-size="14" fill="#ECE8E1" font-family="ui-monospace, Menlo, Consolas, monospace">13.0 ms</text>
+<text x="560" y="360" font-size="14" fill="#ECE8E1">0 (27 if that replica dies too)</text>
+<text x="40" y="388" font-size="14" font-weight="700" fill="#3DD6B5">sync</text>
+<text x="170" y="388" font-size="14" fill="#ECE8E1">every replica</text>
+<text x="420" y="388" font-size="14" fill="#ECE8E1" font-family="ui-monospace, Menlo, Consolas, monospace">243.3 ms</text>
+<text x="560" y="388" font-size="14" fill="#ECE8E1">0</text>
+<text x="40" y="414" font-size="13" fill="#8B919B">Faster acknowledgements cost durability. That trade-off is the whole chapter.</text>
+</g></svg>
