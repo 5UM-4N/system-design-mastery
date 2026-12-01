@@ -1,0 +1,109 @@
+"""Gossip: spread information through a cluster by having random pairs of nodes chat.
+
+With hundreds or thousands of nodes, you can't have one node tell everyone everything (it
+becomes a bottleneck and a single point of failure), and you can't have everyone tell everyone
+(N x N messages). In *gossip*, every node periodically picks a few random peers and swaps what
+it knows. Like a rumour, news reaches everyone in a number of rounds that grows with the
+*logarithm* of the cluster size, while each node sends only a few messages per round.
+
+Reading order:
+    1. Node     - a versioned key/value view of the world, and how to merge another view.
+    2. Cluster  - rounds of random exchanges, message loss, crashes, and heartbeats that let
+                  nodes notice which peers have died.
+
+Terms used below:
+    round      - one period in which every live node gossips once.
+    fanout     - how many random peers each node contacts per round.
+    version    - each key carries a number; when two views disagree, the higher version wins.
+    heartbeat  - a counter each node increments every round. If a peer's heartbeat stops
+                 rising for `timeout` rounds, that peer is suspected dead.
+"""
+
+from __future__ import annotations
+
+import random
+from dataclasses import dataclass, field
+
+
+@dataclass
+class Node:
+    id: int
+    alive: bool = True
+    view: dict[str, tuple[int, str]] = field(default_factory=dict)  # key -> (version, value)
+    last_heard: dict[int, int] = field(default_factory=dict)  # peer -> round its heartbeat rose
+
+    def merge(self, other: dict[str, tuple[int, str]], now: int) -> None:
+        for key, (version, value) in other.items():
+            if version > self.view.get(key, (-1, ""))[0]:
+                self.view[key] = (version, value)
+                if key.startswith("hb:"):
+                    self.last_heard[int(key[3:])] = now  # proof that peer was alive recently
+
+
+class Cluster:
+    def __init__(self, size: int, rng: random.Random, fanout: int = 1, loss: float = 0.0,
+                 timeout: int = 5, heartbeats: bool = True) -> None:
+        if size < 2 or not 1 <= fanout < size or not 0 <= loss < 1 or timeout < 1:
+            raise ValueError("need size >= 2, 1 <= fanout < size, 0 <= loss < 1, timeout >= 1")
+        self.nodes = [Node(i) for i in range(size)]
+        self.fanout = fanout
+        self.loss = loss
+        self.timeout = timeout
+        self.heartbeats = heartbeats  # off when we only want to time how fast one rumour spreads
+        self.round = 0
+        self._rng = rng
+        self.messages = 0
+
+    def set(self, node_id: int, key: str, value: str) -> None:
+        """A node learns something new: store it with a version higher than any it has seen."""
+        node = self.nodes[node_id]
+        node.view[key] = (node.view.get(key, (0, ""))[0] + 1, value)
+
+    def _exchange(self, sender: Node, receiver: Node,
+                  start: dict[int, dict[str, tuple[int, str]]]) -> None:
+        # Push-pull: each side sends its view, so news travels in both directions at once.
+        # Each direction is a separate message that may be lost. Views are taken from the
+        # START of the round: news learned this round can't hop onward until the next one.
+        for source, target in ((sender, receiver), (receiver, sender)):
+            self.messages += 1
+            if self._rng.random() >= self.loss:
+                target.merge(start[source.id], self.round)
+
+    def tick(self) -> None:
+        self.round += 1
+        live = [node for node in self.nodes if node.alive]
+        if self.heartbeats:
+            for node in live:
+                beat = node.view.get(f"hb:{node.id}", (0, ""))[0] + 1
+                node.view[f"hb:{node.id}"] = (beat, "")  # "I'm alive", one count higher
+        start = {node.id: dict(node.view) for node in live}
+        for node in live:
+            # Random peers, not a fixed ring: no single crash can cut the information flow.
+            for index in self._random_peers(node.id):
+                peer = self.nodes[index]
+                if peer.alive:  # a dead peer just doesn't answer
+                    self._exchange(node, peer, start)
+
+    def _random_peers(self, node_id: int) -> list[int]:
+        # Pick `fanout` distinct indexes from everyone except ourselves, without building a list
+        # of all other nodes (that would make each round cost size x size).
+        picks = self._rng.sample(range(len(self.nodes) - 1), self.fanout)
+        return [index + 1 if index >= node_id else index for index in picks]
+
+    def knows(self, key: str, value: str) -> int:
+        """How many live nodes hold `key` = `value`."""
+        return sum(1 for n in self.nodes if n.alive and n.view.get(key, (0, ""))[1] == value)
+
+    def rounds_until_all_know(self, key: str, value: str, limit: int = 100) -> int | None:
+        target = sum(1 for n in self.nodes if n.alive)
+        for elapsed in range(limit + 1):
+            if self.knows(key, value) == target:
+                return elapsed
+            self.tick()
+        return None
+
+    def suspects(self, observer: int) -> set[int]:
+        """Peers whose heartbeat `observer` hasn't seen rise for more than `timeout` rounds."""
+        node = self.nodes[observer]
+        return {peer for peer, heard in node.last_heard.items()
+                if peer != observer and self.round - heard > self.timeout}

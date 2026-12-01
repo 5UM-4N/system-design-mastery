@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" width="900" height="360" role="img" aria-label="A real 16-node gossip run: the number of nodes that know an update grows each round until all 16 know.">
+<rect width="900" height="360" rx="12" fill="#0B0D10" stroke="#262B33" stroke-width="1.5"/>
+<g font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+<text x="40" y="42" font-size="20" font-weight="700" fill="#ECE8E1">A rumour spreads like an infection</text>
+<text x="40" y="66" font-size="14" fill="#8B919B">A real run of this chapter's code: 16 nodes, each swapping news with 1 random peer per round</text>
+<circle cx="122.0" cy="180" r="60.0" fill="none" stroke="#262B33" stroke-width="1.5"/>
+<circle cx="122.0" cy="120.0" r="6.5" fill="#FFB224" stroke="#FFB224" stroke-width="1.5"/>
+<circle cx="145.0" cy="124.6" r="6.5" fill="#12151A" stroke="#8B919B" stroke-width="1.5"/>
+<circle cx="164.4" cy="137.6" r="6.5" fill="#12151A" stroke="#8B919B" stroke-width="1.5"/>
+<circle cx="177.4" cy="157.0" r="6.5" fill="#12151A" stroke="#8B919B" stroke-width="1.5"/>
+<circle cx="182.0" cy="180.0" r="6.5" fill="#12151A" stroke="#8B919B" stroke-width="1.5"/>
+<circle cx="177.4" cy="203.0" r="6.5" fill="#12151A" stroke="#8B919B" stroke-width="1.5"/>
+<circle cx="164.4" cy="222.4" r="6.5" fill="#12151A" stroke="#8B919B" stroke-width="1.5"/>
+<circle cx="145.0" cy="235.4" r="6.5" fill="#12151A" stroke="#8B919B" stroke-width="1.5"/>
+<circle cx="122.0" cy="240.0" r="6.5" fill="#12151A" stroke="#8B919B" stroke-width="1.5"/>
+<circle cx="99.0" cy="235.4" r="6.5" fill="#12151A" stroke="#8B919B" stroke-width="1.5"/>
+<circle cx="79.6" cy="222.4" r="6.5" fill="#12151A" stroke="#8B919B" stroke-width="1.5"/>
+<circle cx="66.6" cy="203.0" r="6.5" fill="#12151A" stroke="#8B919B" stroke-width="1.5"/>
+<circle cx="62.0" cy="180.0" r="6.5" fill="#12151A" stroke="#8B919B" stroke-width="1.5"/>
+<circle cx="66.6" cy="157.0" r="6.5" fill="#12151A" stroke="#8B919B" stroke-width="1.5"/>
+<circle cx="79.6" cy="137.6" r="6.5" fill="#12151A" stroke="#8B919B" stroke-width="1.5"/>
+<circle cx="99.0" cy="124.6" r="6.5" fill="#12151A" stroke="#8B919B" stroke-width="1.5"/>
+<text x="122.0" y="272.0" font-size="14" fill="#ECE8E1" text-anchor="middle">round 0</text>
+<text x="122.0" y="292.0" font-size="14" fill="#FFB224" text-anchor="middle">1 of 16</text>
+<circle cx="286.0" cy="180" r="60.0" fill="none" stroke="#262B33" stroke-width="1.5"/>
+<circle cx="286.0" cy="120.0" r="6.5" fill="#FFB224" stroke="#FFB224" stroke-width="1.5"/>
+<circle cx="309.0" cy="124.6" r="6.5" fill="#12151A" stroke="#8B919B" stroke-width="1.5"/>
+<circle cx="328.4" cy="137.6" r="6.5" fill="#12151A" stroke="#8B919B" stroke-width="1.5"/>
+<circle cx="341.4" cy="157.0" r="6.5" fill="#12151A" stroke="#8B919B" stroke-width="1.5"/>
+<circle cx="346.0" cy="180.0" r="6.5" fill="#12151A" stroke="#8B919B" stroke-width="1.5"/>
+<circle cx="341.4" cy="203.0" r="6.5" fill="#12151A" stroke="#8B919B" stroke-width="1.5"/>
+<circle cx="328.4" cy="222.4" r="6.5" fill="#FFB224" stroke="#FFB224" stroke-width="1.5"/>
+<circle cx="309.0" cy="235.4" r="6.5" fill="#12151A" stroke="#8B919B" stroke-width="1.5"/>
+<circle cx="286.0" cy="240.0" r="6.5" fill="#FFB224" stroke="#FFB224" stroke-width="1.5"/>
+<circle cx="263.0" cy="235.4" r="6.5" fill="#12151A" stroke="#8B919B" stroke-width="1.5"/>
+<circle cx="243.6" cy="222.4" r="6.5" fill="#12151A" stroke="#8B919B" stroke-width="1.5"/>
+<circle cx="230.6" cy="203.0" r="6.5" fill="#12151A" stroke="#8B919B" stroke-width="1.5"/>
+<circle cx="226.0" cy="180.0" r="6.5" fill="#12151A" stroke="#8B919B" stroke-width="1.5"/>
+<circle cx="230.6" cy="157.0" r="6.5" fill="#FFB224" stroke="#FFB224" stroke-width="1.5"/>
+<circle cx="243.6" cy="137.6" r="6.5" fill="#12151A" stroke="#8B919B" stroke-width="1.5"/>
+<circle cx="263.0" cy="124.6" r="6.5" fill="#12151A" stroke="#8B919B" stroke-width="1.5"/>
+<text x="286.0" y="272.0" font-size="14" fill="#ECE8E1" text-anchor="middle">round 1</text>
+<text x="286.0" y="292.0" font-size="14" fill="#FFB224" text-anchor="middle">4 of 16</text>
+<circle cx="450.0" cy="180" r="60.0" fill="none" stroke="#262B33" stroke-width="1.5"/>
+<circle cx="450.0" cy="120.0" r="6.5" fill="#FFB224" stroke="#FFB224" stroke-width="1.5"/>
+<circle cx="473.0" cy="124.6" r="6.5" fill="#FFB224" stroke="#FFB224" stroke-width="1.5"/>
+<circle cx="492.4" cy="137.6" r="6.5" fill="#12151A" stroke="#8B919B" stroke-width="1.5"/>
+<circle cx="505.4" cy="157.0" r="6.5" fill="#12151A" stroke="#8B919B" stroke-width="1.5"/>
+<circle cx="510.0" cy="180.0" r="6.5" fill="#FFB224" stroke="#FFB224" stroke-width="1.5"/>
+<circle cx="505.4" cy="203.0" r="6.5" fill="#FFB224" stroke="#FFB224" stroke-width="1.5"/>
+<circle cx="492.4" cy="222.4" r="6.5" fill="#FFB224" stroke="#FFB224" stroke-width="1.5"/>
+<circle cx="473.0" cy="235.4" r="6.5" fill="#FFB224" stroke="#FFB224" stroke-width="1.5"/>
+<circle cx="450.0" cy="240.0" r="6.5" fill="#FFB224" stroke="#FFB224" stroke-width="1.5"/>
+<circle cx="427.0" cy="235.4" r="6.5" fill="#FFB224" stroke="#FFB224" stroke-width="1.5"/>
+<circle cx="407.6" cy="222.4" r="6.5" fill="#12151A" stroke="#8B919B" stroke-width="1.5"/>
+<circle cx="394.6" cy="203.0" r="6.5" fill="#FFB224" stroke="#FFB224" stroke-width="1.5"/>
+<circle cx="390.0" cy="180.0" r="6.5" fill="#FFB224" stroke="#FFB224" stroke-width="1.5"/>
+<circle cx="394.6" cy="157.0" r="6.5" fill="#FFB224" stroke="#FFB224" stroke-width="1.5"/>
+<circle cx="407.6" cy="137.6" r="6.5" fill="#FFB224" stroke="#FFB224" stroke-width="1.5"/>
+<circle cx="427.0" cy="124.6" r="6.5" fill="#12151A" stroke="#8B919B" stroke-width="1.5"/>
+<text x="450.0" y="272.0" font-size="14" fill="#ECE8E1" text-anchor="middle">round 2</text>
+<text x="450.0" y="292.0" font-size="14" fill="#FFB224" text-anchor="middle">12 of 16</text>
+<circle cx="614.0" cy="180" r="60.0" fill="none" stroke="#262B33" stroke-width="1.5"/>
+<circle cx="614.0" cy="120.0" r="6.5" fill="#FFB224" stroke="#FFB224" stroke-width="1.5"/>
+<circle cx="637.0" cy="124.6" r="6.5" fill="#FFB224" stroke="#FFB224" stroke-width="1.5"/>
+<circle cx="656.4" cy="137.6" r="6.5" fill="#FFB224" stroke="#FFB224" stroke-width="1.5"/>
+<circle cx="669.4" cy="157.0" r="6.5" fill="#FFB224" stroke="#FFB224" stroke-width="1.5"/>
+<circle cx="674.0" cy="180.0" r="6.5" fill="#FFB224" stroke="#FFB224" stroke-width="1.5"/>
+<circle cx="669.4" cy="203.0" r="6.5" fill="#FFB224" stroke="#FFB224" stroke-width="1.5"/>
+<circle cx="656.4" cy="222.4" r="6.5" fill="#FFB224" stroke="#FFB224" stroke-width="1.5"/>
+<circle cx="637.0" cy="235.4" r="6.5" fill="#FFB224" stroke="#FFB224" stroke-width="1.5"/>
+<circle cx="614.0" cy="240.0" r="6.5" fill="#FFB224" stroke="#FFB224" stroke-width="1.5"/>
+<circle cx="591.0" cy="235.4" r="6.5" fill="#FFB224" stroke="#FFB224" stroke-width="1.5"/>
+<circle cx="571.6" cy="222.4" r="6.5" fill="#12151A" stroke="#8B919B" stroke-width="1.5"/>
+<circle cx="558.6" cy="203.0" r="6.5" fill="#FFB224" stroke="#FFB224" stroke-width="1.5"/>
+<circle cx="554.0" cy="180.0" r="6.5" fill="#FFB224" stroke="#FFB224" stroke-width="1.5"/>
+<circle cx="558.6" cy="157.0" r="6.5" fill="#FFB224" stroke="#FFB224" stroke-width="1.5"/>
+<circle cx="571.6" cy="137.6" r="6.5" fill="#FFB224" stroke="#FFB224" stroke-width="1.5"/>
+<circle cx="591.0" cy="124.6" r="6.5" fill="#FFB224" stroke="#FFB224" stroke-width="1.5"/>
+<text x="614.0" y="272.0" font-size="14" fill="#ECE8E1" text-anchor="middle">round 3</text>
+<text x="614.0" y="292.0" font-size="14" fill="#FFB224" text-anchor="middle">15 of 16</text>
+<circle cx="778.0" cy="180" r="60.0" fill="none" stroke="#262B33" stroke-width="1.5"/>
+<circle cx="778.0" cy="120.0" r="6.5" fill="#FFB224" stroke="#FFB224" stroke-width="1.5"/>
+<circle cx="801.0" cy="124.6" r="6.5" fill="#FFB224" stroke="#FFB224" stroke-width="1.5"/>
+<circle cx="820.4" cy="137.6" r="6.5" fill="#FFB224" stroke="#FFB224" stroke-width="1.5"/>
+<circle cx="833.4" cy="157.0" r="6.5" fill="#FFB224" stroke="#FFB224" stroke-width="1.5"/>
+<circle cx="838.0" cy="180.0" r="6.5" fill="#FFB224" stroke="#FFB224" stroke-width="1.5"/>
+<circle cx="833.4" cy="203.0" r="6.5" fill="#FFB224" stroke="#FFB224" stroke-width="1.5"/>
+<circle cx="820.4" cy="222.4" r="6.5" fill="#FFB224" stroke="#FFB224" stroke-width="1.5"/>
+<circle cx="801.0" cy="235.4" r="6.5" fill="#FFB224" stroke="#FFB224" stroke-width="1.5"/>
+<circle cx="778.0" cy="240.0" r="6.5" fill="#FFB224" stroke="#FFB224" stroke-width="1.5"/>
+<circle cx="755.0" cy="235.4" r="6.5" fill="#FFB224" stroke="#FFB224" stroke-width="1.5"/>
+<circle cx="735.6" cy="222.4" r="6.5" fill="#FFB224" stroke="#FFB224" stroke-width="1.5"/>
+<circle cx="722.6" cy="203.0" r="6.5" fill="#FFB224" stroke="#FFB224" stroke-width="1.5"/>
+<circle cx="718.0" cy="180.0" r="6.5" fill="#FFB224" stroke="#FFB224" stroke-width="1.5"/>
+<circle cx="722.6" cy="157.0" r="6.5" fill="#FFB224" stroke="#FFB224" stroke-width="1.5"/>
+<circle cx="735.6" cy="137.6" r="6.5" fill="#FFB224" stroke="#FFB224" stroke-width="1.5"/>
+<circle cx="755.0" cy="124.6" r="6.5" fill="#FFB224" stroke="#FFB224" stroke-width="1.5"/>
+<text x="778.0" y="272.0" font-size="14" fill="#ECE8E1" text-anchor="middle">round 4</text>
+<text x="778.0" y="292.0" font-size="14" fill="#FFB224" text-anchor="middle">16 of 16</text>
+<text x="40" y="340" font-size="13" fill="#8B919B">Each node sends 2 messages per round however big the cluster is; rounds needed grow like log(N).</text>
+</g></svg>

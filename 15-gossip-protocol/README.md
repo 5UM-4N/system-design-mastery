@@ -1,0 +1,115 @@
+# 15 · Gossip Protocol
+
+> Spread information to thousands of nodes with no coordinator, a few messages per node, and in a number of rounds that barely grows with cluster size.
+
+![A real 16-node run, round by round](../assets/15-gossip-protocol.svg)
+
+## The problem
+
+A cluster of 5,000 nodes needs every node to know a few things: which nodes are alive, who owns which part of the hash ring (chapter 03), and the latest config version. Options:
+
+- **One coordinator tells everyone.** It sends 5,000 messages per update, and when it goes down, nobody learns anything.
+- **Everyone tells everyone.** 5,000 × 5,000 = 25 million messages per round.
+
+**Gossip** does something closer to how rumours spread. Every node, every round, picks a random peer and swaps what it knows. No node is special, each node sends a constant number of messages per round, and news still reaches everyone quickly.
+
+## How it works
+
+**Rounds and random peers.** In each **round**, every live node picks **fanout** random peers (1 here) and exchanges its view with them. Here that's **push-pull**: both sides send what they know, so news travels in both directions.
+
+**Versioned state.** Each piece of information is a key with a **version** number. When two views disagree, the higher version wins. That makes merging order-independent: it doesn't matter who heard what first, everyone ends up with the newest value.
+
+**Why it's fast.** After round 1, a few nodes know; each of them tells someone in round 2, and so on. The number of informed nodes grows roughly geometrically at first, so the rounds needed grow with the **logarithm** of the cluster size. Going from 1,000 to 10,000 nodes adds about one round, not ten times as many.
+
+**Failure detection.** Each node increments its own **heartbeat** counter every round, and that counter gossips around like any other key. If a node hasn't seen a peer's heartbeat rise for more than `timeout` rounds, it **suspects** that peer is dead. Gossip carries both the information and the evidence that its sources are alive.
+
+## The code
+
+All in [gossip.py](gossip.py):
+
+- [`Node.merge`](gossip.py#L35-L40): higher version wins; a rising heartbeat records when that peer was last heard from.
+- [`tick`](gossip.py#L72-L85): every live node bumps its heartbeat, then gossips with random peers. All exchanges in a round use the views **as they were at the start of the round**, so news can't hop several times within one round. An earlier draft of this chapter forgot that and made gossip look faster than it really is.
+- [`_random_peers`](gossip.py#L87-L91): picks peers by index without building a list of everyone else, which would cost size × size per round. That's what made the 10,000-node run go from minutes to seconds.
+- [`suspects`](gossip.py#L105-L109): the timeout rule.
+
+## Run it
+
+```bash
+python demo.py
+python -m unittest
+```
+
+The demo is a simulation: all nodes live in one process, messages are dictionary copies, and message loss is a seeded coin flip. Real output:
+
+<!-- demo-output:start -->
+```text
+SIMULATION: nodes in one process, messages are dict copies, time is in rounds
+
+[1/3] One node learns 'config = v2'. Each node gossips with 1 random peer per round.
+         nodes   rounds until all know  log2(nodes)  messages per node
+            10                       3          3.3                6.0
+           100                       7          6.6               14.0
+         1,000                      10         10.0               20.0
+        10,000                      11         13.3               22.0
+
+[2/3] 1,000 nodes again, but 30% of messages are lost and 20% of nodes have crashed
+      rounds until every live node knows: 14 (vs 10 with no failures)
+
+[3/3] Failure detection: node 7 of 50 crashes at round 20. Each node suspects a peer
+      whose heartbeat counter hasn't risen for more than `timeout` rounds.
+      With 20% message loss, how many (observer, healthy peer) pairs were ever
+      wrongly suspected? 2,450 pairs are possible.
+        timeout  first to notice  all noticed  wrong pairs
+              2        +1 rounds    +8 rounds        2,429
+              6        +7 rounds   +13 rounds           58
+
+RESULT: 10,000 nodes learned an update in 11 rounds, each node sending 2 messages
+        a round, and the rumour still spread with 30% loss and 20% of nodes dead.
+        A short timeout noticed the crash sooner (+1 vs +7 rounds) but wrongly
+        suspected 2,429 healthy pairs, against 58 with the longer one.
+```
+<!-- demo-output:end -->
+
+What to notice:
+
+- **Logarithmic growth.** 10 → 10,000 nodes (1,000x) went from 3 to 11 rounds, close to log₂ of the cluster size, while each node sent 2 messages per round regardless of size.
+- **Robustness.** With 30% of messages lost *and* 200 of the 1,000 nodes dead, the update still reached every live node in 14 rounds instead of 10. There was no retry logic and no failover code: randomness routes around failure by itself.
+- **The detection trade-off.** A 2-round timeout noticed the crash one round later, but under 20% message loss it wrongly suspected healthy peers in almost every possible pair (2,429 of 2,450). A 6-round timeout took 7 rounds to notice but raised 58 false suspicions. The diagram above shows the slow tail too: 12 of 16 after round 2, then 15, then 16.
+
+## Trade-offs
+
+| | Gossip | Central coordinator | Broadcast to all |
+|---|---|---|---|
+| Messages per node per round | Constant (fanout) | Coordinator: N | N |
+| Time to reach everyone | ~log N rounds | One send per node | One round |
+| Single point of failure | None | The coordinator | None |
+| Consistency | Eventual, probabilistic | Immediate | Immediate if nothing is lost |
+
+- **The last few nodes are slow.** Early rounds inform many nodes each; the final stragglers are found only when someone happens to pick them. *Pull* helps here, because uninformed nodes ask, so push-pull beats pure push at the end.
+- **Message size grows with state.** Sending your whole view every round is fine for small state. Real systems send compact digests ("here are my versions") first and only the entries the other side is missing.
+- **One writer per key.** "Higher version wins" works because each key has one writer (a node's own heartbeat or status). If two nodes write the same key with the same version, views can disagree forever. Use per-node keys, or break ties by node ID.
+- **Suspicion should be cautious.** A simple timeout confuses "slow" with "dead". Under message loss or a long GC pause, healthy nodes get suspected. Real protocols add indirect checks and a suspicion phase before declaring a node dead.
+- **Anyone in the gossip can lie.** A compromised node can spread false state everywhere. Authenticate cluster members.
+
+## How it's done in production
+
+- **SWIM** (the "Scalable Weakly-consistent Infection-style Process Group Membership" protocol) separates failure detection from spreading the news. It spreads membership updates by piggybacking them on the ping, ping-req and ack messages it already sends for failure detection, so dissemination costs no extra packets. The paper shows an update reaches the group within λ·log *n* protocol periods for a small constant λ. Its *suspicion* mechanism marks an unresponsive member "suspected" first, and declares it faulty only after a timeout, which the paper describes as trading a longer detection time for fewer false failure detections. That's the trade-off in part 3.
+- **HashiCorp memberlist** is "based on SWIM", with additional extensions called **Lifeguard** that make it "more robust in the presence of slow message processing".
+- **Apache Cassandra** gossips cluster state: every second, every node picks a random other node to exchange gossip endpoint state with, and also gossips with a seed node if it didn't happen to pick one.
+
+## Interview angle
+
+1. "How do thousands of nodes learn about membership changes without a central server?" Gossip: periodic exchanges with random peers, versioned state, and convergence in about log N rounds. *Likely follow-up:* what's the per-node cost? Constant messages per round, independent of N.
+2. "Why does gossip converge in log N rounds?" The informed set grows roughly geometrically while most nodes are uninformed, then a pull phase mops up the stragglers. *Follow-up:* what does fanout change? A higher fanout means fewer rounds but more messages.
+3. "How would you detect failed nodes with gossip?" Heartbeat counters gossiped like any other state, with suspicion after a timeout. Better: SWIM-style direct pings, indirect pings through other members, and a suspicion phase before declaring a node dead.
+4. "Your failure detector keeps flagging healthy nodes during GC pauses. What do you change?" Lengthen the timeout or add a suspicion phase, use indirect probes, or use an adaptive detector that learns each peer's normal delay. Accept slower detection in exchange.
+5. "Gossip messages are getting huge. Why, and how do you fix it?" Full-state exchange grows with cluster size. Send digests of keys and versions first and transfer only the differences. Expire state for long-departed nodes.
+6. "A network partition splits the cluster in two. What does gossip do?" Each side converges on its own view and suspects the other side is dead. After healing, newer versions win and the views merge. Gossip doesn't decide who's right during a partition; that needs a majority (chapter 10).
+7. "How do new nodes join?" They need at least one contact: well-known seed nodes. They gossip with a seed, learn the membership, and then gossip normally. Seeds aren't special after that.
+8. "Gossip or a coordination service like ZooKeeper or etcd for cluster membership?" Coordination services give strongly consistent membership with a smaller maximum cluster size. Gossip scales to thousands of nodes with eventual consistency. Many systems use gossip for liveness and a consensus store for decisions that must be exact.
+
+## Go further
+
+- Das, Gupta and Motivala, [SWIM: Scalable Weakly-consistent Infection-style Process Group Membership Protocol](https://www.cs.cornell.edu/projects/Quicksilver/public_pdfs/SWIM.pdf): piggybacked dissemination and the suspicion mechanism.
+- HashiCorp, [memberlist](https://github.com/hashicorp/memberlist): SWIM with Lifeguard extensions.
+- Apache Cassandra, [Dynamo-style architecture](https://cassandra.apache.org/doc/latest/cassandra/architecture/dynamo.html): the gossip section.

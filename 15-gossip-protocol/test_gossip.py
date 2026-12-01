@@ -1,0 +1,91 @@
+"""Tests for gossip.py."""
+
+from __future__ import annotations
+
+import random
+import unittest
+
+from gossip import Cluster, Node
+
+
+class NodeMergeTest(unittest.TestCase):
+    def test_higher_version_wins_and_lower_is_ignored(self) -> None:
+        node = Node(0, view={"k": (2, "new")})
+        node.merge({"k": (1, "old")}, now=5)
+        self.assertEqual(node.view["k"], (2, "new"))
+        node.merge({"k": (3, "newer")}, now=5)
+        self.assertEqual(node.view["k"], (3, "newer"))
+
+    def test_a_rising_heartbeat_records_when_the_peer_was_heard(self) -> None:
+        node = Node(0)
+        node.merge({"hb:4": (7, "")}, now=12)
+        self.assertEqual(node.last_heard[4], 12)
+
+
+class SpreadTest(unittest.TestCase):
+    def test_everyone_learns_an_update(self) -> None:
+        cluster = Cluster(200, random.Random(1), heartbeats=False)
+        cluster.set(0, "k", "v")
+        self.assertIsNotNone(cluster.rounds_until_all_know("k", "v"))
+        self.assertEqual(cluster.knows("k", "v"), 200)
+
+    def test_rounds_grow_slowly_with_cluster_size(self) -> None:
+        def rounds(size: int) -> int:
+            cluster = Cluster(size, random.Random(size), heartbeats=False)
+            cluster.set(0, "k", "v")
+            return cluster.rounds_until_all_know("k", "v")
+
+        # 100x more nodes should need only a few more rounds, nowhere near 100x.
+        self.assertLessEqual(rounds(2000) - rounds(20), 6)
+
+    def test_a_newer_value_replaces_an_older_one_everywhere(self) -> None:
+        cluster = Cluster(50, random.Random(2), heartbeats=False)
+        cluster.set(0, "k", "v1")
+        cluster.rounds_until_all_know("k", "v1")
+        cluster.set(9, "k", "v2")
+        self.assertIsNotNone(cluster.rounds_until_all_know("k", "v2"))
+
+    def test_spreads_despite_loss_and_crashes(self) -> None:
+        rng = random.Random(3)
+        cluster = Cluster(300, rng, loss=0.3, heartbeats=False)
+        for node in cluster.nodes[100:160]:
+            node.alive = False
+        cluster.set(0, "k", "v")
+        self.assertIsNotNone(cluster.rounds_until_all_know("k", "v", limit=60))
+
+    def test_each_node_sends_two_messages_per_round(self) -> None:
+        cluster = Cluster(100, random.Random(4), heartbeats=False)
+        cluster.tick()
+        self.assertEqual(cluster.messages, 200)  # fanout 1, push and pull
+
+    def test_peers_are_never_the_node_itself(self) -> None:
+        cluster = Cluster(5, random.Random(5), fanout=4, heartbeats=False)
+        for node_id in range(5):
+            self.assertNotIn(node_id, cluster._random_peers(node_id))
+
+
+class FailureDetectionTest(unittest.TestCase):
+    def test_a_crashed_node_becomes_suspected_by_everyone(self) -> None:
+        cluster = Cluster(20, random.Random(6), timeout=4)
+        for _ in range(10):
+            cluster.tick()
+        cluster.nodes[3].alive = False
+        for _ in range(20):
+            cluster.tick()
+        self.assertTrue(all(3 in cluster.suspects(n.id) for n in cluster.nodes if n.alive))
+
+    def test_without_loss_healthy_nodes_are_not_suspected(self) -> None:
+        cluster = Cluster(20, random.Random(7), timeout=8)
+        for _ in range(30):
+            cluster.tick()
+        self.assertTrue(all(not cluster.suspects(n.id) for n in cluster.nodes))
+
+    def test_bad_configuration_raises(self) -> None:
+        for kwargs in ({"size": 1}, {"size": 5, "fanout": 5}, {"size": 5, "loss": 1.0},
+                       {"size": 5, "timeout": 0}):
+            with self.assertRaises(ValueError):
+                Cluster(rng=random.Random(1), **kwargs)
+
+
+if __name__ == "__main__":
+    unittest.main()
