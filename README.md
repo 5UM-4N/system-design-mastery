@@ -31,7 +31,7 @@ Each chapter folder has the same four files: `README.md` (the lesson), the imple
 | 10 | [Leader Election](10-leader-election/) | heartbeats, term numbers | In review |
 | 11 | [Write-Ahead Log](11-write-ahead-log/) | append-only log, crash recovery | In review |
 | 12 | [Database Sharding](12-database-sharding/) | range vs. hash partitioning | In review |
-| 13 | Idempotency Keys & Retries | deduplication, exponential backoff | Planned |
+| 13 | [Idempotency Keys & Retries](13-idempotency-and-retries/) | deduplication, exponential backoff | In review |
 | 14 | Event Sourcing | event store, state projection | Planned |
 | 15 | Gossip Protocol | epidemic broadcast, convergence | Planned |
 | 16 | Geohashing | spatial indexing, proximity search | Planned |
