@@ -324,4 +324,19 @@ QUESTIONS: list[Q] = [
      ("A lock per key", "Requests refresh the entry early with a probability that rises near "
       "expiry", "A longer TTL", "Serving stale data forever"), 1,
      "One request usually refreshes it before it expires, so almost nobody waits."),
+    ("21", "An edge has an expired copy tagged \"v7\" and the page hasn't changed. What does the "
+     "origin send?", ("The full page again", "304 Not Modified, with no body", "404",
+                      "A redirect"), 1,
+     "If-None-Match lets the origin confirm the copy is current without resending it."),
+    ("21", "Why might the same product page get a 34% hit rate instead of 79%?",
+     ("Slow origin", "Tracking parameters and query order split one page into many cache keys",
+      "Too many edges", "Short max-age"), 1,
+     "Normalize the key: drop tracking parameters and sort the rest."),
+    ("21", "What does stale-while-revalidate do?",
+     ("Deletes stale copies", "Serves the stale copy immediately while refreshing in the "
+      "background", "Blocks until the origin answers", "Disables caching"), 1,
+     "No user waits on the refresh; the cost is briefly serving old content."),
+    ("21", "Which directive sets a lifetime only for shared caches like a CDN?",
+     ("max-age", "s-maxage", "no-store", "private"), 1,
+     "RFC 9111: s-maxage overrides max-age for shared caches only."),
 ]

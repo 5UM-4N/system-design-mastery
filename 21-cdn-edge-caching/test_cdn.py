@@ -1,0 +1,79 @@
+"""Tests for cdn.py."""
+
+from __future__ import annotations
+
+import unittest
+
+from cdn import Edge, Origin, normalized_key, raw_key
+
+
+def origin(max_age: float = 60, swr: float = 0, change_every: float = 1000) -> Origin:
+    return Origin(lambda path, now: int(now // change_every), 1000, max_age, swr)
+
+
+URL = "https://shop.example/p/1?lang=en"
+
+
+class CacheKeyTest(unittest.TestCase):
+    def test_tracking_parameters_and_order_do_not_split_the_key(self) -> None:
+        a = normalized_key("https://s.example/p?b=2&a=1&utm_source=x")
+        b = normalized_key("https://s.example/p?a=1&b=2")
+        self.assertEqual(a, b)
+
+    def test_real_parameters_still_matter(self) -> None:
+        self.assertNotEqual(normalized_key("https://s.example/p?lang=en"),
+                            normalized_key("https://s.example/p?lang=fr"))
+
+    def test_raw_key_keeps_every_spelling(self) -> None:
+        self.assertNotEqual(raw_key("https://s.example/p?a=1&b=2"),
+                            raw_key("https://s.example/p?b=2&a=1"))
+
+
+class EdgeTest(unittest.TestCase):
+    def test_first_request_misses_then_hits_while_fresh(self) -> None:
+        edge = Edge(origin())
+        self.assertEqual([edge.get(URL, 0), edge.get(URL, 59)], ["MISS", "HIT"])
+        self.assertEqual(edge.origin.requests, 1)
+
+    def test_unchanged_content_is_revalidated_without_a_body(self) -> None:
+        edge = Edge(origin())
+        edge.get(URL, 0)
+        self.assertEqual(edge.get(URL, 61), "REVALIDATED")
+        self.assertEqual(edge.origin.bytes_sent, 1000)  # only the first, full response
+
+    def test_changed_content_is_fetched_in_full(self) -> None:
+        edge = Edge(origin(change_every=50))
+        edge.get(URL, 0)
+        self.assertEqual(edge.get(URL, 61), "MISS")
+        self.assertEqual(edge.origin.bytes_sent, 2000)
+
+    def test_without_etags_every_refresh_sends_the_body(self) -> None:
+        edge = Edge(origin(), use_etags=False)
+        edge.get(URL, 0)
+        edge.get(URL, 61)
+        self.assertEqual(edge.origin.bytes_sent, 2000)
+
+    def test_stale_while_revalidate_serves_immediately(self) -> None:
+        edge = Edge(origin(swr=30))
+        edge.get(URL, 0)
+        self.assertEqual(edge.get(URL, 70), "STALE")
+        self.assertEqual(edge.get(URL, 75), "HIT")  # the background refresh landed
+        self.assertEqual(edge.get(URL, 70 + 60 + 31), "REVALIDATED")  # beyond the window
+
+    def test_hit_rate_counts_hits_and_stale(self) -> None:
+        edge = Edge(origin(swr=30))
+        for now in (0, 10, 70):
+            edge.get(URL, now)
+        self.assertAlmostEqual(edge.hit_rate, 2 / 3)
+        self.assertEqual(Edge(origin()).hit_rate, 0.0)
+
+    def test_each_edge_has_its_own_cache(self) -> None:
+        shared = origin()
+        left, right = Edge(shared), Edge(shared)
+        left.get(URL, 0)
+        self.assertEqual(right.get(URL, 1), "MISS")
+        self.assertEqual(shared.requests, 2)
+
+
+if __name__ == "__main__":
+    unittest.main()

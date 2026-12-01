@@ -1,0 +1,110 @@
+"""A CDN edge cache: serve from nearby, revalidate cheaply, and get the cache key right.
+
+A *CDN* (content delivery network) runs caches, called *edges*, in many cities. A user talks to
+the nearest edge; only when the edge doesn't have a fresh copy does it ask your server, the
+*origin*. Done well, the origin sees a small fraction of the traffic and users get answers from
+a few milliseconds away.
+
+Reading order:
+    1. Origin      - the real server: content, versions (ETags), and caching headers.
+    2. cache_key   - which requests count as "the same thing" (the most common CDN mistake).
+    3. Edge        - fresh hit, stale-while-revalidate, conditional revalidation, or full miss.
+
+Terms used below (all standard HTTP):
+    max-age                - how many seconds a response stays fresh in a cache.
+    ETag                   - a version label for a response, like "v7".
+    If-None-Match / 304    - "I have version v7: still current?" If yes, the origin answers
+                             304 Not Modified with no body, so the edge keeps its copy.
+    stale-while-revalidate - after max-age, keep serving the stale copy for a few more seconds
+                             while refreshing it in the background, so nobody waits.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from functools import lru_cache
+from typing import Callable
+from urllib.parse import parse_qsl, urlencode, urlsplit
+
+TRACKING_PARAMS = {"utm_source", "utm_medium", "utm_campaign", "fbclid", "gclid"}
+
+
+def raw_key(url: str) -> str:
+    return url  # every distinct spelling of a URL is its own cache entry
+
+
+@lru_cache(maxsize=100_000)  # the same URLs repeat constantly; parse each spelling once
+def normalized_key(url: str) -> str:
+    """Drop tracking parameters and sort the rest: same page, same key."""
+    parts = urlsplit(url)
+    query = sorted((k, v) for k, v in parse_qsl(parts.query) if k not in TRACKING_PARAMS)
+    return f"{parts.scheme}://{parts.netloc}{parts.path}?{urlencode(query)}"
+
+
+class Origin:
+    def __init__(self, versions: Callable[[str, float], int], body_bytes: int,
+                 max_age: float, stale_while_revalidate: float = 0.0) -> None:
+        self.versions = versions  # (path, time) -> content version number
+        self.body_bytes = body_bytes
+        self.max_age = max_age
+        self.swr = stale_while_revalidate
+        self.requests = 0
+        self.bytes_sent = 0
+
+    def fetch(self, url: str, now: float, if_none_match: str | None = None) -> tuple[int, str]:
+        """Returns (status, etag). A matching If-None-Match gets a 304 with no body."""
+        self.requests += 1
+        etag = f'"v{self.versions(urlsplit(url).path, now)}"'
+        if if_none_match == etag:
+            return 304, etag  # "your copy is still current": headers only, no body
+        self.bytes_sent += self.body_bytes
+        return 200, etag
+
+
+@dataclass
+class Entry:
+    etag: str
+    stored_at: float
+
+
+class Edge:
+    def __init__(self, origin: Origin, key: Callable[[str], str] = normalized_key,
+                 use_etags: bool = True) -> None:
+        self.origin = origin
+        self.key = key
+        self.use_etags = use_etags
+        self.entries: dict[str, Entry] = {}
+        self.outcomes: dict[str, int] = {}
+        self.first_fetches = 0  # misses for keys this edge had never seen
+
+    def get(self, url: str, now: float) -> str:
+        """Serve one request. Returns how: HIT, STALE, REVALIDATED (304), or MISS."""
+        key = self.key(url)
+        entry = self.entries.get(key)
+        age = now - entry.stored_at if entry else None
+        if entry and age < self.origin.max_age:
+            outcome = "HIT"
+        elif entry and age < self.origin.max_age + self.origin.swr:
+            outcome = "STALE"  # serve the old copy now; refresh behind the user's back
+            self._refresh(url, key, entry, now)
+        elif entry:
+            outcome = "REVALIDATED" if self._refresh(url, key, entry, now) == 304 else "MISS"
+        else:
+            _, etag = self.origin.fetch(url, now)
+            self.entries[key] = Entry(etag, now)
+            self.first_fetches += 1
+            outcome = "MISS"
+        self.outcomes[outcome] = self.outcomes.get(outcome, 0) + 1
+        return outcome
+
+    def _refresh(self, url: str, key: str, entry: Entry, now: float) -> int:
+        # Conditional request: send our ETag; an unchanged page costs headers, not the body.
+        status, etag = self.origin.fetch(url, now, entry.etag if self.use_etags else None)
+        self.entries[key] = Entry(etag, now)
+        return status
+
+    @property
+    def hit_rate(self) -> float:
+        total = sum(self.outcomes.values())
+        served_here = self.outcomes.get("HIT", 0) + self.outcomes.get("STALE", 0)
+        return served_here / total if total else 0.0

@@ -44,6 +44,7 @@ That's chapter 03's real output: adding a server moves 80% of keys with `hash % 
 | 03 | [Consistent Hashing](03-consistent-hashing/) | Adding a 5th server moves 80% of keys with `hash % N` and 17% with a hash ring, and shows why Python's `hash()` breaks it |
 | 05 | [URL Shortener](05-url-shortener/) | From one known sequential code, an attacker finds all 999 other links; 10,000 guesses at random codes find 0 |
 | 20 | [Caching Strategies](20-caching-strategies/) | Cache-aside hit 65.8% against write-through's 95.0%; a hot key's stampede of about 41 database loads drops to 1 with single-flight or XFetch |
+| 21 | [CDN & Edge Caching](21-cdn-edge-caching/) | Origin requests fell from 50,000 to 10,565 and latency from 170 to 52 ms; ETags cut origin bytes from 528 to 161 MB; a raw cache key cut hits from 79% to 34% |
 | 08 | [Bloom Filter](08-bloom-filter/) | 23.4 KB answers "definitely not here" for 99% of missing keys with zero false negatives; overfilled 5x, it's wrong 83% of the time |
 | 12 | [Database Sharding](12-database-sharding/) | Range sharding on increasing IDs sends 100% of new writes to one shard; hashing fixes that but makes every range query ask all shards |
 | 16 | [Geohashing](16-geohashing/) | Two points 69 m apart share no prefix; searching 9 cells checks 454 shops instead of 50,000, while skipping the neighbours misses 52% |
