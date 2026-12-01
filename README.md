@@ -1,46 +1,105 @@
 ![system-design-mastery](assets/banner.svg)
 
-System design concepts implemented as small, tested Python modules you can read in one sitting and run with one command. Each chapter is about 150 lines of standard-library Python 3.11+, with nothing to install.
+[![CI](https://github.com/mannietech15/system-design-mastery/actions/workflows/ci.yml/badge.svg)](https://github.com/mannietech15/system-design-mastery/actions/workflows/ci.yml)
 
-It's written for developers learning system design, preparing for interviews, or wanting a reference implementation to point a colleague at.
+**Most system design resources tell you how things work. This one lets you run them.**
 
-## How to use this repo
+18 core system design concepts, each as roughly 150 lines of readable Python that you run with one command, and that **shows you the idea working**: the double charge an idempotency key prevents, the 80% of keys that move when you add a server to `hash % N`, the committed write a Raft cluster refuses to lose. Each chapter then tells you what real systems do differently, and what interviewers will ask you about it.
+
+- **Runnable, not just readable.** `python demo.py` prints the concept happening. No frameworks, no `pip install`: Python 3.11+ standard library only.
+- **Every number is real.** CI checks each README's output against a fresh run on Linux, macOS and Windows. Nothing is typed by hand.
+- **Built for interviews.** 144 interview questions, each with an answer hint and the follow-up you'll likely get next.
+- **Sourced.** Every claim about Redis, Stripe, Cassandra, AWS, Raft and the rest links to a primary source: official docs, the original paper, or the engineering blog.
+- **Tested.** 195 unit tests, including property tests ("a hash ring only moves keys to the new node") and chaos tests ("no two Raft nodes ever apply different commands").
+
+## Start in 30 seconds
 
 ```bash
 git clone https://github.com/mannietech15/system-design-mastery.git
-cd system-design-mastery/01-rate-limiter
-python demo.py
-python -m unittest
+cd system-design-mastery/03-consistent-hashing
+python demo.py          # watch it work
+python -m unittest      # see what it guarantees
 ```
 
-Each chapter folder has the same four files: `README.md` (the lesson), the implementation, `demo.py`, and the tests.
+Then read that chapter's README.
 
-## Chapters
+## The chapters
 
-| # | Chapter | Concepts | Status |
-|---|---|---|---|
-| 01 | [Rate Limiter](01-rate-limiter/) | token bucket, sliding window | In review |
-| 02 | [LRU Cache](02-lru-cache/) | eviction, O(1) design | In review |
-| 03 | [Consistent Hashing](03-consistent-hashing/) | hash ring, virtual nodes | In review |
-| 04 | [Load Balancer](04-load-balancer/) | round robin, health checks | In review |
-| 05 | [URL Shortener](05-url-shortener/) | base62, caching | In review |
-| 06 | [Message Queue](06-message-queue/) | pub/sub, delivery guarantees | In review |
-| 07 | [Circuit Breaker](07-circuit-breaker/) | failure detection, half-open state | In review |
-| 08 | [Bloom Filter](08-bloom-filter/) | bit array, false positives | In review |
-| 09 | [Distributed Lock](09-distributed-lock/) | leases, fencing tokens | In review |
-| 10 | [Leader Election](10-leader-election/) | heartbeats, term numbers | In review |
-| 11 | [Write-Ahead Log](11-write-ahead-log/) | append-only log, crash recovery | In review |
-| 12 | [Database Sharding](12-database-sharding/) | range vs. hash partitioning | In review |
-| 13 | [Idempotency Keys & Retries](13-idempotency-and-retries/) | deduplication, exponential backoff | In review |
-| 14 | [Event Sourcing](14-event-sourcing/) | event store, state projection | In review |
-| 15 | [Gossip Protocol](15-gossip-protocol/) | epidemic broadcast, convergence | In review |
-| 16 | [Geohashing](16-geohashing/) | spatial indexing, proximity search | In review |
-| 17 | [Merkle Trees](17-merkle-trees/) | hash trees, anti-entropy sync | In review |
-| 18 | [Raft Consensus](18-raft-consensus/) | leader election, log replication | In review |
+### Part 1 · Handling traffic
+
+| # | Chapter | What the demo proves |
+|---|---|---|
+| 01 | [Rate Limiter](01-rate-limiter/) | Both algorithms cut a 30-request burst to 10, then disagree: the token bucket allows 9 more in the next half second, the sliding window allows 0 |
+| 04 | [Load Balancer](04-load-balancer/) | Least connections cuts average request time from 4.67 to 2.53 ticks around one slow server; health checks let 2 requests hit a dead one first |
+| 07 | [Circuit Breaker](07-circuit-breaker/) | Turns 73 two-second timeouts into instant failures, saving 146 s of waiting, yet trips 2.4 s *after* the outage, for a reason you need to know |
+| 13 | [Idempotency Keys & Retries](13-idempotency-and-retries/) | Lost replies charge 181 customers twice without idempotency keys and none with them; jitter cuts a 1,000-request retry spike to 165 |
+
+### Part 2 · Storing and finding data at scale
+
+| # | Chapter | What the demo proves |
+|---|---|---|
+| 02 | [LRU Cache](02-lru-cache/) | A cache holding 1% of the keys serves 21% of requests; 20% of the keys serves 69% |
+| 03 | [Consistent Hashing](03-consistent-hashing/) | Adding a 5th server moves 80% of keys with `hash % N` and 17% with a hash ring, and shows why Python's `hash()` breaks it |
+| 05 | [URL Shortener](05-url-shortener/) | From one known sequential code, an attacker finds all 999 other links; 10,000 guesses at random codes find 0 |
+| 08 | [Bloom Filter](08-bloom-filter/) | 23.4 KB answers "definitely not here" for 99% of missing keys with zero false negatives; overfilled 5x, it's wrong 83% of the time |
+| 12 | [Database Sharding](12-database-sharding/) | Range sharding on increasing IDs sends 100% of new writes to one shard; hashing fixes that but makes every range query ask all shards |
+| 16 | [Geohashing](16-geohashing/) | Two points 69 m apart share no prefix; searching 9 cells checks 454 shops instead of 50,000, while skipping the neighbours misses 52% |
+
+### Part 3 · Never losing a write
+
+| # | Chapter | What the demo proves |
+|---|---|---|
+| 06 | [Message Queue](06-message-queue/) | A worker crash causes 2 duplicate deliveries, a zombie worker's stale acknowledgement is refused, and a poison message reaches the dead-letter queue |
+| 11 | [Write-Ahead Log](11-write-ahead-log/) | Every acknowledged write survives a crash, a half-written record is cut off safely, and damage mid-log stops start-up instead of deleting 6 good records |
+| 14 | [Event Sourcing](14-event-sourcing/) | Two servers overdraw an account to -50 without a version check; with one, the second withdrawal is re-decided and refused |
+
+### Part 4 · Coordinating many machines
+
+| # | Chapter | What the demo proves |
+|---|---|---|
+| 09 | [Distributed Lock](09-distributed-lock/) | A client paused past its lease overwrites newer data even though the lock service worked perfectly; fencing tokens reject the stale write |
+| 10 | [Leader Election](10-leader-election/) | A crashed leader is replaced in 190 ms; during a partition two nodes believe they lead; identical timeouts deadlock 100 of 100 elections |
+| 15 | [Gossip Protocol](15-gossip-protocol/) | 10,000 nodes learn an update in 11 rounds at 2 messages per node per round, even with 30% message loss and 20% of nodes dead |
+| 17 | [Merkle Trees](17-merkle-trees/) | 47 hash comparisons find 3 differences among 100,000 keys, and one hashing shortcut lets a forged dataset match the real root |
+| 18 | [Raft Consensus](18-raft-consensus/) | In 200 randomized crash-and-partition runs: 0 safety violations with Raft's voting rule, 190 without it |
+
+## Ace the interview: classic prompts and the chapters that answer them
+
+| When the interviewer says... | Read | What you'll be able to discuss |
+|---|---|---|
+| "Design a rate limiter" | 01, 13, 04 | Token bucket vs. sliding window, Redis + Lua atomicity, global limits across regions, 429 + `Retry-After` |
+| "Design TinyURL" | 05, 02, 12, 01 | Base62, collision maths, enumeration attacks, 301 vs. 302, caching the read path, sharding the store |
+| "Design a distributed cache" | 02, 03, 15, 17 | Eviction, consistent hashing with virtual nodes, hot keys, membership by gossip, repairing replicas |
+| "Design a key-value store" (Dynamo, Cassandra) | 03, 08, 11, 15, 17, 18 | Partitioning, Bloom filters on the read path, durability, failure detection, anti-entropy, consensus |
+| "Design a payment system" | 13, 06, 14, 09 | Idempotency keys, at-least-once delivery, an event-sourced ledger, optimistic concurrency, fencing |
+| "Design a notification or email service" | 06, 13, 07 | Queues and fan-out, dead-letter queues, retries with jitter, breakers on flaky providers |
+| "Design nearby drivers" (Uber, Yelp) | 16, 12, 02 | Geohash cells and neighbours, sharding by region, caching hot areas, moving objects |
+| "Design a job scheduler" | 09, 10, 06 | Leases and fencing so a job runs once, electing the scheduler, queues for the work |
+| "Design a config or coordination service" | 10, 18, 09 | Terms and majorities, log replication, odd cluster sizes, leases built on consensus |
+| "Design a chat or messaging app" | 06, 04, 12, 13 | Per-conversation ordering, connection balancing, sharding by user, duplicate-safe delivery |
+
+## What's inside every chapter
+
+1. **The problem**, as a concrete scenario with real-feeling numbers.
+2. **How it works**, with a diagram and every term defined before it's used.
+3. **The code**: about 150 commented lines, with README links to the exact lines that matter.
+4. **A deterministic demo** whose real output is in the README, plus what to notice in it.
+5. **Trade-offs**: the approach against its alternatives, and what the chapter deliberately leaves out.
+6. **How it's done in production**, with every claim linked to a primary source.
+7. **8 interview questions**, each with an answer hint and the likely follow-up.
+8. **Go further**: papers, docs and talks.
+
+## How to study
+
+- **Interview in two weeks:** 01, 05, 02, 03, 04, 13, 06, 12. Run each demo, then answer that chapter's interview questions out loud before reading the hints.
+- **Fundamentals first:** go in number order. Later chapters import earlier ones (05 uses 02's cache, 12 uses 03's hash, 18 builds on 10's election), so each one builds on what you've already read.
+- **Distributed systems deep dive:** 09, 10, 15, 17, 18, after 03 and 11.
+
+The best way to learn any chapter: change one constant in `demo.py`, predict the new output, then run it.
 
 ## Contributing
 
-Corrections, new chapters and translations are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first.
+Corrections, new chapters and translations are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first: every chapter follows the same structure, and CI checks that README output matches a real run.
 
 ## Contributors
 
