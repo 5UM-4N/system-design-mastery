@@ -14,7 +14,7 @@
 
 ## How it works
 
-**Base62.** A code is just a number written with 62 symbols (`0-9`, `a-z`, `A-Z`) instead of 10. Every one of them is safe in a URL. Seven characters give 62⁷ ≈ 3.5 trillion codes.
+**Base62.** A code is just a number written with 62 symbols (`0-9`, `a-z`, `A-Z`) instead of 10. Every one of them is safe in a URL. Seven characters give 62⁷, about 3.5 trillion, codes.
 
 **Choosing the next code.** This is where designs differ, and the chapter implements two:
 
