@@ -130,6 +130,7 @@ Corrections, new chapters and translations are welcome. Read [CONTRIBUTING.md](C
 ## Contributors
 
 - [mannietech15](https://github.com/mannietech15): author and maintainer
+- [Olaoye Paul Kolade (Codre01)](https://github.com/Codre01): contributor
 
 ## License
 
