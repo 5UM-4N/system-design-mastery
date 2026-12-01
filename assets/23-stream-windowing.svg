@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" width="900" height="440" role="img" aria-label="Left: taps happen in minutes 0, 1 and 2 and arrive shortly after, except one from an offline phone that happened in minute 0 and arrived in minute 2. Right: for one window, collect taps, wait max_delay, publish the first result, publish corrections during allowed lateness, then free the state and drop later taps.">
+<defs><marker id="mm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8B919B"/></marker><marker id="cm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#FF5A4E"/></marker></defs>
+<rect width="900" height="440" rx="12" fill="#0B0D10" stroke="#262B33" stroke-width="1.5"/>
+<line x1="430" y1="30" x2="430" y2="410" stroke="#262B33" stroke-width="1.5"/>
+<g font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+<text x="40" y="44" font-size="18" font-weight="700" fill="#ECE8E1">When it happened vs when it arrived</text>
+<text x="460" y="44" font-size="18" font-weight="700" fill="#ECE8E1">The life of one minute's count</text>
+<text x="40" y="70" font-size="13" fill="#8B919B">event time (happened)</text>
+<rect x="60" y="82" width="104" height="36" rx="6" fill="#151A21" stroke="#262B33" stroke-width="1.5"/>
+<rect x="170" y="82" width="104" height="36" rx="6" fill="#151A21" stroke="#262B33" stroke-width="1.5"/>
+<rect x="280" y="82" width="104" height="36" rx="6" fill="#151A21" stroke="#262B33" stroke-width="1.5"/>
+<rect x="60" y="272" width="104" height="36" rx="6" fill="#151A21" stroke="#262B33" stroke-width="1.5"/>
+<text x="112.0" y="324" font-size="12" fill="#8B919B" text-anchor="middle">minute 0</text>
+<rect x="170" y="272" width="104" height="36" rx="6" fill="#151A21" stroke="#262B33" stroke-width="1.5"/>
+<text x="222.0" y="324" font-size="12" fill="#8B919B" text-anchor="middle">minute 1</text>
+<rect x="280" y="272" width="104" height="36" rx="6" fill="#151A21" stroke="#262B33" stroke-width="1.5"/>
+<text x="332.0" y="324" font-size="12" fill="#8B919B" text-anchor="middle">minute 2</text>
+<line x1="80" y1="106" x2="92" y2="282" stroke="#8B919B" stroke-width="1.2" marker-end="url(#mm)"/>
+<circle cx="80" cy="100" r="5" fill="#3DD6B5"/>
+<circle cx="92" cy="290" r="5" fill="#3DD6B5"/>
+<line x1="118" y1="106" x2="126" y2="282" stroke="#8B919B" stroke-width="1.2" marker-end="url(#mm)"/>
+<circle cx="118" cy="100" r="5" fill="#3DD6B5"/>
+<circle cx="126" cy="290" r="5" fill="#3DD6B5"/>
+<line x1="150" y1="106" x2="158" y2="282" stroke="#8B919B" stroke-width="1.2" marker-end="url(#mm)"/>
+<circle cx="150" cy="100" r="5" fill="#3DD6B5"/>
+<circle cx="158" cy="290" r="5" fill="#3DD6B5"/>
+<line x1="196" y1="106" x2="204" y2="282" stroke="#8B919B" stroke-width="1.2" marker-end="url(#mm)"/>
+<circle cx="196" cy="100" r="5" fill="#3DD6B5"/>
+<circle cx="204" cy="290" r="5" fill="#3DD6B5"/>
+<line x1="240" y1="106" x2="247" y2="282" stroke="#8B919B" stroke-width="1.2" marker-end="url(#mm)"/>
+<circle cx="240" cy="100" r="5" fill="#3DD6B5"/>
+<circle cx="247" cy="290" r="5" fill="#3DD6B5"/>
+<line x1="256" y1="106" x2="262" y2="282" stroke="#8B919B" stroke-width="1.2" marker-end="url(#mm)"/>
+<circle cx="256" cy="100" r="5" fill="#3DD6B5"/>
+<circle cx="262" cy="290" r="5" fill="#3DD6B5"/>
+<line x1="318" y1="106" x2="324" y2="282" stroke="#8B919B" stroke-width="1.2" marker-end="url(#mm)"/>
+<circle cx="318" cy="100" r="5" fill="#3DD6B5"/>
+<circle cx="324" cy="290" r="5" fill="#3DD6B5"/>
+<line x1="352" y1="106" x2="360" y2="282" stroke="#8B919B" stroke-width="1.2" marker-end="url(#mm)"/>
+<circle cx="352" cy="100" r="5" fill="#3DD6B5"/>
+<circle cx="360" cy="290" r="5" fill="#3DD6B5"/>
+<line x1="132" y1="106" x2="300" y2="282" stroke="#FF5A4E" stroke-width="2" marker-end="url(#cm)"/>
+<circle cx="132" cy="100" r="6" fill="#FF5A4E"/>
+<circle cx="300" cy="290" r="6" fill="#FF5A4E"/>
+<rect x="36" y="246" width="164" height="20" rx="4" fill="#0B0D10"/>
+<text x="40" y="260" font-size="13" fill="#8B919B">processing time (arrived)</text>
+<text x="40" y="364" font-size="13" fill="#FF5A4E">offline phone: happened in minute 0, arrived in minute 2</text>
+<text x="40" y="388" font-size="13" fill="#8B919B">Count by arrival and it lands in the wrong minute.</text>
+<text x="40" y="406" font-size="13" fill="#8B919B">Count by event time and you must decide how long to wait.</text>
+<rect x="460" y="70" width="400" height="50" rx="8" fill="#151A21" stroke="#3DD6B5" stroke-width="1.8"/>
+<text x="478" y="91" font-size="14" font-weight="700" fill="#3DD6B5">collect taps for the minute</text>
+<text x="478" y="110" font-size="12.5" fill="#8B919B">window [0, 60) is open</text>
+<line x1="660" y1="120" x2="660" y2="134" stroke="#8B919B" stroke-width="1.5" marker-end="url(#mm)"/>
+<rect x="460" y="136" width="400" height="50" rx="8" fill="#151A21" stroke="#FFB224" stroke-width="1.8"/>
+<text x="478" y="157" font-size="14" font-weight="700" fill="#FFB224">wait max_delay</text>
+<text x="478" y="176" font-size="12.5" fill="#8B919B">watermark = newest event time minus max_delay</text>
+<line x1="660" y1="186" x2="660" y2="200" stroke="#8B919B" stroke-width="1.5" marker-end="url(#mm)"/>
+<rect x="460" y="202" width="400" height="50" rx="8" fill="#151A21" stroke="#ECE8E1" stroke-width="1.8"/>
+<text x="478" y="223" font-size="14" font-weight="700" fill="#ECE8E1">publish the first result</text>
+<text x="478" y="242" font-size="12.5" fill="#8B919B">when the watermark passes 60</text>
+<line x1="660" y1="252" x2="660" y2="266" stroke="#8B919B" stroke-width="1.5" marker-end="url(#mm)"/>
+<rect x="460" y="268" width="400" height="50" rx="8" fill="#151A21" stroke="#FFB224" stroke-width="1.8"/>
+<text x="478" y="289" font-size="14" font-weight="700" fill="#FFB224">allowed lateness</text>
+<text x="478" y="308" font-size="12.5" fill="#8B919B">each late tap publishes a corrected count</text>
+<line x1="660" y1="318" x2="660" y2="332" stroke="#8B919B" stroke-width="1.5" marker-end="url(#mm)"/>
+<rect x="460" y="334" width="400" height="50" rx="8" fill="#151A21" stroke="#FF5A4E" stroke-width="1.8"/>
+<text x="478" y="355" font-size="14" font-weight="700" fill="#FF5A4E">free the state</text>
+<text x="478" y="374" font-size="12.5" fill="#8B919B">later taps are dropped</text>
+<text x="460" y="406" font-size="13" fill="#8B919B">Longer waits: more complete, but later and more memory.</text>
+</g></svg>

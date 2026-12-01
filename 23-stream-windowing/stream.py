@@ -1,0 +1,96 @@
+"""Stream processing: counting events per minute when events arrive late and out of order.
+
+A *stream* never ends, so you can't wait for "all the data" before computing a result. Instead
+you cut it into *windows* (here: one per minute) and emit each window's result at some point.
+The hard part is deciding WHEN. A phone that was offline in a tunnel uploads its taps ten
+minutes late: do they count toward the minute they happened in, or the minute they arrived?
+And how long do you wait for stragglers before publishing the count?
+
+Reading order:
+    1. Event / Result        - what flows in and what comes out.
+    2. WindowedCount.process - put an event in its window, move the watermark, fire windows.
+    3. WindowedCount._fire   - emit windows the watermark has passed; free expired state.
+
+Terms used below:
+    event time       - when the event happened, stamped by the device.
+    processing time  - when the event reached us. Always later, sometimes by minutes.
+    tumbling window  - fixed, non-overlapping intervals: [0, 60), [60, 120), ...
+    watermark        - the system's claim "I've probably seen every event older than this".
+                       Here: newest event time seen minus a fixed max_delay.
+    allowed lateness - how long after the watermark passes a window we still accept late
+                       events for it, emitting a corrected result each time.
+"""
+
+from __future__ import annotations
+
+import math
+from dataclasses import dataclass
+
+
+@dataclass(frozen=True)
+class Event:
+    event_time: float  # seconds: when it happened on the device
+    arrival_time: float  # seconds: when it reached the stream processor
+    value: int = 1
+
+
+@dataclass(frozen=True)
+class Result:
+    window_start: float
+    total: int
+    emitted_at: float  # processing time when this result was published
+    update: bool  # True: a correction to a result already published for this window
+
+
+class WindowedCount:
+    def __init__(self, size: float, max_delay: float = 0.0, allowed_lateness: float = 0.0,
+                 use_event_time: bool = True) -> None:
+        if size <= 0:
+            raise ValueError("window size must be positive")
+        if max_delay < 0 or allowed_lateness < 0:
+            raise ValueError("max_delay and allowed_lateness can't be negative")
+        self.size = size
+        self.max_delay = max_delay
+        self.allowed_lateness = allowed_lateness
+        self.use_event_time = use_event_time
+        self.watermark = -math.inf
+        self.totals: dict[float, int] = {}  # window start -> running total, while kept
+        self.fired: set[float] = set()  # windows whose first result is already out
+        self.dropped = 0  # events that arrived after their window's state was freed
+        self.peak_windows = 0  # most windows held in memory at once
+
+    def process(self, event: Event) -> list[Result]:
+        now = event.arrival_time
+        time = event.event_time if self.use_event_time else now
+        start = time - time % self.size
+        results = []
+        if start + self.size + self.allowed_lateness <= self.watermark:
+            # Too late: we promised this window was finished and threw its state away.
+            self.dropped += 1
+        else:
+            self.totals[start] = self.totals.get(start, 0) + event.value
+            if start in self.fired:  # late but allowed: publish the corrected total now
+                results.append(Result(start, self.totals[start], now, update=True))
+        # The watermark trails the newest event time by max_delay, and never goes backwards.
+        self.watermark = max(self.watermark, time - self.max_delay)
+        results += self._fire(now)
+        self.peak_windows = max(self.peak_windows, len(self.totals))
+        return results
+
+    def flush(self, now: float) -> list[Result]:
+        """End of input: every open window is complete. Real streams rarely end."""
+        self.watermark = math.inf
+        return self._fire(now)
+
+    def _fire(self, now: float) -> list[Result]:
+        results = []
+        for start in sorted(self.totals):
+            end = start + self.size
+            if end <= self.watermark and start not in self.fired:
+                self.fired.add(start)  # first result: as complete as the watermark promises
+                results.append(Result(start, self.totals[start], now, update=False))
+            if end + self.allowed_lateness <= self.watermark:
+                # Past allowed lateness: free the state. Without this, memory grows forever.
+                del self.totals[start]
+                self.fired.discard(start)
+        return results

@@ -33,6 +33,7 @@ Every chapter on one page: the idea, the trade-off, a number worth remembering (
 | [11 Write-Ahead Log](11-write-ahead-log/) | Append the change and fsync before acknowledging; replay on restart | Every fsync costs latency; group commit trades a little delay for throughput | A torn last record is safe to cut; damage mid-log is not | "How does a database survive a crash?" |
 | [14 Event Sourcing](14-event-sourcing/) | Store events, not state; state is a fold over the events | Full history and time travel, but harder reads and schema changes | Without a version check, two withdrawals overdrew an account to -50 | "How would you build an auditable ledger?" |
 | [19 Database Replication](19-database-replication/) | A primary streams its log to replicas; promote the freshest one on failure | Faster acknowledgements (async) risk losing confirmed writes; sync waits for the slowest replica | Async lost 3 confirmed writes; semi-sync 0, or 27 if its acking replica died too | "How do you scale reads and survive a primary failure?" |
+| [23 Stream Processing & Windowing](23-stream-windowing/) | Window by event time; a watermark decides when a window is done; allowed lateness publishes corrections | Waiting longer is more complete but later; lateness costs memory | 30 s wait: 96.7% complete first results; 15 min lateness: exact | "Design a real-time dashboard of events per minute." |
 
 ## Coordinating many machines
 

@@ -355,4 +355,19 @@ QUESTIONS: list[Q] = [
      ("Scan the vocabulary", "Binary-search a sorted vocabulary for the block of matches",
       "Hash the prefix", "Query every document"), 1,
      "Words sharing a prefix sit together in sorted order, so two binary searches find them."),
+    ("23", "A phone records a tap at 10:00:05 and uploads it at 10:09:40. In event time, "
+     "which minute does it count toward?", ("10:09", "10:00", "Neither", "Both"), 1,
+     "Event time is when it happened; processing time is when it arrived."),
+    ("23", "What is a watermark?",
+     ("A checksum on each event", "The processor's claim that it has seen every event older "
+      "than some time", "The oldest event in memory", "A rate limit"), 1,
+     "Here: newest event time seen minus max_delay. Windows fire when it passes their end."),
+    ("23", "Raising max_delay from 0 to 30 s in the demo did what?",
+     ("Nothing", "First results became more complete but published later",
+      "Results became faster", "More events were dropped"), 1,
+     "About 91% to about 97% complete, each result about 30 s later."),
+    ("23", "Why not keep every window's state forever to accept any late event?",
+     ("It's slower to read", "Memory grows without bound", "It breaks event time",
+      "Watermarks stop"), 1,
+     "Allowed lateness is the explicit trade between correctness and memory."),
 ]
