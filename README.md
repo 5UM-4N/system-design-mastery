@@ -129,8 +129,20 @@ Corrections, new chapters and translations are welcome. Read [CONTRIBUTING.md](C
 
 ## Contributors
 
-- [mannietech15](https://github.com/mannietech15): author and maintainer
-- [Olaoye Paul Kolade (Codre01)](https://github.com/Codre01): contributor
+<table>
+  <tr>
+    <td align="center" width="160">
+      <a href="https://github.com/mannietech15"><img src="https://avatars.githubusercontent.com/u/221562541?v=4&s=200" width="100" alt="Manasseh's GitHub avatar"><br><b>Manasseh</b></a><br>
+      <sub>@mannietech15</sub><br>
+      <sub>Author and maintainer</sub>
+    </td>
+    <td align="center" width="160">
+      <a href="https://github.com/Codre01"><img src="https://avatars.githubusercontent.com/u/133000578?v=4&s=200" width="100" alt="Olaoye Paul Kolade's GitHub avatar"><br><b>Olaoye Paul Kolade</b></a><br>
+      <sub>@Codre01</sub><br>
+      <sub>Contributor</sub>
+    </td>
+  </tr>
+</table>
 
 ## License
 
