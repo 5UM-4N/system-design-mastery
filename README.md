@@ -45,7 +45,6 @@ Corrections, new chapters and translations are welcome. Read [CONTRIBUTING.md](C
 ## Contributors
 
 - [mannietech15](https://github.com/mannietech15): author and maintainer
-- [Claude Code](https://claude.com/claude-code) (Anthropic): AI pair programmer on the chapters, tests and tooling
 
 ## License
 

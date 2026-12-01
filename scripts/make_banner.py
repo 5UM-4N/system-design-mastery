@@ -7,8 +7,10 @@ animations but never JavaScript. Every animation loops on the same 8-second cycl
 lines up: steady traffic, the middle server failing its health check, then a burst that the rate
 limiter rejects. Viewers who ask their OS for reduced motion get a still diagram.
 """
+import base64
 import math
 import sys
+from pathlib import Path
 
 INK, PANEL, LINE, GRID = "#0B0D10", "#12151A", "#262B33", "#1A1E25"
 TEXT, MUTED = "#ECE8E1", "#8B919B"
@@ -147,8 +149,6 @@ text{{font-family:{MONO}}}
 .down{{opacity:0;animation:downshow {CYCLE}s linear infinite}}
 .edge1{{animation:edgefail {CYCLE}s linear infinite}}
 @keyframes blink{{0%{{opacity:1}}50%{{opacity:.35}}}}
-.cursor{{animation:cur 1.1s steps(1) infinite}}
-@keyframes cur{{0%{{opacity:1}}50%{{opacity:0}}}}
 .ring{{transform-box:view-box;transform-origin:{RING_C[0]}px {RING_C[1]}px;
 animation:spin 24s linear infinite}}
 @keyframes spin{{to{{transform:rotate(360deg)}}}}
@@ -162,7 +162,14 @@ out.append('<svg xmlns="http://www.w3.org/2000/svg" '
            'Animated diagram of requests flowing from clients through a rate limiter and load '
            'balancer to servers and a consistent-hash ring.">')
 out.append("<title>system-design-mastery</title>")
-out.append("<style>" + base_css + "\n".join(css) + "</style>")
+# The title font is embedded as a data URI: images shown through <img> may not fetch fonts
+# from the network, but they can use one carried inside the file. Licence: assets/fonts/OFL.txt.
+FONT = Path(__file__).resolve().parent.parent / "assets" / "fonts" / "SchibstedGrotesk.ttf"
+font_b64 = base64.b64encode(FONT.read_bytes()).decode("ascii")
+font_face = ("@font-face{font-family:'Schibsted Grotesk';font-weight:400 900;"
+             f"src:url(data:font/ttf;base64,{font_b64}) format('truetype')}}")
+title_css = ".title{font-family:'Schibsted Grotesk',system-ui,sans-serif;font-weight:800}"
+out.append("<style>" + font_face + title_css + base_css + "\n".join(css) + "</style>")
 out.append(f'<defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">'
            f'<circle cx="12" cy="12" r="1.2" fill="{GRID}"/></pattern>'
            '<clipPath id="tickclip"><rect x="56" y="338" width="548" height="32"/>'
@@ -173,16 +180,12 @@ out.append(f'<rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="15" fill="no
            f'stroke="{LINE}" stroke-width="2"/>')
 
 # left column
-out.append(f'<rect x="56" y="56" width="210" height="36" rx="18" fill="{PANEL}" '
-           f'stroke="{LINE}" stroke-width="1.5"/>')
-out.append(f'<text x="76" y="80" font-size="16" fill="{AMBER}">$ python demo.py</text>')
-out.append(f'<rect class="cursor" x="236" y="66" width="9" height="17" fill="{AMBER}"/>')
-out.append(f'<text x="56" y="170" font-size="42" font-weight="700" fill="{TEXT}" textLength="530" '
-           'lengthAdjust="spacingAndGlyphs">system-design-mastery</text>')
-out.append(f'<rect x="56" y="190" width="72" height="4" fill="{AMBER}"/>')
-out.append(f'<text x="56" y="240" font-size="21" fill="{TEXT}">'
+out.append(f'<text class="title" x="54" y="152" font-size="44" letter-spacing="-0.5" '
+           f'fill="{TEXT}">system-design-mastery</text>')
+out.append(f'<rect x="56" y="176" width="72" height="4" fill="{AMBER}"/>')
+out.append(f'<text x="56" y="228" font-size="21" fill="{TEXT}">'
            'Learn system design by running it.</text>')
-out.append(f'<text x="56" y="272" font-size="17" fill="{MUTED}">'
+out.append(f'<text x="56" y="260" font-size="17" fill="{MUTED}">'
            'Python standard library. ~150 lines a chapter.</text>')
 out.append(f'<text x="56" y="326" font-size="13" fill="{AMBER}" letter-spacing="2">CHAPTERS</text>')
 out.append('<g clip-path="url(#tickclip)"><g class="ticker">')
