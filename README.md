@@ -30,7 +30,7 @@ Each chapter folder has the same four files: `README.md` (the lesson), the imple
 | 09 | [Distributed Lock](09-distributed-lock/) | leases, fencing tokens | In review |
 | 10 | [Leader Election](10-leader-election/) | heartbeats, term numbers | In review |
 | 11 | [Write-Ahead Log](11-write-ahead-log/) | append-only log, crash recovery | In review |
-| 12 | Database Sharding | range vs. hash partitioning | Planned |
+| 12 | [Database Sharding](12-database-sharding/) | range vs. hash partitioning | In review |
 | 13 | Idempotency Keys & Retries | deduplication, exponential backoff | Planned |
 | 14 | Event Sourcing | event store, state projection | Planned |
 | 15 | Gossip Protocol | epidemic broadcast, convergence | Planned |

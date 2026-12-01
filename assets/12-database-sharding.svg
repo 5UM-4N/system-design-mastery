@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" width="900" height="400" role="img" aria-label="Write share per shard for three shard keys, from the demo: range on order id sends 100 percent of new writes to shard 3; hash on order id spreads them evenly; hash on customer sends 44 percent to one shard. Beside each, how many of 4 shards a range query and a customer query must ask.">
+<rect width="900" height="400" rx="12" fill="#0B0D10" stroke="#262B33" stroke-width="1.5"/>
+<g font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+<text x="40" y="42" font-size="20" font-weight="700" fill="#ECE8E1">The shard key decides which work is cheap</text>
+<text x="40" y="66" font-size="14" fill="#8B919B">Share of 10,000 new writes per shard, and how many of 4 shards each query must ask (from the demo)</text>
+<text x="250" y="104" font-size="13" fill="#8B919B">shard 0</text><text x="345" y="104" font-size="13" fill="#8B919B">shard 1</text><text x="440" y="104" font-size="13" fill="#8B919B">shard 2</text><text x="535" y="104" font-size="13" fill="#8B919B">shard 3</text>
+<text x="680" y="104" font-size="13" fill="#8B919B" text-anchor="middle">range query</text><text x="800" y="104" font-size="13" fill="#8B919B" text-anchor="middle">customer query</text>
+<text x="40" y="168" font-size="15" fill="#ECE8E1">range on order_id</text>
+<rect x="245" y="130" width="70" height="62" rx="5" fill="#12151A" stroke="#262B33" stroke-width="1.5"/>
+<rect x="245" y="190.0" width="70" height="2.0" rx="3" fill="#FFB224" opacity="0.8"/>
+<text x="280" y="170" font-size="15" font-weight="700" fill="#ECE8E1" text-anchor="middle">0%</text>
+<rect x="340" y="130" width="70" height="62" rx="5" fill="#12151A" stroke="#262B33" stroke-width="1.5"/>
+<rect x="340" y="190.0" width="70" height="2.0" rx="3" fill="#FFB224" opacity="0.8"/>
+<text x="375" y="170" font-size="15" font-weight="700" fill="#ECE8E1" text-anchor="middle">0%</text>
+<rect x="435" y="130" width="70" height="62" rx="5" fill="#12151A" stroke="#262B33" stroke-width="1.5"/>
+<rect x="435" y="190.0" width="70" height="2.0" rx="3" fill="#FFB224" opacity="0.8"/>
+<text x="470" y="170" font-size="15" font-weight="700" fill="#ECE8E1" text-anchor="middle">0%</text>
+<rect x="530" y="130" width="70" height="62" rx="5" fill="#12151A" stroke="#262B33" stroke-width="1.5"/>
+<rect x="530" y="132.0" width="70" height="60.0" rx="3" fill="#FF5A4E" opacity="0.8"/>
+<text x="565" y="170" font-size="15" font-weight="700" fill="#ECE8E1" text-anchor="middle">100%</text>
+<text x="680" y="170" font-size="20" font-weight="700" fill="#3DD6B5" text-anchor="middle">1</text>
+<text x="800" y="170" font-size="20" font-weight="700" fill="#FF5A4E" text-anchor="middle">4</text>
+<text x="40" y="253" font-size="15" fill="#ECE8E1">hash on order_id</text>
+<rect x="245" y="215" width="70" height="62" rx="5" fill="#12151A" stroke="#262B33" stroke-width="1.5"/>
+<rect x="245" y="262.6" width="70" height="14.4" rx="3" fill="#FFB224" opacity="0.8"/>
+<text x="280" y="255" font-size="15" font-weight="700" fill="#ECE8E1" text-anchor="middle">24%</text>
+<rect x="340" y="215" width="70" height="62" rx="5" fill="#12151A" stroke="#262B33" stroke-width="1.5"/>
+<rect x="340" y="262.0" width="70" height="15.0" rx="3" fill="#FFB224" opacity="0.8"/>
+<text x="375" y="255" font-size="15" font-weight="700" fill="#ECE8E1" text-anchor="middle">25%</text>
+<rect x="435" y="215" width="70" height="62" rx="5" fill="#12151A" stroke="#262B33" stroke-width="1.5"/>
+<rect x="435" y="262.0" width="70" height="15.0" rx="3" fill="#FFB224" opacity="0.8"/>
+<text x="470" y="255" font-size="15" font-weight="700" fill="#ECE8E1" text-anchor="middle">25%</text>
+<rect x="530" y="215" width="70" height="62" rx="5" fill="#12151A" stroke="#262B33" stroke-width="1.5"/>
+<rect x="530" y="262.0" width="70" height="15.0" rx="3" fill="#FFB224" opacity="0.8"/>
+<text x="565" y="255" font-size="15" font-weight="700" fill="#ECE8E1" text-anchor="middle">25%</text>
+<text x="680" y="255" font-size="20" font-weight="700" fill="#FF5A4E" text-anchor="middle">4</text>
+<text x="800" y="255" font-size="20" font-weight="700" fill="#FF5A4E" text-anchor="middle">4</text>
+<text x="40" y="338" font-size="15" fill="#ECE8E1">hash on customer</text>
+<rect x="245" y="300" width="70" height="62" rx="5" fill="#12151A" stroke="#262B33" stroke-width="1.5"/>
+<rect x="245" y="335.6" width="70" height="26.4" rx="3" fill="#FF5A4E" opacity="0.8"/>
+<text x="280" y="340" font-size="15" font-weight="700" fill="#ECE8E1" text-anchor="middle">44%</text>
+<rect x="340" y="300" width="70" height="62" rx="5" fill="#12151A" stroke="#262B33" stroke-width="1.5"/>
+<rect x="340" y="350.6" width="70" height="11.4" rx="3" fill="#FFB224" opacity="0.8"/>
+<text x="375" y="340" font-size="15" font-weight="700" fill="#ECE8E1" text-anchor="middle">19%</text>
+<rect x="435" y="300" width="70" height="62" rx="5" fill="#12151A" stroke="#262B33" stroke-width="1.5"/>
+<rect x="435" y="352.4" width="70" height="9.6" rx="3" fill="#FFB224" opacity="0.8"/>
+<text x="470" y="340" font-size="15" font-weight="700" fill="#ECE8E1" text-anchor="middle">16%</text>
+<rect x="530" y="300" width="70" height="62" rx="5" fill="#12151A" stroke="#262B33" stroke-width="1.5"/>
+<rect x="530" y="350.0" width="70" height="12.0" rx="3" fill="#FFB224" opacity="0.8"/>
+<text x="565" y="340" font-size="15" font-weight="700" fill="#ECE8E1" text-anchor="middle">20%</text>
+<text x="680" y="340" font-size="20" font-weight="700" fill="#FF5A4E" text-anchor="middle">4</text>
+<text x="800" y="340" font-size="20" font-weight="700" fill="#3DD6B5" text-anchor="middle">1</text>
+<text x="40" y="385" font-size="14" fill="#8B919B">Coral: a hot shard, or a query that must ask every shard. Teal: a query answered by one shard.</text>
+</g></svg>
