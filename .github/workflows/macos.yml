@@ -1,0 +1,18 @@
+# The same checks on macOS, once a day and on demand (Actions tab, "macOS", "Run workflow").
+# Kept out of ci.yml so a shortage of GitHub-hosted Macs can't turn the CI badge red.
+name: macOS
+
+on:
+  schedule:
+    - cron: "0 6 * * *"  # 06:00 UTC every day
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    uses: ./.github/workflows/checks.yml
+    with:
+      os: '["macos-latest"]'
+      python-versions: '["3.11", "3.13"]'

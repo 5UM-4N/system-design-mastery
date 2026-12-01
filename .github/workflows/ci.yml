@@ -1,5 +1,6 @@
-# Runs every chapter's tests on Linux, macOS and Windows with plain Python (no installs),
-# then checks that each README's demo output matches a real run of demo.py.
+# Every push and pull request: all checks on Linux and Windows, Python 3.11 to 3.13.
+# macOS runs once a day in macos.yml instead: GitHub's hosted Macs are often short of
+# capacity, and a Mac job that never gets a machine is cancelled and turns this badge red.
 name: CI
 
 on:
@@ -10,35 +11,7 @@ permissions:
   contents: read
 
 jobs:
-  chapters:
-    strategy:
-      fail-fast: false  # show every OS/version that fails, not just the first
-      matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
-        python-version: ["3.11", "3.12", "3.13"]
-        # Free accounts get few macOS runners, and a third macOS job sometimes waits until it
-        # is cancelled. Linux and Windows still test 3.12; macOS tests the oldest and newest.
-        exclude:
-          - os: macos-latest
-            python-version: "3.12"
-    runs-on: ${{ matrix.os }}
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
-        with:
-          python-version: ${{ matrix.python-version }}
-      # Deliberately no "pip install" step: if anything needs one, CI should fail.
-      - name: Run every chapter's tests
-        shell: bash  # bash exists on all three runners, so one script works everywhere
-        run: |
-          for chapter in [0-9][0-9]-*/; do
-            echo "::group::$chapter"
-            (cd "$chapter" && python -m unittest -v) || exit 1
-            echo "::endgroup::"
-          done
-      - name: README demo output matches a real run
-        run: python scripts/check_readme_output.py
-      - name: Quiz and repo-level tests
-        run: python -m unittest discover tests
-      - name: Terminal recordings match a real run
-        run: python scripts/make_terminal_svg.py --check
+  checks:
+    uses: ./.github/workflows/checks.yml
+    with:
+      os: '["ubuntu-latest", "windows-latest"]'

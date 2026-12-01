@@ -7,7 +7,7 @@
 24 core system design concepts, each as roughly 150 lines of readable Python that you run with one command, and that **shows you the idea working**: the double charge an idempotency key prevents, the 80% of keys that move when you add a server to `hash % N`, the committed write a Raft cluster refuses to lose. Each chapter then tells you what real systems do differently, and what interviewers will ask you about it.
 
 - **Runnable, not just readable.** `python demo.py` prints the concept happening. No frameworks, no `pip install`: Python 3.11+ standard library only.
-- **Every number is real.** CI checks each README's output against a fresh run on Linux, macOS and Windows. Nothing is typed by hand.
+- **Every number is real.** CI checks each README's output against a fresh run on Linux and Windows on every push, and on macOS daily. Nothing is typed by hand.
 - **Built for interviews.** 192 interview questions (8 per chapter), each with an answer hint and the follow-up you'll likely get next, plus 10 full mock interviews and a 96-question terminal quiz.
 - **Sourced.** Every claim about Redis, Stripe, Cassandra, AWS, Raft and the rest links to a primary source: official docs, the original paper, or the engineering blog.
 - **Tested.** 264 unit tests, including property tests ("a hash ring only moves keys to the new node") and chaos tests ("no two Raft nodes ever apply different commands").

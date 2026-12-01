@@ -1,0 +1,49 @@
+# The checks themselves, shared by ci.yml (every push) and macos.yml (daily), so the steps
+# are written once. Runs every chapter's tests with plain Python (no installs), then checks
+# that each README's demo output and terminal recording match a real run.
+name: Checks
+
+on:
+  workflow_call:
+    inputs:
+      os:
+        description: JSON list of runner labels, for example '["ubuntu-latest"]'
+        required: true
+        type: string
+      python-versions:
+        description: JSON list of Python versions
+        required: false
+        type: string
+        default: '["3.11", "3.12", "3.13"]'
+
+permissions:
+  contents: read
+
+jobs:
+  chapters:
+    strategy:
+      fail-fast: false  # show every OS/version that fails, not just the first
+      matrix:
+        os: ${{ fromJSON(inputs.os) }}
+        python-version: ${{ fromJSON(inputs.python-versions) }}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+      # Deliberately no "pip install" step: if anything needs one, CI should fail.
+      - name: Run every chapter's tests
+        shell: bash  # bash exists on all three runners, so one script works everywhere
+        run: |
+          for chapter in [0-9][0-9]-*/; do
+            echo "::group::$chapter"
+            (cd "$chapter" && python -m unittest -v) || exit 1
+            echo "::endgroup::"
+          done
+      - name: README demo output matches a real run
+        run: python scripts/check_readme_output.py
+      - name: Quiz and repo-level tests
+        run: python -m unittest discover tests
+      - name: Terminal recordings match a real run
+        run: python scripts/make_terminal_svg.py --check
