@@ -1,0 +1,67 @@
+"""Tests for bloom_filter.py."""
+
+from __future__ import annotations
+
+import unittest
+
+from bloom_filter import BloomFilter, optimal_size
+
+
+class OptimalSizeTest(unittest.TestCase):
+    def test_one_percent_needs_about_ten_bits_per_item(self) -> None:
+        bits, hashes = optimal_size(1000, 0.01)
+        self.assertAlmostEqual(bits / 1000, 9.59, delta=0.02)
+        self.assertEqual(hashes, 7)
+
+    def test_a_lower_error_rate_costs_more_bits(self) -> None:
+        self.assertLess(optimal_size(1000, 0.1)[0], optimal_size(1000, 0.001)[0])
+
+    def test_invalid_arguments_raise(self) -> None:
+        for args in ((0, 0.01), (100, 0), (100, 1), (100, -0.5)):
+            with self.subTest(args=args):
+                with self.assertRaises(ValueError):
+                    optimal_size(*args)
+        with self.assertRaises(ValueError):
+            BloomFilter(0, 3)
+
+
+class BloomFilterTest(unittest.TestCase):
+    def test_an_empty_filter_contains_nothing(self) -> None:
+        bloom = BloomFilter.for_capacity(100, 0.01)
+        self.assertNotIn("anything", bloom)
+        self.assertEqual(bloom.predicted_false_positive_rate(), 0.0)
+
+    def test_never_a_false_negative(self) -> None:
+        # The property everything relies on: "no" is always correct.
+        bloom = BloomFilter.for_capacity(5000, 0.01)
+        keys = [f"k{n}" for n in range(5000)]
+        for key in keys:
+            bloom.add(key)
+        self.assertTrue(all(key in bloom for key in keys))
+
+    def test_false_positive_rate_is_close_to_the_target(self) -> None:
+        bloom = BloomFilter.for_capacity(5000, 0.01)
+        for n in range(5000):
+            bloom.add(f"in{n}")
+        rate = sum(f"out{n}" in bloom for n in range(20000)) / 20000
+        self.assertLess(rate, 0.02)
+        self.assertAlmostEqual(bloom.predicted_false_positive_rate(), 0.01, delta=0.002)
+
+    def test_overfilling_raises_the_error_rate(self) -> None:
+        bloom = BloomFilter.for_capacity(500, 0.01)
+        for n in range(5000):
+            bloom.add(f"in{n}")
+        rate = sum(f"out{n}" in bloom for n in range(5000)) / 5000
+        self.assertGreater(rate, 0.3)
+
+    def test_non_strings_are_never_members(self) -> None:
+        bloom = BloomFilter(64, 3)
+        bloom.add("1")
+        self.assertNotIn(1, bloom)
+
+    def test_size_is_bits_rounded_up_to_bytes(self) -> None:
+        self.assertEqual(BloomFilter(9, 1).size_bytes, 2)
+
+
+if __name__ == "__main__":
+    unittest.main()
