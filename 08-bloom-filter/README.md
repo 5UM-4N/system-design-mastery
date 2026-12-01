@@ -101,7 +101,7 @@ What to take from it:
 5. "How would you check usernames as the user types without hitting the database?" Keep a Bloom filter of taken usernames in memory or in the browser. "Definitely available" is answered instantly; "maybe taken" goes to the database to confirm. New signups must be added to the filter, and deleted accounts can't be removed, which only causes extra database checks, never wrong answers.
 6. "How do you merge filters built on 100 machines?" OR them together, provided all of them use the same size and hash functions. The merged filter's false-positive rate is that of the combined key count, so size each one for the total.
 7. "Bloom filter or a cache of recent misses?" A negative cache stores exact keys known to be missing, so it has no false positives but costs memory per key and goes stale when the key is created. A Bloom filter covers *all* absent keys in fixed memory but can't express "this key was created a moment ago" without being rebuilt.
-8. "How would you estimate how many distinct items have been added?" From the fraction of bits set: roughly *n* ≈ −(*m*/*k*) ln(1 − fraction set). It's an estimate, but it costs nothing extra. For counting distinct items specifically, HyperLogLog is the better tool.
+8. "How would you estimate how many distinct items have been added?" From the fraction of bits set: roughly *n* = −(*m*/*k*) ln(1 − fraction set). It's an estimate, but it costs nothing extra. For counting distinct items specifically, HyperLogLog is the better tool.
 
 ## Go further
 

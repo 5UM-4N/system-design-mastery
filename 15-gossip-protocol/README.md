@@ -72,7 +72,7 @@ RESULT: 10,000 nodes learned an update in 11 rounds, each node sending 2 message
 
 What to notice:
 
-- **Logarithmic growth.** 10 → 10,000 nodes (1,000x) went from 3 to 11 rounds, close to log₂ of the cluster size, while each node sent 2 messages per round regardless of size.
+- **Logarithmic growth.** Going from 10 to 10,000 nodes (1,000x) took the rounds from 3 to 11, close to log₂ of the cluster size, while each node sent 2 messages per round regardless of size.
 - **Robustness.** With 30% of messages lost *and* 200 of the 1,000 nodes dead, the update still reached every live node in 14 rounds instead of 10. There was no retry logic and no failover code: randomness routes around failure by itself.
 - **The detection trade-off.** A 2-round timeout noticed the crash one round later, but under 20% message loss it wrongly suspected healthy peers in almost every possible pair (2,429 of 2,450). A 6-round timeout took 7 rounds to notice but raised 58 false suspicions. The diagram above shows the slow tail too: 12 of 16 after round 2, then 15, then 16.
 

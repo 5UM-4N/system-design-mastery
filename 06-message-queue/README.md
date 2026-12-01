@@ -108,4 +108,4 @@ Part 2 is the whole chapter in miniature. Worker A charged three cards but acked
 
 - AWS, [Amazon SQS visibility timeout](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html), [dead-letter queues](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html), and [at-least-once delivery](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/standard-queues-at-least-once-delivery.html).
 - RabbitMQ, [Consumer Acknowledgements and Publisher Confirms](https://www.rabbitmq.com/docs/confirms): manual acks, requeueing and the `redeliver` flag.
-- Chapter 13 (planned), Idempotency Keys & Retries: making the consumer side safe.
+- Chapter [13 · Idempotency Keys & Retries](../13-idempotency-and-retries/): making the consumer side safe.

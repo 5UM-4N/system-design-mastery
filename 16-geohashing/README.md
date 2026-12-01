@@ -67,7 +67,7 @@ RESULT: searching 9 cells checked 454 shops instead of 50,000 and returned exact
 
 What it shows:
 
-- **Cells aren't square, and they shrink towards the poles.** At London's latitude a 5-character cell is 3.04 km wide and 4.89 km tall. Lines of longitude get closer together away from the equator: 4.89 × cos(51.5°) ≈ 3.04. Pick precision for the latitudes you serve.
+- **Cells aren't square, and they shrink towards the poles.** At London's latitude a 5-character cell is 3.04 km wide and 4.89 km tall. Lines of longitude get closer together away from the equator: 4.89 × cos(51.5°) is about 3.04. Pick precision for the latitudes you serve.
 - **The edge problem is huge, not rare.** Skipping the neighbours missed 52% of real results, because with a 0.5 km radius and cells about 0.7 km across, most search circles cross a cell edge.
 - **The 9-cell search was exact,** identical to checking all 50,000 shops, while distance-checking only 454 per search.
 
