@@ -80,6 +80,15 @@ Each prompt has a **full 45-minute mock interview** in [`interviews/`](interview
 | ["Design a config or coordination service"](interviews/09-coordination-service.md) | 10, 18, 09, 11 | Terms and majorities, log replication, odd cluster sizes, leases built on consensus |
 | ["Design a chat or messaging app"](interviews/10-chat-app.md) | 06, 04, 12, 13 | Per-conversation ordering, connection balancing, sharding by user, duplicate-safe delivery |
 
+## Test yourself
+
+```bash
+python quiz.py        # 10 random questions across all chapters
+python quiz.py 03     # every question for one chapter
+```
+
+72 questions, each with an explanation and the chapter to reread if you miss it. Every chapter also has two hands-on challenges: build the feature, then run `python challenges.py` to check it.
+
 ## Night-before cheat sheet
 
 [CHEATSHEET.md](CHEATSHEET.md) puts all 18 chapters on one page: the idea, the trade-off, the number to remember from each demo, and the interview question it answers.

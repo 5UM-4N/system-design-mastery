@@ -33,3 +33,5 @@ jobs:
           done
       - name: README demo output matches a real run
         run: python scripts/check_readme_output.py
+      - name: Quiz and repo-level tests
+        run: python -m unittest discover tests
