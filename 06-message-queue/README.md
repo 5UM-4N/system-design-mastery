@@ -42,6 +42,10 @@ python -m unittest
 
 The demo is a simulation: queues live in memory, workers are function calls, time is a clock moved by hand, and "charging a card" is a counter. Real output:
 
+![Animated recording of python demo.py](../assets/demos/06-message-queue.svg)
+
+The same output as text:
+
 <!-- demo-output:start -->
 ```text
 SIMULATION: in-memory queues, simulated workers and a simulated clock

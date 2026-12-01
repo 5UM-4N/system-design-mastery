@@ -39,6 +39,10 @@ python -m unittest
 
 The demo is a simulation: random points around London stand in for shops, from a seeded generator. Distances are real. Real output:
 
+![Animated recording of python demo.py](../assets/demos/16-geohashing.svg)
+
+The same output as text:
+
 <!-- demo-output:start -->
 ```text
 SIMULATION: random points around London stand in for shops; distances are real

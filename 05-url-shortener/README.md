@@ -42,6 +42,10 @@ python -m unittest
 
 The demo is a simulation: the "database" is a dict, the "attacker" is a loop, and the clicks are generated with a fixed seed. Real output:
 
+![Animated recording of python demo.py](../assets/demos/05-url-shortener.svg)
+
+The same output as text:
+
 <!-- demo-output:start -->
 ```text
 SIMULATION: an in-memory URL shortener, a pretend attacker, and simulated clicks

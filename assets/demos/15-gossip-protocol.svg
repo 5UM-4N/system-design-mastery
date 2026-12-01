@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 711 528" width="711" height="528" role="img" aria-label="Terminal running python demo.py">
+<style>text{font-family:ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace;font-size:13px;white-space:pre}.l{opacity:0}@media (prefers-reduced-motion:reduce){*{animation:none!important}.l{opacity:1}.t{display:none}}@keyframes type{0%{transform:translateX(0)}13.22%,100%{transform:translateX(126px)}}.t{animation:type 9.08s steps(16) infinite}@keyframes a0{0%,13.22%{opacity:0}13.77%,96.70%{opacity:1}100%{opacity:0}}.a0{animation:a0 9.08s linear infinite}@keyframes a1{0%,14.54%{opacity:0}15.09%,96.70%{opacity:1}100%{opacity:0}}.a1{animation:a1 9.08s linear infinite}@keyframes a2{0%,15.86%{opacity:0}16.41%,96.70%{opacity:1}100%{opacity:0}}.a2{animation:a2 9.08s linear infinite}@keyframes a3{0%,17.18%{opacity:0}17.73%,96.70%{opacity:1}100%{opacity:0}}.a3{animation:a3 9.08s linear infinite}@keyframes a4{0%,18.50%{opacity:0}19.05%,96.70%{opacity:1}100%{opacity:0}}.a4{animation:a4 9.08s linear infinite}@keyframes a5{0%,19.82%{opacity:0}20.37%,96.70%{opacity:1}100%{opacity:0}}.a5{animation:a5 9.08s linear infinite}@keyframes a6{0%,21.15%{opacity:0}21.70%,96.70%{opacity:1}100%{opacity:0}}.a6{animation:a6 9.08s linear infinite}@keyframes a7{0%,22.47%{opacity:0}23.02%,96.70%{opacity:1}100%{opacity:0}}.a7{animation:a7 9.08s linear infinite}@keyframes a8{0%,23.79%{opacity:0}24.34%,96.70%{opacity:1}100%{opacity:0}}.a8{animation:a8 9.08s linear infinite}@keyframes a9{0%,25.11%{opacity:0}25.66%,96.70%{opacity:1}100%{opacity:0}}.a9{animation:a9 9.08s linear infinite}@keyframes a10{0%,26.43%{opacity:0}26.98%,96.70%{opacity:1}100%{opacity:0}}.a10{animation:a10 9.08s linear infinite}@keyframes a11{0%,27.75%{opacity:0}28.30%,96.70%{opacity:1}100%{opacity:0}}.a11{animation:a11 9.08s linear infinite}@keyframes a12{0%,29.07%{opacity:0}29.63%,96.70%{opacity:1}100%{opacity:0}}.a12{animation:a12 9.08s linear infinite}@keyframes a13{0%,30.40%{opacity:0}30.95%,96.70%{opacity:1}100%{opacity:0}}.a13{animation:a13 9.08s linear infinite}@keyframes a14{0%,31.72%{opacity:0}32.27%,96.70%{opacity:1}100%{opacity:0}}.a14{animation:a14 9.08s linear infinite}@keyframes a15{0%,33.04%{opacity:0}33.59%,96.70%{opacity:1}100%{opacity:0}}.a15{animation:a15 9.08s linear infinite}@keyframes a16{0%,34.36%{opacity:0}34.91%,96.70%{opacity:1}100%{opacity:0}}.a16{animation:a16 9.08s linear infinite}@keyframes a17{0%,35.68%{opacity:0}36.23%,96.70%{opacity:1}100%{opacity:0}}.a17{animation:a17 9.08s linear infinite}@keyframes a18{0%,37.00%{opacity:0}37.56%,96.70%{opacity:1}100%{opacity:0}}.a18{animation:a18 9.08s linear infinite}@keyframes a19{0%,38.33%{opacity:0}38.88%,96.70%{opacity:1}100%{opacity:0}}.a19{animation:a19 9.08s linear infinite}@keyframes a20{0%,39.65%{opacity:0}40.20%,96.70%{opacity:1}100%{opacity:0}}.a20{animation:a20 9.08s linear infinite}@keyframes a21{0%,40.97%{opacity:0}41.52%,96.70%{opacity:1}100%{opacity:0}}.a21{animation:a21 9.08s linear infinite}@keyframes a22{0%,42.29%{opacity:0}42.84%,96.70%{opacity:1}100%{opacity:0}}.a22{animation:a22 9.08s linear infinite}@keyframes a23{0%,43.61%{opacity:0}44.16%,96.70%{opacity:1}100%{opacity:0}}.a23{animation:a23 9.08s linear infinite}</style>
+<rect width="711" height="528" rx="10" fill="#0B0D10" stroke="#2A313B" stroke-width="1.5"/>
+<path d="M0,10 a10,10 0 0 1 10,-10 h691 a10,10 0 0 1 10,10 v18 h-711 z" fill="#151A21"/>
+<circle cx="18" cy="14" r="5" fill="#FF5A4E"/><circle cx="36" cy="14" r="5" fill="#FFB224"/><circle cx="54" cy="14" r="5" fill="#3DD6B5"/>
+<text x="355.5" y="18" fill="#8B919B" text-anchor="middle" font-size="12">python demo.py</text>
+<text x="24" y="58" fill="#FFB224">$ python demo.py</text>
+<rect class="t" x="23" y="44" width="126px" height="20" fill="#0B0D10"/>
+<text class="l a0" x="24" y="76" fill="#ECE8E1">SIMULATION: nodes in one process, messages are dict copies, time is in rounds</text>
+<text class="l a1" x="24" y="94" fill="#ECE8E1"></text>
+<text class="l a2" x="24" y="112" fill="#ECE8E1">[1/3] One node learns &#x27;config = v2&#x27;. Each node gossips with 1 random peer per round.</text>
+<text class="l a3" x="24" y="130" fill="#ECE8E1">         nodes   rounds until all know  log2(nodes)  messages per node</text>
+<text class="l a4" x="24" y="148" fill="#ECE8E1">            10                       3          3.3                6.0</text>
+<text class="l a5" x="24" y="166" fill="#ECE8E1">           100                       7          6.6               14.0</text>
+<text class="l a6" x="24" y="184" fill="#ECE8E1">         1,000                      10         10.0               20.0</text>
+<text class="l a7" x="24" y="202" fill="#ECE8E1">        10,000                      11         13.3               22.0</text>
+<text class="l a8" x="24" y="220" fill="#ECE8E1"></text>
+<text class="l a9" x="24" y="238" fill="#ECE8E1">[2/3] 1,000 nodes again, but 30% of messages are lost and 20% of nodes have crashed</text>
+<text class="l a10" x="24" y="256" fill="#ECE8E1">      rounds until every live node knows: 14 (vs 10 with no failures)</text>
+<text class="l a11" x="24" y="274" fill="#ECE8E1"></text>
+<text class="l a12" x="24" y="292" fill="#ECE8E1">[3/3] Failure detection: node 7 of 50 crashes at round 20. Each node suspects a peer</text>
+<text class="l a13" x="24" y="310" fill="#ECE8E1">      whose heartbeat counter hasn&#x27;t risen for more than `timeout` rounds.</text>
+<text class="l a14" x="24" y="328" fill="#ECE8E1">      With 20% message loss, how many (observer, healthy peer) pairs were ever</text>
+<text class="l a15" x="24" y="346" fill="#ECE8E1">      wrongly suspected? 2,450 pairs are possible.</text>
+<text class="l a16" x="24" y="364" fill="#ECE8E1">        timeout  first to notice  all noticed  wrong pairs</text>
+<text class="l a17" x="24" y="382" fill="#ECE8E1">              2        +1 rounds    +8 rounds        2,429</text>
+<text class="l a18" x="24" y="400" fill="#ECE8E1">              6        +7 rounds   +13 rounds           58</text>
+<text class="l a19" x="24" y="418" fill="#ECE8E1"></text>
+<text class="l a20" x="24" y="436" fill="#FFB224">RESULT: 10,000 nodes learned an update in 11 rounds, each node sending 2 messages</text>
+<text class="l a21" x="24" y="454" fill="#FFB224">        a round, and the rumour still spread with 30% loss and 20% of nodes dead.</text>
+<text class="l a22" x="24" y="472" fill="#FFB224">        A short timeout noticed the crash sooner (+1 vs +7 rounds) but wrongly</text>
+<text class="l a23" x="24" y="490" fill="#FFB224">        suspected 2,429 healthy pairs, against 58 with the longer one.</text>
+</svg>

@@ -39,6 +39,10 @@ python -m unittest
 
 The demo is a simulation: one in-memory lock service and in-memory storage, with a clock moved by hand. A "GC pause" is the clock jumping forward while the client does nothing. Real output:
 
+![Animated recording of python demo.py](../assets/demos/09-distributed-lock.svg)
+
+The same output as text:
+
 <!-- demo-output:start -->
 ```text
 SIMULATION: one lock service, lease TTL 10 s, simulated clock

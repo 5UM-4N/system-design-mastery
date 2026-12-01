@@ -42,6 +42,10 @@ python -m unittest
 
 The demo is a simulation: the "database" is a function that builds a string, and the demo counts how often it would have been called. It uses **cache-aside**, the most common pattern: check the cache, and on a miss, load from the database and store the result. Real output:
 
+![Animated recording of python demo.py](../assets/demos/02-lru-cache.svg)
+
+The same output as text:
+
 <!-- demo-output:start -->
 ```text
 SIMULATION: an LRU cache in front of a pretend database

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 822 438" width="822" height="438" role="img" aria-label="Terminal running python demo.py">
+<style>text{font-family:ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace;font-size:13px;white-space:pre}.l{opacity:0}@media (prefers-reduced-motion:reduce){*{animation:none!important}.l{opacity:1}.t{display:none}}@keyframes type{0%{transform:translateX(0)}14.15%,100%{transform:translateX(126px)}}.t{animation:type 8.48s steps(16) infinite}@keyframes a0{0%,14.15%{opacity:0}14.74%,96.46%{opacity:1}100%{opacity:0}}.a0{animation:a0 8.48s linear infinite}@keyframes a1{0%,15.57%{opacity:0}16.16%,96.46%{opacity:1}100%{opacity:0}}.a1{animation:a1 8.48s linear infinite}@keyframes a2{0%,16.98%{opacity:0}17.57%,96.46%{opacity:1}100%{opacity:0}}.a2{animation:a2 8.48s linear infinite}@keyframes a3{0%,18.40%{opacity:0}18.99%,96.46%{opacity:1}100%{opacity:0}}.a3{animation:a3 8.48s linear infinite}@keyframes a4{0%,19.81%{opacity:0}20.40%,96.46%{opacity:1}100%{opacity:0}}.a4{animation:a4 8.48s linear infinite}@keyframes a5{0%,21.23%{opacity:0}21.82%,96.46%{opacity:1}100%{opacity:0}}.a5{animation:a5 8.48s linear infinite}@keyframes a6{0%,22.64%{opacity:0}23.23%,96.46%{opacity:1}100%{opacity:0}}.a6{animation:a6 8.48s linear infinite}@keyframes a7{0%,24.06%{opacity:0}24.65%,96.46%{opacity:1}100%{opacity:0}}.a7{animation:a7 8.48s linear infinite}@keyframes a8{0%,25.47%{opacity:0}26.06%,96.46%{opacity:1}100%{opacity:0}}.a8{animation:a8 8.48s linear infinite}@keyframes a9{0%,26.89%{opacity:0}27.48%,96.46%{opacity:1}100%{opacity:0}}.a9{animation:a9 8.48s linear infinite}@keyframes a10{0%,28.30%{opacity:0}28.89%,96.46%{opacity:1}100%{opacity:0}}.a10{animation:a10 8.48s linear infinite}@keyframes a11{0%,29.72%{opacity:0}30.31%,96.46%{opacity:1}100%{opacity:0}}.a11{animation:a11 8.48s linear infinite}@keyframes a12{0%,31.13%{opacity:0}31.72%,96.46%{opacity:1}100%{opacity:0}}.a12{animation:a12 8.48s linear infinite}@keyframes a13{0%,32.55%{opacity:0}33.14%,96.46%{opacity:1}100%{opacity:0}}.a13{animation:a13 8.48s linear infinite}@keyframes a14{0%,33.96%{opacity:0}34.55%,96.46%{opacity:1}100%{opacity:0}}.a14{animation:a14 8.48s linear infinite}@keyframes a15{0%,35.38%{opacity:0}35.97%,96.46%{opacity:1}100%{opacity:0}}.a15{animation:a15 8.48s linear infinite}@keyframes a16{0%,36.79%{opacity:0}37.38%,96.46%{opacity:1}100%{opacity:0}}.a16{animation:a16 8.48s linear infinite}@keyframes a17{0%,38.21%{opacity:0}38.80%,96.46%{opacity:1}100%{opacity:0}}.a17{animation:a17 8.48s linear infinite}@keyframes a18{0%,39.62%{opacity:0}40.21%,96.46%{opacity:1}100%{opacity:0}}.a18{animation:a18 8.48s linear infinite}</style>
+<rect width="822" height="438" rx="10" fill="#0B0D10" stroke="#2A313B" stroke-width="1.5"/>
+<path d="M0,10 a10,10 0 0 1 10,-10 h802 a10,10 0 0 1 10,10 v18 h-822 z" fill="#151A21"/>
+<circle cx="18" cy="14" r="5" fill="#FF5A4E"/><circle cx="36" cy="14" r="5" fill="#FFB224"/><circle cx="54" cy="14" r="5" fill="#3DD6B5"/>
+<text x="411.0" y="18" fill="#8B919B" text-anchor="middle" font-size="12">python demo.py</text>
+<text x="24" y="58" fill="#FFB224">$ python demo.py</text>
+<rect class="t" x="23" y="44" width="126px" height="20" fill="#0B0D10"/>
+<text class="l a0" x="24" y="76" fill="#ECE8E1">SIMULATION: real files in a temporary folder; crashes are simulated</text>
+<text class="l a1" x="24" y="94" fill="#ECE8E1"></text>
+<text class="l a2" x="24" y="112" fill="#ECE8E1">[1/3] 5 writes and 1 delete, then the process crashes</text>
+<text class="l a3" x="24" y="130" fill="#ECE8E1">      recovered: replayed 6 records -&gt; 4 keys, identical to before: True</text>
+<text class="l a4" x="24" y="148" fill="#ECE8E1"></text>
+<text class="l a5" x="24" y="166" fill="#ECE8E1">[2/3] Crash halfway through writing a 7th record (a torn write)</text>
+<text class="l a6" x="24" y="184" fill="#ECE8E1">      recovered: replayed 6 records, discarded 28 bytes of half-written junk at the end</text>
+<text class="l a7" x="24" y="202" fill="#ECE8E1">      user:6 present: False (it was never fully written, so it was never acknowledged)</text>
+<text class="l a8" x="24" y="220" fill="#ECE8E1">      Separately: flip one byte inside record 1 of 7. That&#x27;s not a torn write:</text>
+<text class="l a9" x="24" y="238" fill="#ECE8E1">      there are good records after it. The store refused to start, and the log is still 374 bytes:</text>
+<text class="l a10" x="24" y="256" fill="#ECE8E1">      nothing was deleted. (Cutting at the damage would have thrown away 6 good records.)</text>
+<text class="l a11" x="24" y="274" fill="#ECE8E1"></text>
+<text class="l a12" x="24" y="292" fill="#ECE8E1">[3/3] 2,000 writes to 50 keys. Recovery time grows with the log, not the data:</text>
+<text class="l a13" x="24" y="310" fill="#ECE8E1">      before checkpoint: log 106,490 bytes, recovery replays 2,000 records</text>
+<text class="l a14" x="24" y="328" fill="#ECE8E1">      after checkpoint:  snapshot 1,090 bytes, recovery replays 0 records, 50 keys</text>
+<text class="l a15" x="24" y="346" fill="#ECE8E1"></text>
+<text class="l a16" x="24" y="364" fill="#FFB224">RESULT: every acknowledged write survived the crashes; the half-written record was</text>
+<text class="l a17" x="24" y="382" fill="#FFB224">        cut off, damage mid-log stopped recovery instead of deleting data; and a</text>
+<text class="l a18" x="24" y="400" fill="#FFB224">        checkpoint cut recovery from 2,000 replayed records to 0.</text>
+</svg>

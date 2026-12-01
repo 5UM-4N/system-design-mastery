@@ -38,6 +38,10 @@ python -m unittest
 
 The demo is a simulation: a request every 0.1 s, and a pretend dependency that's down from t=5 to t=15. It's event-driven, so calls overlap and each result arrives when its latency says it would, as in a real server. Real output:
 
+![Animated recording of python demo.py](../assets/demos/07-circuit-breaker.svg)
+
+The same output as text:
+
 <!-- demo-output:start -->
 ```text
 SIMULATION: 300 requests, one every 0.1 s; the dependency is down from t=5 to t=15

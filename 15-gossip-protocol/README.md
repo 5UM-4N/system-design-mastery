@@ -41,6 +41,10 @@ python -m unittest
 
 The demo is a simulation: all nodes live in one process, messages are dictionary copies, and message loss is a seeded coin flip. Real output:
 
+![Animated recording of python demo.py](../assets/demos/15-gossip-protocol.svg)
+
+The same output as text:
+
 <!-- demo-output:start -->
 ```text
 SIMULATION: nodes in one process, messages are dict copies, time is in rounds

@@ -21,7 +21,9 @@ python demo.py          # watch it work
 python -m unittest      # see what it guarantees
 ```
 
-Then read that chapter's README.
+![Animated recording of chapter 03's demo](assets/demos/03-consistent-hashing.svg)
+
+That's chapter 03's real output: adding a server moves 80% of keys with `hash % N` and 17% with a hash ring. Then read that chapter's README.
 
 ## The chapters
 

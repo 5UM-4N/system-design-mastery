@@ -42,6 +42,10 @@ python -m unittest
 
 The demo is a simulation: the servers are just names and no data moves. It works out where each of 10,000 keys lives before and after, then counts the differences. Real output:
 
+![Animated recording of python demo.py](../assets/demos/03-consistent-hashing.svg)
+
+The same output as text:
+
 <!-- demo-output:start -->
 ```text
 SIMULATION: 10,000 keys spread over 4 cache servers, then a 5th is added

@@ -35,3 +35,5 @@ jobs:
         run: python scripts/check_readme_output.py
       - name: Quiz and repo-level tests
         run: python -m unittest discover tests
+      - name: Terminal recordings match a real run
+        run: python scripts/make_terminal_svg.py --check

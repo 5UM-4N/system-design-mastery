@@ -40,6 +40,10 @@ python -m unittest
 
 The demo is a simulation: five nodes in one process, time advanced in 10 ms ticks, and random timeouts from a seeded generator. Real output:
 
+![Animated recording of python demo.py](../assets/demos/10-leader-election.svg)
+
+The same output as text:
+
 <!-- demo-output:start -->
 ```text
 SIMULATION: 5 nodes in memory, 10 ms ticks, heartbeats every 50 ms, election timeout 150-300 ms

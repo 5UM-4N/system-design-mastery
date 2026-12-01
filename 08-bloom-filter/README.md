@@ -39,6 +39,10 @@ python -m unittest
 
 The demo is a simulation: the keys are generated strings, and disk reads are counted, not performed. Real output:
 
+![Animated recording of python demo.py](../assets/demos/08-bloom-filter.svg)
+
+The same output as text:
+
 <!-- demo-output:start -->
 ```text
 SIMULATION: 20,000 generated keys; disk reads are counted, not performed

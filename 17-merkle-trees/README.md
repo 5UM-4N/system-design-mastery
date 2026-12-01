@@ -40,6 +40,10 @@ python -m unittest
 
 The demo is a simulation: two in-memory replicas with generated keys. Real output:
 
+![Animated recording of python demo.py](../assets/demos/17-merkle-trees.svg)
+
+The same output as text:
+
 <!-- demo-output:start -->
 ```text
 SIMULATION: two in-memory replicas of a key-value store with generated data

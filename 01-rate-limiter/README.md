@@ -48,6 +48,10 @@ python -m unittest
 
 The demo is a simulation: no network or server, just 100 request timestamps sent through both limiters on a simulated clock. Real output:
 
+![Animated recording of python demo.py](../assets/demos/01-rate-limiter.svg)
+
+The same output as text:
+
 <!-- demo-output:start -->
 ```text
 SIMULATION: 1 client, 100 requests in 5 s, limit = 10 requests/second

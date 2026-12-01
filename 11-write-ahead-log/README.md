@@ -43,6 +43,10 @@ python -m unittest
 
 The demo is a simulation: the files are real, in a temporary folder deleted afterwards, but the crashes are simulated by dropping the store and damaging bytes the way a crash or a bad disk would. Real output:
 
+![Animated recording of python demo.py](../assets/demos/11-write-ahead-log.svg)
+
+The same output as text:
+
 <!-- demo-output:start -->
 ```text
 SIMULATION: real files in a temporary folder; crashes are simulated

@@ -46,6 +46,10 @@ python -m unittest
 
 The demo is a simulation: the payment service is a counter, a lost reply is a coin flip from a seeded generator, and retry timing is computed instead of slept. Real output:
 
+![Animated recording of python demo.py](../assets/demos/13-idempotency-and-retries.svg)
+
+The same output as text:
+
 <!-- demo-output:start -->
 ```text
 SIMULATION: 1,000 payments; 20% of replies are lost after the charge succeeds; clients retry

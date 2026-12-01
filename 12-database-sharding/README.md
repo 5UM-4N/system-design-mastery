@@ -39,6 +39,10 @@ python -m unittest
 
 The demo is a simulation: each "database" is a dict, and instead of timing queries it counts which shards each one touches. Real output:
 
+![Animated recording of python demo.py](../assets/demos/12-database-sharding.svg)
+
+The same output as text:
+
 <!-- demo-output:start -->
 ```text
 SIMULATION: an orders table split over 4 in-memory shards; we count shards touched

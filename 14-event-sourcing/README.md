@@ -41,6 +41,10 @@ python -m unittest
 
 The demo is a simulation: an in-memory event store, with the "two servers" as two objects in one process. Real output:
 
+![Animated recording of python demo.py](../assets/demos/14-event-sourcing.svg)
+
+The same output as text:
+
 <!-- demo-output:start -->
 ```text
 SIMULATION: an in-memory event store; two 'servers' are two objects in one process

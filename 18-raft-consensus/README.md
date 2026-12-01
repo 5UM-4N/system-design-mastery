@@ -47,6 +47,10 @@ python -m unittest
 
 The demo is a simulation: five nodes in one process, a lookup-table network, 10 ms ticks, and seeded random crashes and partitions. Real output:
 
+![Animated recording of python demo.py](../assets/demos/18-raft-consensus.svg)
+
+The same output as text:
+
 <!-- demo-output:start -->
 ```text
 SIMULATION: 5 nodes in one process, 10 ms ticks, seeded crashes and partitions

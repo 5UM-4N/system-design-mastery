@@ -40,6 +40,10 @@ python -m unittest
 
 The demo is a simulation: the backends are objects in memory, time is a tick counter, and "slow" and "dead" are simulated. Real output:
 
+![Animated recording of python demo.py](../assets/demos/04-load-balancer.svg)
+
+The same output as text:
+
 <!-- demo-output:start -->
 ```text
 SIMULATION: 3 backends behind one load balancer, time in ticks
