@@ -104,6 +104,15 @@ What each part shows:
 7. "A new backend joins. How does least connections treat it?" It has zero connections, so it wins *every* pick until its count catches up. A cold server with empty caches suddenly takes a burst of traffic, which is exactly when it is slowest. That is why balancers offer slow start, ramping a new server's weight up over a period of time.
 8. "What is the 'power of two random choices'?" Pick two backends at random and send the request to the one with fewer connections. It gets close to least-connections balance without scanning every backend. It also avoids a herd problem: when several balancers each see the same "least loaded" server, they all pick it at once, while random pairs spread the picks out.
 
+## Red flags
+
+What makes an interviewer mark you down on this topic:
+
+- A single load balancer with no redundancy.
+- Health checks with no threshold, so one blip takes a server out.
+- Ignoring the requests lost between a server dying and being marked down.
+- Retrying non-idempotent requests on another backend.
+
 ## Challenges
 
 Build these yourself in the chapter's code, then run `python challenges.py`. Its tests fail until each challenge works, and pass when you've got it.

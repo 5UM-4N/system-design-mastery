@@ -105,6 +105,15 @@ The race in part 3 is the one to remember. Without the version check, both withd
 7. "A user asks you to delete their data, but your events are immutable. What do you do?" Keep personal data out of events where possible. Otherwise encrypt it per user and delete the key (crypto-shredding), or keep personal data in a separate deletable store referenced by ID.
 8. "How do projections stay in sync with the event store?" Each projection tracks the position of the last event it processed and polls or subscribes for newer ones, so it's eventually consistent. Make projection updates idempotent, since an event may be delivered twice (chapter 06).
 
+## Red flags
+
+What makes an interviewer mark you down on this topic:
+
+- Editing or deleting stored events to fix mistakes.
+- No concurrency check, so two decisions are made on the same version.
+- Replaying every event on every request, with no snapshots or projections.
+- No plan for changing an event's shape years later.
+
 ## Challenges
 
 Build these yourself in the chapter's code, then run `python challenges.py`. Its tests fail until each challenge works, and pass when you've got it.

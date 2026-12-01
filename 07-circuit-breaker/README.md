@@ -104,6 +104,15 @@ Read it the way an on-call engineer would:
 7. "You run 100 instances, each with its own breaker. The dependency fails and then recovers. What happens?" They tripped at about the same time, so with the same open duration they all half-open at the same moment and probe together: 100 instances times the trial calls each, all at once. Add random jitter to the open duration so the probes spread out.
 8. "How do you know the breaker and fallback actually work?" Inject faults on purpose: add latency or errors to the dependency in staging, or carefully in production, and check that the breaker opens, the fallback is served, and the alert fires. Unit-test the state machine with a fake clock, as this chapter does, so timing edge cases run in milliseconds.
 
+## Red flags
+
+What makes an interviewer mark you down on this topic:
+
+- Counting 4xx client errors as failures.
+- Retrying inside an open breaker, multiplying load on a failing service.
+- A breaker with no fallback behaviour.
+- Letting half-open send full traffic to a recovering service.
+
 ## Challenges
 
 Build these yourself in the chapter's code, then run `python challenges.py`. Its tests fail until each challenge works, and pass when you've got it.

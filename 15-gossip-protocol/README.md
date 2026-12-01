@@ -108,6 +108,15 @@ What to notice:
 7. "How do new nodes join?" They need at least one contact: well-known seed nodes. They gossip with a seed, learn the membership, and then gossip normally. Seeds aren't special after that.
 8. "Gossip or a coordination service like ZooKeeper or etcd for cluster membership?" Coordination services give strongly consistent membership with a smaller maximum cluster size. Gossip scales to thousands of nodes with eventual consistency. Many systems use gossip for liveness and a consensus store for decisions that must be exact.
 
+## Red flags
+
+What makes an interviewer mark you down on this topic:
+
+- One coordinator broadcasting to every node.
+- A failure detector with one fixed short timeout and no suspicion phase.
+- Assuming gossip gives immediate, consistent membership.
+- Two writers for the same key, resolved only by version number.
+
 ## Challenges
 
 Build these yourself in the chapter's code, then run `python challenges.py`. Its tests fail until each challenge works, and pass when you've got it.

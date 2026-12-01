@@ -104,6 +104,15 @@ What to notice:
 7. "How would you use the WAL for replication?" Stream log records to followers, which apply them in order. *Follow-up:* when do you acknowledge the client: after the leader's fsync (asynchronous replication, can lose recent writes on failover) or after a follower confirms (synchronous, slower but safer)?
 8. "Your disk says the fsync succeeded. Can the data still be lost?" Yes, if the drive has a volatile write cache that doesn't honour flush requests, or if the directory entry wasn't synced. That's why production systems use hardware with power-loss protection and test crash behaviour for real.
 
+## Red flags
+
+What makes an interviewer mark you down on this topic:
+
+- Acknowledging a write before it's fsynced.
+- Updating memory before the log, so a crash loses an acknowledged write.
+- Treating any bad record as a torn write and truncating everything after it.
+- No checkpoints, so recovery time grows without limit.
+
 ## Challenges
 
 Build these yourself in the chapter's code, then run `python challenges.py`. Its tests fail until each challenge works, and pass when you've got it.

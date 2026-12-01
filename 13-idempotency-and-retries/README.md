@@ -101,6 +101,15 @@ What to take from it:
 7. "The operation succeeded but crashed before saving the idempotency record. What happens on retry?" It runs again: a double charge. The record and the side effect must commit atomically, or the side effect itself must be idempotent at the provider (pass the key downstream).
 8. "Full jitter spreads retries. Is there a downside?" Some clients retry almost immediately, since the random wait can be close to 0, and the average wait is half the ceiling, so total recovery takes about the same time. The goal is a smooth load, not fewer retries.
 
+## Red flags
+
+What makes an interviewer mark you down on this topic:
+
+- Retrying payments or other non-idempotent calls without a key.
+- Generating a new idempotency key on every retry.
+- Exponential backoff without jitter.
+- Retries at every layer, multiplying load during an outage.
+
 ## Challenges
 
 Build these yourself in the chapter's code, then run `python challenges.py`. Its tests fail until each challenge works, and pass when you've got it.

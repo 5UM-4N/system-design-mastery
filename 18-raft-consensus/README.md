@@ -115,6 +115,15 @@ What each part shows:
 7. "How would you serve linearizable reads from a Raft cluster?" Route reads through the log (slow), or have the leader confirm it's still leader with a majority heartbeat before answering. Plain follower reads can be stale.
 8. "How would you test a consensus implementation?" Deterministic simulation with seeded randomness, injected crashes, partitions and message loss, and invariants checked after every step, exactly like part 4 of the demo. Then show the test fails when you remove a safety rule, which proves the test can actually catch bugs.
 
+## Red flags
+
+What makes an interviewer mark you down on this topic:
+
+- Acknowledging a write after the leader's local append instead of after commit.
+- Electing a leader without checking its log is up to date.
+- Committing an old-term entry just because a majority stores it.
+- Serving reads from a leader without confirming it still has a majority.
+
 ## Challenges
 
 Build these yourself in the chapter's code, then run `python challenges.py`. Its tests fail until each challenge works, and pass when you've got it.

@@ -102,6 +102,15 @@ What it shows:
 7. "Geohash vs. H3: when would you choose hexagons?" When equal-distance neighbours matter, such as smoothing demand heatmaps or computing travel-time rings, or when you need consistent cell areas for analytics. Geohash wins on simplicity and works in any database with a string index.
 8. "How do you shard a geo service?" By region, often by geohash prefix (one shard per first few characters). Watch for hot regions like city centres, and for queries near shard boundaries, which need neighbour cells from another shard (chapter 12).
 
+## Red flags
+
+What makes an interviewer mark you down on this topic:
+
+- Searching only the query's own cell.
+- Scanning every point and computing distances.
+- Choosing a precision without relating cell size to the search radius.
+- Assuming a shared prefix is the only way two points can be close.
+
 ## Challenges
 
 Build these yourself in the chapter's code, then run `python challenges.py`. Its tests fail until each challenge works, and pass when you've got it.

@@ -95,6 +95,15 @@ Part 2 shows bug 1: with a plain delete, B and C end up working at the same time
 7. "Is a distributed lock the right tool at all?" Often not. If the work can be made idempotent, or partitioned so each item has exactly one owner (chapter 03), you avoid lock-service failures and contention entirely. Locks are for genuinely exclusive operations.
 8. "Two services each lock resources X and Y, in opposite orders. What happens?" A distributed deadlock, until a lease expires. Leases bound how long it lasts, but you still lose throughput. Always acquire multiple locks in a global order, or avoid holding more than one.
 
+## Red flags
+
+What makes an interviewer mark you down on this topic:
+
+- A lock with no expiry, so a crashed holder blocks everyone forever.
+- Releasing with a plain delete that can remove someone else's lock.
+- Assuming the holder can check its own lease is still valid before writing.
+- A single lock server with no replication, used for correctness.
+
 ## Challenges
 
 Build these yourself in the chapter's code, then run `python challenges.py`. Its tests fail until each challenge works, and pass when you've got it.

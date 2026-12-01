@@ -110,6 +110,15 @@ Three things to notice:
 7. "How many virtual nodes should each server have?" Enough for acceptable balance, which you measure. The demo shows the busiest server at 1.17x its fair share with 100 virtual nodes and 1.04x with 1,000. More points cost memory on every client, make membership changes slower, and mean more state to share. Lookup time barely changes, since it grows with the logarithm of the number of points.
 8. "Keys are moving to a new node. What happens to reads and writes during the move?" For a cache, nothing special: moved keys are misses and refill. For a database, the new node must copy the range from the old owner while traffic continues. Typically the range is marked as moving, writes go to both owners or are forwarded, reads fall back to the old owner until the copy is verified, and only then does ownership switch.
 
+## Red flags
+
+What makes an interviewer mark you down on this topic:
+
+- Sharding with `hash(key) % N`: adding one server moves about 80% of keys.
+- Using a language's built-in hash that differs between processes.
+- Consistent hashing without virtual nodes: one server got 3.18x its share in the demo.
+- Claiming consistent hashing fixes hot keys. It balances key counts, not traffic.
+
 ## Challenges
 
 Build these yourself in the chapter's code, then run `python challenges.py`. Its tests fail until each challenge works, and pass when you've got it.

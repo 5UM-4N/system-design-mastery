@@ -102,6 +102,15 @@ What to notice:
 7. "Where else do Merkle trees show up?" Certificate Transparency logs, content-addressed storage, file-sync tools that compare directory trees, and blockchains, anywhere you need to verify a large dataset against one trusted hash.
 8. "Why not just hash the entire dataset once?" One hash tells you *whether* anything differs, not *what*. The tree's structure is what lets you narrow the search and produce small proofs.
 
+## Red flags
+
+What makes an interviewer mark you down on this topic:
+
+- Comparing replicas by sending all the data.
+- Hashing leaves and inner nodes the same way.
+- Building trees over different key ranges on each replica.
+- Expecting the diff to say which replica is right.
+
 ## Challenges
 
 Build these yourself in the chapter's code, then run `python challenges.py`. Its tests fail until each challenge works, and pass when you've got it.

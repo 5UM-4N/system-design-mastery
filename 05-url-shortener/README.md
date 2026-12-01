@@ -101,6 +101,15 @@ Part 2 is the one to show your team. With sequential codes, an attacker who sees
 7. "One link gets a million clicks a minute. What do you do?" Make sure that traffic never reaches the database: an in-memory cache per redirect server, and a CDN in front that can cache the redirect for a short time. Analytics must not be a synchronous write per click. Record clicks as events on a queue (chapter 06) and process them separately.
 8. "How do you count clicks per link at that scale?" Not with `UPDATE links SET clicks = clicks + 1` per click: every click locks the same row, which serialises the hottest link. Emit click events, aggregate them in batches (say per link per minute), and write the totals. For "unique visitors", use an approximate counter such as HyperLogLog, which estimates distinct counts in a few kilobytes.
 
+## Red flags
+
+What makes an interviewer mark you down on this topic:
+
+- Auto-increment codes with no mention of enumeration.
+- Random codes with no plan for collisions.
+- Choosing 301 without discussing analytics and link takedowns.
+- Counting clicks with one database update per click.
+
 ## Challenges
 
 Build these yourself in the chapter's code, then run `python challenges.py`. Its tests fail until each challenge works, and pass when you've got it.
