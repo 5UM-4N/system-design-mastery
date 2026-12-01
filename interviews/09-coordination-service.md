@@ -49,6 +49,8 @@ The log grows forever. Snapshot the state machine periodically and truncate the 
 3. **"Why not put all our data here?"** Every write costs a majority round trip through one leader. It's built for small, critical data.
 4. **"Spread across 3 regions?"** Place nodes 2 + 2 + 1, so losing any one region still leaves a majority. Write latency becomes cross-region.
 
+5. **"Why not a primary with asynchronous replicas? It's faster."** Because a failover can lose writes the client was told succeeded ([chapter 19](../19-database-replication/)): in the chapter 19 demo, async lost 3 acknowledged writes when the primary crashed. For locks and configuration, a lost write means two holders of the same lock. A majority commit never acknowledges a write a failover can lose.
+
 ## 7. Red flags interviewers notice
 
 - Even cluster sizes, or no reasoning about the majority.

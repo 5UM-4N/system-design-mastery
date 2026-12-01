@@ -41,6 +41,9 @@ A sequential counter gives the shortest codes, but they're enumerable: in the ch
 **Caching the read path.** ([chapter 02](../02-lru-cache/))
 Popularity is skewed, so a small cache absorbs most reads. In the chapter 02 demo, a cache holding 1% of the keys served 21% of requests, and 20% of the keys served 69%. Put an LRU cache in front of the store, and let a CDN cache redirects for viral links.
 
+**Redirects at the edge.** ([chapter 21](../21-cdn-edge-caching/))
+Short links get shared with tracking parameters glued on (`?utm_source=...`), in any order. If the CDN's cache key is the full URL, every variant is a separate entry and a separate miss: in the chapter 21 demo, the same pages had a 34% hit rate with the raw URL as the key and 79% once tracking parameters were stripped and the rest sorted. Normalize the key, and give redirects a short edge lifetime with purge, so a disabled link stops working quickly.
+
 **301 or 302?**
 A 301 is "heuristically cacheable", so browsers may stop asking you, and you lose analytics and the ability to disable a link. Choose 302 if analytics or abuse takedowns matter.
 
@@ -52,7 +55,7 @@ Allow only `http(s)` targets, rate-limit link creation per user ([chapter 01](..
 
 ## 6. Follow-ups you'll get
 
-1. **"One link gets a million clicks a minute."** CDN plus per-server in-memory caching: the database should barely notice. Count clicks asynchronously through a queue, never as one row update per click.
+1. **"One link gets a million clicks a minute."** CDN plus per-server in-memory caching: the database should barely notice. Count clicks asynchronously through a queue, never as one row update per click. Then protect the moment its cache entry expires ([chapter 20](../20-caching-strategies/)): in the chapter 20 demo, a hot key at 200 requests per second sent about 41 reloads to the database at once; single-flight cut that to 1, and XFetch refreshed it early so only 1 request waited.
 2. **"Same URL shortened twice: same code?"** Different codes are simpler and keep per-user analytics separate. Reusing codes needs a reverse index and leaks that someone else shortened it.
 3. **"Custom aliases?"** Same table, a uniqueness check, and a reserved-word list.
 4. **"Deleting a link?"** Delete from the store *and* evict the cache entry, or the link keeps working until it expires from the cache.

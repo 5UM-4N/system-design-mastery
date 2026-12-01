@@ -36,6 +36,9 @@ Encode each location as a geohash. Pick a precision whose cells are at least the
 **Handling 250,000 writes a second.**
 Updating a driver means removing them from their old cell and adding them to the new one, but only when the cell changes, which most updates don't. Keep it in memory, and expire drivers who haven't reported in 30 seconds.
 
+**Pings arrive late and out of order.** ([chapter 23](../23-stream-windowing/))
+A phone that loses signal in a tunnel uploads its queued pings in a burst. If the server applies them in arrival order, an old ping can move the driver backwards. Stamp each ping with the device's time (event time) and ignore any ping older than the one already stored. Arrival order is a poor stand-in: in the chapter 23 demo, 3,148 of 31,920 phone events landed in a different minute when counted by arrival time. Clamp device timestamps that are far from the server's clock, since a wrong phone clock is common.
+
 **Sharding.** ([chapter 12](../12-database-sharding/))
 Shard by geohash prefix, so a city lives on one or a few shards. Watch for hot regions (a stadium after a game) and searches near a shard boundary, which need neighbour cells from another shard.
 

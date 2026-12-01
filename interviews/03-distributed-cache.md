@@ -48,15 +48,15 @@ With 2 copies per key, replicas diverge after failures. Merkle trees find the di
 **Hot keys.**
 Consistent hashing balances key *counts*, not traffic. A celebrity's profile can melt its node. Replicate hot keys to several nodes, or cache them in the app servers' memory too.
 
-**Cache stampede.**
-When a popular key expires, thousands of requests miss at once and hit the database. Let one request refill the key while the others wait or serve the stale value.
+**Cache stampede.** ([chapter 20](../20-caching-strategies/))
+When a popular key expires, every request that arrives before it's refilled misses and hits the database. In the chapter 20 demo, a key read 200 times a second that took 0.2 s to recompute sent about 41 loads to the database. Single-flight (one request refills, the rest wait) cut that to 1 but still made about 41 requests wait. XFetch, where requests refresh the key early with a probability that rises near expiry, also cut it to 1, and only 1 request waited.
 
 ## 6. Follow-ups you'll get
 
 1. **"How do you keep the cache consistent with the database?"** Cache-aside: delete on write, with a TTL as a safety net. Know the race where a slow reader puts an old value back just after the delete.
 2. **"A node dies. What happens?"** Its keys miss until refilled; with virtual nodes the load spreads over all survivors. Warm the replacement gradually.
 3. **"Why not use one huge server?"** Memory limits, a single point of failure, and no headroom for growth.
-4. **"Write-through or cache-aside?"** Write-through keeps reads warm but slows writes; cache-aside is simpler and the common default.
+4. **"Write-through or cache-aside?"** Write-through keeps reads warm but slows writes; cache-aside is simpler and the common default. On the chapter 20 workload, cache-aside hit 65.8% and write-through 95.0%. Write-back cut database writes by 26%, but a cache crash lost 13 updates for good, so never use it for data you can't lose.
 
 ## 7. Red flags interviewers notice
 

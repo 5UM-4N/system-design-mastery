@@ -5,15 +5,15 @@ Ten classic system design interview questions, each answered the way a strong ca
 | # | Prompt | Chapters it draws on |
 |---|---|---|
 | 1 | [Design a rate limiter](01-rate-limiter.md) | 01, 13, 04 |
-| 2 | [Design TinyURL](02-url-shortener.md) | 05, 02, 12, 01 |
-| 3 | [Design a distributed cache](03-distributed-cache.md) | 02, 03, 15, 17 |
-| 4 | [Design a key-value store](04-key-value-store.md) | 03, 08, 11, 15, 17, 18 |
-| 5 | [Design a payment system](05-payment-system.md) | 13, 06, 14, 09 |
-| 6 | [Design a notification service](06-notification-service.md) | 06, 13, 07, 01 |
-| 7 | [Design "nearby drivers"](07-nearby-drivers.md) | 16, 12, 02 |
+| 2 | [Design TinyURL](02-url-shortener.md) | 05, 02, 12, 01, 20, 21 |
+| 3 | [Design a distributed cache](03-distributed-cache.md) | 02, 03, 15, 17, 20 |
+| 4 | [Design a key-value store](04-key-value-store.md) | 03, 08, 11, 15, 17, 18, 19 |
+| 5 | [Design a payment system](05-payment-system.md) | 13, 06, 14, 09, 19, 24 |
+| 6 | [Design a notification service](06-notification-service.md) | 06, 13, 07, 01, 23, 24 |
+| 7 | [Design "nearby drivers"](07-nearby-drivers.md) | 16, 12, 02, 23 |
 | 8 | [Design a job scheduler](08-job-scheduler.md) | 09, 10, 06, 13 |
-| 9 | [Design a coordination service](09-coordination-service.md) | 10, 18, 09, 11 |
-| 10 | [Design a chat app](10-chat-app.md) | 06, 04, 12, 13 |
+| 9 | [Design a coordination service](09-coordination-service.md) | 10, 18, 09, 11, 19 |
+| 10 | [Design a chat app](10-chat-app.md) | 06, 04, 12, 13, 19, 21, 22 |
 
 ## How to use these
 

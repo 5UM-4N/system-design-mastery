@@ -45,7 +45,7 @@ Gossip heartbeats spread membership through thousands of nodes in a few rounds: 
 Replicas drift after outages. Merkle trees over key ranges find exactly the ranges that differ by exchanging a few dozen hashes.
 
 **Consistency per key.**
-Explain read/write quorums: with N replicas, reading from R and writing to W with R + W > N guarantees a read overlaps the latest write. For keys that need a single agreed value (a config, a lock), use a consensus group ([chapter 18](../18-raft-consensus/)).
+Explain read/write quorums: with N replicas, reading from R and writing to W with R + W > N guarantees a read overlaps the latest write. Without that overlap, a read can land on a replica that hasn't caught up ([chapter 19](../19-database-replication/)): in the chapter 19 demo, 101 of 200 users who reloaded 50 ms after saving saw their old data on a replica. For keys that need a single agreed value (a config, a lock), use a consensus group ([chapter 18](../18-raft-consensus/)).
 
 ## 6. Follow-ups you'll get
 

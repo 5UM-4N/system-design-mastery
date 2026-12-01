@@ -43,6 +43,9 @@ Partition by `conversation_id`: one ordered stream per conversation, and a seque
 **Storage.** ([chapter 12](../12-database-sharding/))
 Shard messages by `conversation_id` so loading a chat's history hits one shard, and order within it by sequence number. Never shard by message timestamp: in the chapter 12 demo, range sharding on an increasing key sent 100% of new writes to one shard.
 
+**Your own message must not vanish.** ([chapter 19](../19-database-replication/))
+If history reads go to replicas, a user who sends a message and reopens the chat can land on a replica that hasn't received it yet. In the chapter 19 demo, 101 of 200 users reading 50 ms after a write saw old data; a read-your-writes token (read from the primary until the replica has caught up to your last write) fixed all 101.
+
 **No duplicates on retry.** ([chapter 13](../13-idempotency-and-retries/))
 Phones on bad networks resend constantly. The client attaches a `client_message_id`, and the server stores each `(conversation, client_message_id)` once, so a retry returns the existing message instead of posting it twice.
 
@@ -52,6 +55,8 @@ Phones on bad networks resend constantly. The client attaches a `client_message_
 2. **"Presence (online/offline)?"** Heartbeats from the connection, with a timeout. Broadcast presence lazily, only to people currently viewing that contact, or it becomes most of your traffic.
 3. **"Delivered and read receipts?"** Just more small messages in the conversation stream, deduplicated the same way.
 4. **"End-to-end encryption?"** The server stores and routes ciphertext. It changes search and multi-device sync, so mention the trade-off.
+5. **"Search my chat history?"** An inverted index of each user's conversations ([chapter 22](../22-search-inverted-index/)): every word maps to the sorted IDs of the messages containing it, and a query intersects those lists starting from the shortest. In the chapter 22 demo, a query with a rare word checked 405 index entries instead of reading 50,000 documents. With end-to-end encryption, the server can't build this index; search runs on the device instead.
+6. **"Photos and videos?"** Upload to object storage, then serve through a CDN ([chapter 21](../21-cdn-edge-caching/)). A sent photo never changes, so give it a content-based URL and a long cache lifetime. In the chapter 21 demo, even a 60-second lifetime cut origin requests from 50,000 to 10,565.
 
 ## 7. Red flags interviewers notice
 

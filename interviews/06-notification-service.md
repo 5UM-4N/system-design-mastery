@@ -44,11 +44,14 @@ Put a circuit breaker on each provider. When it opens, fail fast and switch to a
 **Respecting provider limits.** ([chapter 01](../01-rate-limiter/))
 Token buckets per provider keep you under their rate limits, and per user so a bug can't text one person 500 times.
 
+**"The user never got the code. Where did it go?"** ([chapter 24](../24-distributed-tracing/))
+Put the trace context in every queue message, so the API call, the queue hop, the worker and the provider call form one trace. One component that drops it breaks the picture: in the chapter 24 demo, a single service not forwarding `traceparent` split one request into two unrelated traces. Keep every trace with an error (tail sampling), since those are exactly the ones support will ask about.
+
 ## 6. Follow-ups you'll get
 
 1. **"How do you avoid sending the same email twice?"** An idempotency key per logical notification, checked before sending, plus at-least-once delivery from the queue.
 2. **"A user opts out mid-blast."** Check preferences at send time, not at enqueue time.
-3. **"How do you know delivery worked?"** Store provider message IDs and process delivery and bounce webhooks back into `deliveries`.
+3. **"How do you know delivery worked?"** Store provider message IDs and process delivery and bounce webhooks back into `deliveries`. Webhooks arrive late and out of order, so build delivery-rate dashboards by when the delivery happened, not when the webhook arrived ([chapter 23](../23-stream-windowing/)): in the chapter 23 demo, counting by arrival time put 3,148 of 31,920 events in the wrong minute. Wait a little before publishing each minute, and accept late events as corrections.
 4. **"Scheduled notifications?"** A scheduler enqueues them when due ([mock interview 8](08-job-scheduler.md)).
 
 ## 7. Red flags interviewers notice

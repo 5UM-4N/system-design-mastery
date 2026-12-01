@@ -43,8 +43,14 @@ Card calls go through a queue with at-least-once delivery. A crashed worker's me
 **The ledger.** ([chapter 14](../14-event-sourcing/))
 Store payments as an event-sourced ledger: append-only, never updated. The balance and status are projections, and every change has a record of why. Use optimistic concurrency per order: in the chapter 14 demo, two servers acting on the same version overdrew an account without the check, and with it the second decision was refused.
 
+**The ledger database must not lose a confirmed payment.** ([chapter 19](../19-database-replication/))
+Replicate the ledger, and choose the mode on purpose. In the chapter 19 demo, the primary crashed and a replica was promoted: asynchronous replication lost 3 writes the client had already been told were saved. Semi-synchronous lost 0, until the one replica that had acknowledged them died too, and then it lost 27. Fully synchronous lost 0 but averaged 243 ms per write instead of 13. At 116 payments a second, the extra milliseconds of semi-sync are easy to justify, and the 27-write case is the argument for letting more than one replica acknowledge.
+
 **Exactly one worker per payment.** ([chapter 09](../09-distributed-lock/))
 If you add locking (say, to reconcile an order), a paused worker can outlive its lease. Use fencing tokens, or rely on the idempotency key and version checks, which protect you even when locks fail.
+
+**Finding why checkout is slow or failing.** ([chapter 24](../24-distributed-tracing/))
+A payment crosses the API, the idempotency table, the ledger, a queue and the provider. Propagate a trace ID through all of them, including inside queue messages, and read the critical path: in the chapter 24 demo, halving a service off the critical path saved 0 ms, while halving one on it saved 29 ms. Sample with care: deciding at the start to keep 10% of traces kept only 4 of 34 failed requests, while deciding after each trace finished kept all 34. For payments, keep every failed trace.
 
 ## 6. Follow-ups you'll get
 
