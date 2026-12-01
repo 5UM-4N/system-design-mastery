@@ -10,7 +10,7 @@
 
 ## 2. Estimate (5 min)
 
-- **Average:** 1 million / 86,400 s ≈ **12 payments per second**. **Peak:** about **116 per second**.
+- **Average:** 1 million / 86,400 s is about **12 payments per second**. **Peak:** about **116 per second**.
 - **Idempotency keys:** 1 million a day, kept for at least 24 hours, at about 200 bytes each: **200 MB**. Small.
 
 Volume is modest. The design is about **correctness under failure**, not scale.

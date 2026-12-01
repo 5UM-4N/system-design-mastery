@@ -11,7 +11,7 @@
 
 ## 2. Estimate (5 min)
 
-- **Average:** 10 million / 86,400 s ≈ **116 job runs per second**. Expect spikes at the top of each hour, when cron jobs pile up.
+- **Average:** 10 million / 86,400 s is about **116 job runs per second**. Expect spikes at the top of each hour, when cron jobs pile up.
 - **Storage:** job definitions plus run history, mostly small rows. The hard part is coordination, not volume.
 
 ## 3. API and data (5 min)

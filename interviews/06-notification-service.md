@@ -11,7 +11,7 @@
 
 ## 2. Estimate (5 min)
 
-- **Average:** 100 million / 86,400 s ≈ **1,160 per second**. **Peak:** about **5,800 per second**.
+- **Average:** 100 million / 86,400 s is about **1,160 per second**. **Peak:** about **5,800 per second**.
 - **Providers have rate limits** and fail independently: the design must absorb bursts and outages.
 
 ## 3. API and data (5 min)

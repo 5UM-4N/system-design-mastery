@@ -11,8 +11,8 @@
 
 ## 2. Estimate (5 min)
 
-- **Writes:** 100 million / (30 × 86,400 s) ≈ **39 per second**.
-- **Reads:** 100 × that ≈ **3,860 per second**. Read-heavy: the design is mostly about the read path.
+- **Writes:** 100 million / (30 × 86,400 s) is about **39 per second**.
+- **Reads:** 100 × that is about **3,860 per second**. Read-heavy: the design is mostly about the read path.
 - **Storage:** 100 million × 12 months × 5 years = 6 billion links. At about 500 bytes each (long URL, code, owner, timestamps, index overhead): **3 TB**.
 - **Code length:** 62⁶ is 56.8 billion and 62⁷ is 3.5 trillion. Seven base62 characters leave the space mostly empty even after 6 billion links, which matters for guessability.
 

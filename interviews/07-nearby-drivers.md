@@ -11,7 +11,7 @@
 ## 2. Estimate (5 min)
 
 - **Location writes:** 1 million drivers / 4 s = **250,000 updates per second**. That's the dominant load.
-- **Data size:** 1 million × (driver ID, lat, lon, status, timestamp) at roughly 50 bytes ≈ **50 MB**. It fits in memory.
+- **Data size:** 1 million × (driver ID, lat, lon, status, timestamp) at roughly 50 bytes is about **50 MB**. It fits in memory.
 
 The numbers say: a write-heavy, in-memory index where data is tiny but changes constantly.
 
