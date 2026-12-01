@@ -80,6 +80,10 @@ Each prompt has a **full 45-minute mock interview** in [`interviews/`](interview
 | ["Design a config or coordination service"](interviews/09-coordination-service.md) | 10, 18, 09, 11 | Terms and majorities, log replication, odd cluster sizes, leases built on consensus |
 | ["Design a chat or messaging app"](interviews/10-chat-app.md) | 06, 04, 12, 13 | Per-conversation ordering, connection balancing, sharding by user, duplicate-safe delivery |
 
+## Night-before cheat sheet
+
+[CHEATSHEET.md](CHEATSHEET.md) puts all 18 chapters on one page: the idea, the trade-off, the number to remember from each demo, and the interview question it answers.
+
 ## What's inside every chapter
 
 1. **The problem**, as a concrete scenario with real-feeling numbers.
@@ -89,7 +93,9 @@ Each prompt has a **full 45-minute mock interview** in [`interviews/`](interview
 5. **Trade-offs**: the approach against its alternatives, and what the chapter deliberately leaves out.
 6. **How it's done in production**, with every claim linked to a primary source.
 7. **8 interview questions**, each with an answer hint and the likely follow-up.
-8. **Go further**: papers, docs and talks.
+8. **Red flags**: the mistakes that make interviewers mark you down.
+9. **Two hands-on challenges** in `challenges.py`, with tests that pass once you've built them.
+10. **Go further**: papers, docs and talks.
 
 ## How to study
 
