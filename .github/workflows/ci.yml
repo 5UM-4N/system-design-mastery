@@ -16,6 +16,11 @@ jobs:
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]
         python-version: ["3.11", "3.12", "3.13"]
+        # Free accounts get few macOS runners, and a third macOS job sometimes waits until it
+        # is cancelled. Linux and Windows still test 3.12; macOS tests the oldest and newest.
+        exclude:
+          - os: macos-latest
+            python-version: "3.12"
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7
