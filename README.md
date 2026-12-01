@@ -35,7 +35,7 @@ Each chapter folder has the same four files: `README.md` (the lesson), the imple
 | 14 | [Event Sourcing](14-event-sourcing/) | event store, state projection | In review |
 | 15 | [Gossip Protocol](15-gossip-protocol/) | epidemic broadcast, convergence | In review |
 | 16 | [Geohashing](16-geohashing/) | spatial indexing, proximity search | In review |
-| 17 | Merkle Trees | hash trees, anti-entropy sync | Planned |
+| 17 | [Merkle Trees](17-merkle-trees/) | hash trees, anti-entropy sync | In review |
 | 18 | Raft Consensus | leader election, log replication | Planned |
 
 ## Contributing

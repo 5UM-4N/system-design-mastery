@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" width="900" height="420" role="img" aria-label="A Merkle tree over 8 key ranges. Range 5 differs between replicas, so the hashes on the path from the root to leaf 5 differ (coral) and every other subtree matches and is skipped. The three sibling hashes along that path (amber) form the inclusion proof for leaf 5.">
+<rect width="900" height="420" rx="12" fill="#0B0D10" stroke="#262B33" stroke-width="1.5"/>
+<g font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+<text x="40" y="42" font-size="20" font-weight="700" fill="#ECE8E1">Compare roots, then follow only the hashes that differ</text>
+<line x1="450.0" y1="108" x2="265.0" y2="152" stroke="#262B33" stroke-width="1.5"/>
+<line x1="450.0" y1="108" x2="635.0" y2="152" stroke="#FF5A4E" stroke-width="2.5"/>
+<line x1="265.0" y1="188" x2="172.5" y2="232" stroke="#262B33" stroke-width="1.5"/>
+<line x1="265.0" y1="188" x2="357.5" y2="232" stroke="#262B33" stroke-width="1.5"/>
+<line x1="635.0" y1="188" x2="542.5" y2="232" stroke="#FF5A4E" stroke-width="2.5"/>
+<line x1="635.0" y1="188" x2="727.5" y2="232" stroke="#262B33" stroke-width="1.5"/>
+<line x1="172.5" y1="268" x2="126.25" y2="312" stroke="#262B33" stroke-width="1.5"/>
+<line x1="172.5" y1="268" x2="218.75" y2="312" stroke="#262B33" stroke-width="1.5"/>
+<line x1="357.5" y1="268" x2="311.25" y2="312" stroke="#262B33" stroke-width="1.5"/>
+<line x1="357.5" y1="268" x2="403.75" y2="312" stroke="#262B33" stroke-width="1.5"/>
+<line x1="542.5" y1="268" x2="496.25" y2="312" stroke="#262B33" stroke-width="1.5"/>
+<line x1="542.5" y1="268" x2="588.75" y2="312" stroke="#FF5A4E" stroke-width="2.5"/>
+<line x1="727.5" y1="268" x2="681.25" y2="312" stroke="#262B33" stroke-width="1.5"/>
+<line x1="727.5" y1="268" x2="773.75" y2="312" stroke="#262B33" stroke-width="1.5"/>
+<rect x="413.0" y="72" width="74" height="36" rx="6" fill="#12151A" stroke="#FF5A4E" stroke-width="2.5"/>
+<text x="450.0" y="95" font-size="13" fill="#FF5A4E" text-anchor="middle">root</text>
+<rect x="228.0" y="152" width="74" height="36" rx="6" fill="#12151A" stroke="#FFB224" stroke-width="2.5"/>
+<text x="265.0" y="175" font-size="13" fill="#FFB224" text-anchor="middle">hash</text>
+<rect x="598.0" y="152" width="74" height="36" rx="6" fill="#12151A" stroke="#FF5A4E" stroke-width="2.5"/>
+<text x="635.0" y="175" font-size="13" fill="#FF5A4E" text-anchor="middle">hash</text>
+<rect x="135.5" y="232" width="74" height="36" rx="6" fill="#12151A" stroke="#8B919B" stroke-width="1.2"/>
+<text x="172.5" y="255" font-size="13" fill="#8B919B" text-anchor="middle">hash</text>
+<rect x="320.5" y="232" width="74" height="36" rx="6" fill="#12151A" stroke="#8B919B" stroke-width="1.2"/>
+<text x="357.5" y="255" font-size="13" fill="#8B919B" text-anchor="middle">hash</text>
+<rect x="505.5" y="232" width="74" height="36" rx="6" fill="#12151A" stroke="#FF5A4E" stroke-width="2.5"/>
+<text x="542.5" y="255" font-size="13" fill="#FF5A4E" text-anchor="middle">hash</text>
+<rect x="690.5" y="232" width="74" height="36" rx="6" fill="#12151A" stroke="#FFB224" stroke-width="2.5"/>
+<text x="727.5" y="255" font-size="13" fill="#FFB224" text-anchor="middle">hash</text>
+<rect x="95.25" y="312" width="62" height="36" rx="6" fill="#12151A" stroke="#8B919B" stroke-width="1.2"/>
+<text x="126.25" y="335" font-size="13" fill="#8B919B" text-anchor="middle">range 0</text>
+<rect x="187.75" y="312" width="62" height="36" rx="6" fill="#12151A" stroke="#8B919B" stroke-width="1.2"/>
+<text x="218.75" y="335" font-size="13" fill="#8B919B" text-anchor="middle">range 1</text>
+<rect x="280.25" y="312" width="62" height="36" rx="6" fill="#12151A" stroke="#8B919B" stroke-width="1.2"/>
+<text x="311.25" y="335" font-size="13" fill="#8B919B" text-anchor="middle">range 2</text>
+<rect x="372.75" y="312" width="62" height="36" rx="6" fill="#12151A" stroke="#8B919B" stroke-width="1.2"/>
+<text x="403.75" y="335" font-size="13" fill="#8B919B" text-anchor="middle">range 3</text>
+<rect x="465.25" y="312" width="62" height="36" rx="6" fill="#12151A" stroke="#FFB224" stroke-width="2.5"/>
+<text x="496.25" y="335" font-size="13" fill="#FFB224" text-anchor="middle">range 4</text>
+<rect x="557.75" y="312" width="62" height="36" rx="6" fill="#12151A" stroke="#FF5A4E" stroke-width="2.5"/>
+<text x="588.75" y="335" font-size="13" fill="#FF5A4E" text-anchor="middle">range 5</text>
+<rect x="650.25" y="312" width="62" height="36" rx="6" fill="#12151A" stroke="#8B919B" stroke-width="1.2"/>
+<text x="681.25" y="335" font-size="13" fill="#8B919B" text-anchor="middle">range 6</text>
+<rect x="742.75" y="312" width="62" height="36" rx="6" fill="#12151A" stroke="#8B919B" stroke-width="1.2"/>
+<text x="773.75" y="335" font-size="13" fill="#8B919B" text-anchor="middle">range 7</text>
+<text x="40" y="382" font-size="14" fill="#FF5A4E">Coral: hashes differ between replicas. Follow them down to range 5; every grey subtree matches and is skipped.</text>
+<text x="40" y="404" font-size="14" fill="#FFB224">Amber: the 3 sibling hashes that prove range 5 belongs under this root (log2 of 8 leaves).</text>
+</g></svg>
