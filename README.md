@@ -34,7 +34,7 @@ Each chapter folder has the same four files: `README.md` (the lesson), the imple
 | 13 | [Idempotency Keys & Retries](13-idempotency-and-retries/) | deduplication, exponential backoff | In review |
 | 14 | [Event Sourcing](14-event-sourcing/) | event store, state projection | In review |
 | 15 | [Gossip Protocol](15-gossip-protocol/) | epidemic broadcast, convergence | In review |
-| 16 | Geohashing | spatial indexing, proximity search | Planned |
+| 16 | [Geohashing](16-geohashing/) | spatial indexing, proximity search | In review |
 | 17 | Merkle Trees | hash trees, anti-entropy sync | Planned |
 | 18 | Raft Consensus | leader election, log replication | Planned |
 
