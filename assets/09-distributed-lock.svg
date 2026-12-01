@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" width="900" height="420" role="img" aria-label="Sequence: client A gets lease token 1, then freezes in a GC pause past the lease expiry. Client B gets token 2 and writes to storage. A wakes and writes with token 1; storage has seen token 2 and rejects it.">
+<defs><marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#FFB224"/></marker><marker id="tm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3DD6B5"/></marker><marker id="cm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#FF5A4E"/></marker><marker id="mm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8B919B"/></marker></defs>
+<rect width="900" height="420" rx="12" fill="#0B0D10" stroke="#262B33" stroke-width="1.5"/>
+<g font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+<text x="40" y="42" font-size="20" font-weight="700" fill="#ECE8E1">A lease can expire while its holder is frozen</text>
+<rect x="68" y="62" width="124" height="34" rx="7" fill="#12151A" stroke="#ECE8E1" stroke-width="1.8"/>
+<text x="130" y="84" font-size="15" fill="#ECE8E1" text-anchor="middle">client A</text>
+<line x1="130" y1="98" x2="130" y2="400" stroke="#262B33" stroke-width="2"/>
+<rect x="298" y="62" width="124" height="34" rx="7" fill="#12151A" stroke="#ECE8E1" stroke-width="1.8"/>
+<text x="360" y="84" font-size="15" fill="#ECE8E1" text-anchor="middle">lock service</text>
+<line x1="360" y1="98" x2="360" y2="400" stroke="#262B33" stroke-width="2"/>
+<rect x="498" y="62" width="124" height="34" rx="7" fill="#12151A" stroke="#ECE8E1" stroke-width="1.8"/>
+<text x="560" y="84" font-size="15" fill="#ECE8E1" text-anchor="middle">client B</text>
+<line x1="560" y1="98" x2="560" y2="400" stroke="#262B33" stroke-width="2"/>
+<rect x="708" y="62" width="124" height="34" rx="7" fill="#12151A" stroke="#ECE8E1" stroke-width="1.8"/>
+<text x="770" y="84" font-size="15" fill="#ECE8E1" text-anchor="middle">storage</text>
+<line x1="770" y1="98" x2="770" y2="400" stroke="#262B33" stroke-width="2"/>
+<line x1="130" y1="128" x2="354" y2="128" stroke="#FFB224" stroke-width="2.2" marker-end="url(#am)"/>
+<text x="245.0" y="121" font-size="13" fill="#FFB224" text-anchor="middle">acquire</text>
+<line x1="360" y1="152" x2="136" y2="152" stroke="#8B919B" stroke-width="2.2" marker-end="url(#mm)"/>
+<text x="245.0" y="145" font-size="13" fill="#8B919B" text-anchor="middle">lease, token 1, TTL 10 s</text>
+<rect x="118" y="170" width="24" height="170" rx="4" fill="#FF5A4E" opacity="0.35"/>
+<text x="152" y="250" font-size="13" fill="#FF5A4E">GC pause: A is frozen</text>
+<text x="152" y="268" font-size="13" fill="#FF5A4E">but doesn't know it</text>
+<line x1="300" y1="200" x2="420" y2="200" stroke="#8B919B" stroke-width="1.5" stroke-dasharray="4 4"/>
+<text x="430" y="205" font-size="13" fill="#8B919B">t=10: lease expires</text>
+<line x1="560" y1="236" x2="366" y2="236" stroke="#FFB224" stroke-width="2.2" marker-end="url(#am)"/>
+<text x="460.0" y="229" font-size="13" fill="#FFB224" text-anchor="middle">acquire</text>
+<line x1="360" y1="258" x2="554" y2="258" stroke="#8B919B" stroke-width="2.2" marker-end="url(#mm)"/>
+<text x="460.0" y="251" font-size="13" fill="#8B919B" text-anchor="middle">lease, token 2</text>
+<line x1="560" y1="284" x2="764" y2="284" stroke="#3DD6B5" stroke-width="2.2" marker-end="url(#tm)"/>
+<text x="665.0" y="277" font-size="13" fill="#3DD6B5" text-anchor="middle">write, token 2</text>
+<text x="782" y="306" font-size="13" fill="#3DD6B5">highest seen: 2</text>
+<line x1="130" y1="358" x2="764" y2="358" stroke="#FF5A4E" stroke-width="2.2" marker-end="url(#cm)"/>
+<text x="450.0" y="351" font-size="13" fill="#FF5A4E" text-anchor="middle">write, token 1 (A thinks it still holds the lock)</text>
+<text x="782" y="384" font-size="14" fill="#FF5A4E" font-weight="700">1 &lt; 2: rejected</text>
+</g></svg>
