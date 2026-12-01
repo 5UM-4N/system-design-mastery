@@ -12,15 +12,18 @@ Thank you for helping make system design practical and runnable. Every chapter i
 
 ## Chapter structure
 
-Every chapter lives in a numbered kebab-case folder (`NN-chapter-name/`) and contains exactly four files:
+Every chapter lives in a numbered kebab-case folder (`NN-chapter-name/`) and contains exactly five files:
 
 ```text
 NN-chapter-name/
 ├── README.md          # lesson following the template below
 ├── <name>.py          # core implementation (~150 lines)
 ├── demo.py            # runnable terminal demo importing <name>.py
-└── test_<name>.py     # unittest suite covering happy path, edge cases, and core property
+├── test_<name>.py     # unittest suite covering happy path, edge cases, and core property
+└── challenges.py      # 2 exercises for readers: tests that FAIL until the reader builds them
 ```
+
+`challenges.py` is deliberately not named `test_*.py`, so CI's test discovery skips it. Before adding a challenge, solve it yourself in a scratch copy and check that its tests pass with your solution, the chapter's own tests still pass, and the challenge tests fail without it.
 
 ### Chapter README outline
 
@@ -36,6 +39,8 @@ NN-chapter-name/
 ## Trade-offs
 ## How it's done in production
 ## Interview angle
+## Red flags
+## Challenges
 ## Go further
 ```
 

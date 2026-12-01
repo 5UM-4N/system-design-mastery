@@ -115,6 +115,13 @@ What each part shows:
 7. "How would you serve linearizable reads from a Raft cluster?" Route reads through the log (slow), or have the leader confirm it's still leader with a majority heartbeat before answering. Plain follower reads can be stale.
 8. "How would you test a consensus implementation?" Deterministic simulation with seeded randomness, injected crashes, partitions and message loss, and invariants checked after every step, exactly like part 4 of the demo. Then show the test fails when you remove a safety rule, which proves the test can actually catch bugs.
 
+## Challenges
+
+Build these yourself in the chapter's code, then run `python challenges.py`. Its tests fail until each challenge works, and pass when you've got it.
+
+1. **Wait for a commit:** only tell clients "done" after commit. *Hint:* tick until `commit_index[leader_id] >= index`, with a limit.
+2. **Safe reads:** refuse reads from a leader that might be stale. *Hint:* check the role, then count reachable nodes, just like a vote.
+
 ## Go further
 
 - Diego Ongaro and John Ousterhout, [In Search of an Understandable Consensus Algorithm (Raft)](https://raft.github.io/raft.pdf): §5.3 log replication, §5.4 safety, Figure 8.

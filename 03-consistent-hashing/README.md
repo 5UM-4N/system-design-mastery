@@ -110,6 +110,13 @@ Three things to notice:
 7. "How many virtual nodes should each server have?" Enough for acceptable balance, which you measure. The demo shows the busiest server at 1.17x its fair share with 100 virtual nodes and 1.04x with 1,000. More points cost memory on every client, make membership changes slower, and mean more state to share. Lookup time barely changes, since it grows with the logarithm of the number of points.
 8. "Keys are moving to a new node. What happens to reads and writes during the move?" For a cache, nothing special: moved keys are misses and refill. For a database, the new node must copy the range from the old owner while traffic continues. Typically the range is marked as moving, writes go to both owners or are forwarded, reads fall back to the old owner until the copy is verified, and only then does ownership switch.
 
+## Challenges
+
+Build these yourself in the chapter's code, then run `python challenges.py`. Its tests fail until each challenge works, and pass when you've got it.
+
+1. **Rendezvous hashing:** pick the node with the highest `stable_hash(f"{node}:{key}")`. *Hint:* it's a one-line `max(...)`. Then think about why adding a node only moves keys to it.
+2. **Jump consistent hash:** implement Lamping and Veach's zero-memory consistent hash. *Hint:* the paper (linked below) gives the whole algorithm in a few lines; keep the 64-bit arithmetic with `% 2**64`.
+
 ## Go further
 
 - DeCandia et al., [Dynamo: Amazon's Highly Available Key-value Store](https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf) (SOSP 2007), §4.2 Partitioning and §4.3 Replication.

@@ -101,6 +101,13 @@ What to take from it:
 7. "The operation succeeded but crashed before saving the idempotency record. What happens on retry?" It runs again: a double charge. The record and the side effect must commit atomically, or the side effect itself must be idempotent at the provider (pass the key downstream).
 8. "Full jitter spreads retries. Is there a downside?" Some clients retry almost immediately, since the random wait can be close to 0, and the average wait is half the ceiling, so total recovery takes about the same time. The goal is a smooth load, not fewer retries.
 
+## Challenges
+
+Build these yourself in the chapter's code, then run `python challenges.py`. Its tests fail until each challenge works, and pass when you've got it.
+
+1. **A retry budget:** cap retries at a fraction of real requests. *Hint:* two counters; a retry is allowed only while `retries < ratio * requests`.
+2. **Replay failures too:** store a failure like a result, as Stripe does. *Hint:* save the exception object in the entry and `raise` it again on replay.
+
 ## Go further
 
 - Stripe, [Idempotent requests](https://docs.stripe.com/api/idempotent_requests): key length, replay of stored responses, parameter checks, and key pruning.

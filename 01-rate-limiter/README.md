@@ -117,6 +117,13 @@ What this chapter leaves out: it limits one client in one process. Real limiters
 7. "You need a global limit of 1,000 requests a second across three regions. How?" Checking one central counter on every request adds a cross-region round trip to every call. Usually each region gets a share of the budget (say 333) and enforces it locally, and the shares are adjusted every few seconds based on observed demand. You accept a brief overshoot in exchange for latency. *Follow-up:* what if one region gets most of the traffic? Rebalance the shares, or let regions borrow unused budget.
 8. "What should the limiter key be for users who aren't logged in?" The IP address is a weak key. Many users can share one IP behind a corporate or mobile carrier NAT, and one IPv6 user can control a whole /64 range, so limit IPv6 by prefix. Combine per-IP limits with per-account limits after login, and charge expensive endpoints (login, search) more tokens than cheap ones.
 
+## Challenges
+
+Build these yourself in the chapter's code, then run `python challenges.py`. Its tests fail until each challenge works, and pass when you've got it.
+
+1. **Weighted requests:** give `allow` a `cost` so a search can spend 5 tokens and a status check 1. *Hint:* compare `self._tokens >= cost`, and check `cost` against `capacity` before anything else.
+2. **The fixed window, and its flaw:** build `FixedWindowCounter` and watch it let 20 requests through in 0.02 s. *Hint:* keep the current window number, `int(now // window_seconds)`, and reset the count when it changes.
+
 ## Go further
 
 - Stripe, [Scaling your API with rate limiters](https://stripe.com/blog/rate-limiters) (2017): token bucket, Redis, the four limiter types.

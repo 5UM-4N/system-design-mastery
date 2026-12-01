@@ -102,6 +102,13 @@ What it shows:
 7. "Geohash vs. H3: when would you choose hexagons?" When equal-distance neighbours matter, such as smoothing demand heatmaps or computing travel-time rings, or when you need consistent cell areas for analytics. Geohash wins on simplicity and works in any database with a string index.
 8. "How do you shard a geo service?" By region, often by geohash prefix (one shard per first few characters). Watch for hot regions like city centres, and for queries near shard boundaries, which need neighbour cells from another shard (chapter 12).
 
+## Challenges
+
+Build these yourself in the chapter's code, then run `python challenges.py`. Its tests fail until each challenge works, and pass when you've got it.
+
+1. **Decode to a point:** turn a geohash back into a location and its error. *Hint:* `bounds()` already gives the rectangle.
+2. **The k nearest:** find the k closest points, exactly. *Hint:* search rings of cells at growing distance; stop when your k-th distance is no further than the edge of the area searched.
+
 ## Go further
 
 - Redis, [GEOADD](https://redis.io/docs/latest/commands/geoadd/): interleaved 52-bit codes in a sorted set.

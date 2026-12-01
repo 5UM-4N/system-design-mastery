@@ -108,6 +108,13 @@ What to notice:
 7. "How do new nodes join?" They need at least one contact: well-known seed nodes. They gossip with a seed, learn the membership, and then gossip normally. Seeds aren't special after that.
 8. "Gossip or a coordination service like ZooKeeper or etcd for cluster membership?" Coordination services give strongly consistent membership with a smaller maximum cluster size. Gossip scales to thousands of nodes with eventual consistency. Many systems use gossip for liveness and a consensus store for decisions that must be exact.
 
+## Challenges
+
+Build these yourself in the chapter's code, then run `python challenges.py`. Its tests fail until each challenge works, and pass when you've got it.
+
+1. **Push-only gossip:** measure why push-pull wins. *Hint:* in `_exchange`, only the sender's view travels; compare rounds over several seeds.
+2. **Declare the dead:** separate "suspected" from "dead". *Hint:* no new state needed: compare `round - last_heard` with `timeout + confirm`.
+
 ## Go further
 
 - Das, Gupta and Motivala, [SWIM: Scalable Weakly-consistent Infection-style Process Group Membership Protocol](https://www.cs.cornell.edu/projects/Quicksilver/public_pdfs/SWIM.pdf): piggybacked dissemination and the suspicion mechanism.

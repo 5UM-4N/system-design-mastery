@@ -104,6 +104,13 @@ What to notice:
 7. "How would you use the WAL for replication?" Stream log records to followers, which apply them in order. *Follow-up:* when do you acknowledge the client: after the leader's fsync (asynchronous replication, can lose recent writes on failover) or after a follower confirms (synchronous, slower but safer)?
 8. "Your disk says the fsync succeeded. Can the data still be lost?" Yes, if the drive has a volatile write cache that doesn't honour flush requests, or if the directory entry wasn't synced. That's why production systems use hardware with power-loss protection and test crash behaviour for real.
 
+## Challenges
+
+Build these yourself in the chapter's code, then run `python challenges.py`. Its tests fail until each challenge works, and pass when you've got it.
+
+1. **A safe increment:** add a counter without breaking crash recovery. *Hint:* log the resulting value with `set`, not the amount added: replaying "set to 7" twice is harmless.
+2. **Group commit:** many writes, one fsync. *Hint:* `contextlib.contextmanager`; switch off per-write syncing inside the block and fsync once at the end.
+
 ## Go further
 
 - PostgreSQL, [Write-Ahead Logging (WAL)](https://www.postgresql.org/docs/current/wal-intro.html): the rule and crash recovery.

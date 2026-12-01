@@ -103,6 +103,13 @@ What to take from it:
 7. "Bloom filter or a cache of recent misses?" A negative cache stores exact keys known to be missing, so it has no false positives but costs memory per key and goes stale when the key is created. A Bloom filter covers *all* absent keys in fixed memory but can't express "this key was created a moment ago" without being rebuilt.
 8. "How would you estimate how many distinct items have been added?" From the fraction of bits set: roughly *n* = −(*m*/*k*) ln(1 − fraction set). It's an estimate, but it costs nothing extra. For counting distinct items specifically, HyperLogLog is the better tool.
 
+## Challenges
+
+Build these yourself in the chapter's code, then run `python challenges.py`. Its tests fail until each challenge works, and pass when you've got it.
+
+1. **Union:** merge two filters with a bitwise OR. *Hint:* `bytearray(a | b for a, b in zip(...))`, and check the sizes match first.
+2. **Estimate the count:** work out how many items were added from the bits alone. *Hint:* count set bits with `bin(byte).count("1")`, then apply the formula in the docstring.
+
 ## Go further
 
 - RocksDB wiki, [RocksDB Bloom Filter](https://github.com/facebook/rocksdb/wiki/RocksDB-Bloom-Filter): `bits_per_key` and the 1% / 10 bits rule.

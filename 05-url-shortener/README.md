@@ -101,6 +101,13 @@ Part 2 is the one to show your team. With sequential codes, an attacker who sees
 7. "One link gets a million clicks a minute. What do you do?" Make sure that traffic never reaches the database: an in-memory cache per redirect server, and a CDN in front that can cache the redirect for a short time. Analytics must not be a synchronous write per click. Record clicks as events on a queue (chapter 06) and process them separately.
 8. "How do you count clicks per link at that scale?" Not with `UPDATE links SET clicks = clicks + 1` per click: every click locks the same row, which serialises the hottest link. Emit click events, aggregate them in batches (say per link per minute), and write the totals. For "unique visitors", use an approximate counter such as HyperLogLog, which estimates distinct counts in a few kilobytes.
 
+## Challenges
+
+Build these yourself in the chapter's code, then run `python challenges.py`. Its tests fail until each challenge works, and pass when you've got it.
+
+1. **Custom aliases:** let users choose their own code, safely. *Hint:* validate against `ALPHABET`, and make generated codes skip anything already taken.
+2. **Scrambled sequential codes:** keep a counter but make codes look unrelated. *Hint:* `pow(MULTIPLIER, -1, space)` is the modular inverse that undoes the scramble; pick a multiplier that's odd and not a multiple of 31.
+
 ## Go further
 
 - Twitter, [Snowflake (2010 release)](https://github.com/twitter-archive/snowflake/tree/snowflake-2010): the 64-bit ID layout.

@@ -102,6 +102,13 @@ What to notice:
 7. "Where else do Merkle trees show up?" Certificate Transparency logs, content-addressed storage, file-sync tools that compare directory trees, and blockchains, anywhere you need to verify a large dataset against one trusted hash.
 8. "Why not just hash the entire dataset once?" One hash tells you *whether* anything differs, not *what*. The tree's structure is what lets you narrow the search and produce small proofs.
 
+## Challenges
+
+Build these yourself in the chapter's code, then run `python challenges.py`. Its tests fail until each challenge works, and pass when you've got it.
+
+1. **Cheap updates:** change one leaf and recompute only its path. *Hint:* only cached ranges `(start, end)` with `start <= index < end` contain the leaf.
+2. **Build from a dictionary:** bucket a key-value store into leaves, like the demo. *Hint:* a `classmethod`; bucket with the first 4 bytes of `sha256(key)`.
+
 ## Go further
 
 - [RFC 6962 §2.1](https://www.rfc-editor.org/rfc/rfc6962#section-2.1): Merkle Tree Hash, leaf and node prefixes (obsoleted by [RFC 9162](https://www.rfc-editor.org/rfc/rfc9162)).

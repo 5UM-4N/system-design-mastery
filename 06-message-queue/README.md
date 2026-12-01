@@ -104,6 +104,13 @@ Part 2 is the whole chapter in miniature. Worker A charged three cards but acked
 7. "Your service updates the database and then publishes an event. It crashes in between. How do you fix it?" Use a transactional outbox. Write the event into an `outbox` table in the same database transaction as the change, and a separate relay reads the outbox, publishes, and marks rows as sent. If the relay crashes after publishing but before marking, the event is published twice, which is why consumers must be idempotent.
 8. "The queue-depth alarm fires. Is it a traffic spike or slow consumers?" Compare the enqueue rate with the dequeue rate, and watch the age of the oldest message. If enqueues jumped while dequeues held steady, it is a spike. If dequeues dropped, look at the consumers: processing time per message, errors, and a dependency that got slow.
 
+## Challenges
+
+Build these yourself in the chapter's code, then run `python challenges.py`. Its tests fail until each challenge works, and pass when you've got it.
+
+1. **Extend a lease:** let a slow, healthy worker keep its message. *Hint:* find the message by its latest receipt and move `visible_at`; stale receipts change nothing.
+2. **Batch receive:** receive up to N messages at once. *Hint:* call `receive()` in a loop until you have N or the queue has nothing visible.
+
 ## Go further
 
 - AWS, [Amazon SQS visibility timeout](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html), [dead-letter queues](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html), and [at-least-once delivery](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/standard-queues-at-least-once-delivery.html).

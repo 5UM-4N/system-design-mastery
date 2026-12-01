@@ -109,6 +109,13 @@ Part 2 is why caches are everywhere. Real traffic is **skewed**: a few keys are 
 7. "What is the CLOCK algorithm?" An approximation of LRU used widely in operating systems and databases. Entries sit in a circular buffer with a "referenced" bit that is set on every access. To evict, a pointer sweeps around the circle: if an entry's bit is set, it clears the bit and moves on; the first entry with the bit already clear is evicted. Reads only set a bit, with no list to reorder, so they are cheap and easy to make concurrent.
 8. "A user updates their profile. How do you stop the cache serving the old one?" Delete the cache entry when the database changes, and keep a TTL as a safety net. *Likely follow-up:* is that enough? No. A reader can load the old row just before the writer commits, then put it into the cache just *after* the writer's delete, so the stale value lives until the TTL. Mitigations include short TTLs, a second delete shortly after the write, or version numbers so an older value can never replace a newer one.
 
+## Challenges
+
+Build these yourself in the chapter's code, then run `python challenges.py`. Its tests fail until each challenge works, and pass when you've got it.
+
+1. **Time to live:** entries older than `ttl` behave as missing. *Hint:* remember when each key was last `put`; on `get` and `in`, treat an old entry as absent and unlink it.
+2. **Resize:** shrink or grow a live cache, evicting the oldest entries first. *Hint:* the node before `_tail` is always the next to go: loop until `len(self) <= new_capacity`.
+
 ## Go further
 
 - Redis, [Key eviction](https://redis.io/docs/latest/develop/reference/eviction/): eviction policies and the sampled LRU approximation.

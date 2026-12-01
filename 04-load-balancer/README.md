@@ -104,6 +104,13 @@ What each part shows:
 7. "A new backend joins. How does least connections treat it?" It has zero connections, so it wins *every* pick until its count catches up. A cold server with empty caches suddenly takes a burst of traffic, which is exactly when it is slowest. That is why balancers offer slow start, ramping a new server's weight up over a period of time.
 8. "What is the 'power of two random choices'?" Pick two backends at random and send the request to the one with fewer connections. It gets close to least-connections balance without scanning every backend. It also avoids a herd problem: when several balancers each see the same "least loaded" server, they all pick it at once, while random pairs spread the picks out.
 
+## Challenges
+
+Build these yourself in the chapter's code, then run `python challenges.py`. Its tests fail until each challenge works, and pass when you've got it.
+
+1. **Power of two random choices:** pick two backends at random, send to the less busy one. *Hint:* `rng.sample(backends, 2)`, then compare `active / weight`.
+2. **Passive health checks:** mark a backend down after real requests fail in a row. *Hint:* reuse the `failed_checks` streak counter, but never mark a backend healthy here.
+
 ## Go further
 
 - Nginx, [ngx_http_upstream_module](https://nginx.org/en/docs/http/ngx_http_upstream_module.html): round robin, `least_conn`, `weight`, `max_fails`, `fail_timeout`.

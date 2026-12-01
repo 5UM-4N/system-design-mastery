@@ -104,6 +104,13 @@ Read it the way an on-call engineer would:
 7. "You run 100 instances, each with its own breaker. The dependency fails and then recovers. What happens?" They tripped at about the same time, so with the same open duration they all half-open at the same moment and probe together: 100 instances times the trial calls each, all at once. Add random jitter to the open duration so the probes spread out.
 8. "How do you know the breaker and fallback actually work?" Inject faults on purpose: add latency or errors to the dependency in staging, or carefully in production, and check that the breaker opens, the fallback is served, and the alert fires. Unit-test the state machine with a fake clock, as this chapter does, so timing edge cases run in milliseconds.
 
+## Challenges
+
+Build these yourself in the chapter's code, then run `python challenges.py`. Its tests fail until each challenge works, and pass when you've got it.
+
+1. **Slow calls count as failures:** a 9-second success is still a failure. *Hint:* in `release`, turn `failed` to True when `duration` is over the threshold, before recording.
+2. **Jittered open duration:** stop 100 instances half-opening at the same moment. *Hint:* decide how long to stay open at the moment you trip, and store it.
+
 ## Go further
 
 - Martin Fowler, [CircuitBreaker](https://martinfowler.com/bliki/CircuitBreaker.html) (2014).

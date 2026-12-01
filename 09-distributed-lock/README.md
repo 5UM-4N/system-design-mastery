@@ -95,6 +95,13 @@ Part 2 shows bug 1: with a plain delete, B and C end up working at the same time
 7. "Is a distributed lock the right tool at all?" Often not. If the work can be made idempotent, or partitioned so each item has exactly one owner (chapter 03), you avoid lock-service failures and contention entirely. Locks are for genuinely exclusive operations.
 8. "Two services each lock resources X and Y, in opposite orders. What happens?" A distributed deadlock, until a lease expires. Leases bound how long it lasts, but you still lose throughput. Always acquire multiple locks in a global order, or avoid holding more than one.
 
+## Challenges
+
+Build these yourself in the chapter's code, then run `python challenges.py`. Its tests fail until each challenge works, and pass when you've got it.
+
+1. **Re-entrant acquire:** let the current holder extend its own lease. *Hint:* in `acquire`, if the current lease's owner is the caller, return a new `Lease` with the same token.
+2. **List active leases:** show who holds what right now. *Hint:* `_current(name)` already filters out expired leases.
+
 ## Go further
 
 - Martin Kleppmann, [How to do distributed locking](https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html) (2016): GC pauses, expired leases and fencing tokens.

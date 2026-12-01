@@ -104,6 +104,13 @@ There is no free option. You pick which queries to make cheap.
 7. "A transaction must debit an account on shard A and credit one on shard B. How?" Two-phase commit (atomic, but blocking if the coordinator fails) or a saga: local transactions plus compensating actions, which is eventually consistent. Better still, avoid it by choosing a shard key that keeps related data together.
 8. "Should you shard at all?" Only after cheaper options: indexes, read replicas for read-heavy load, caching (chapter 02), archiving cold data, and bigger hardware. Sharding adds permanent complexity to every query, migration and transaction.
 
+## Challenges
+
+Build these yourself in the chapter's code, then run `python challenges.py`. Its tests fail until each challenge works, and pass when you've got it.
+
+1. **Split a hot range:** turn one range shard into two, moving rows. *Hint:* `bisect.insort` the new boundary, then re-place every row with `shard_for`.
+2. **A global secondary index:** look up a non-shard-key column without asking every shard. *Hint:* keep `column -> value -> set of shard numbers`, updated in `insert`.
+
 ## Go further
 
 - MongoDB, [Hashed Sharding](https://www.mongodb.com/docs/manual/core/hashed-sharding/): even distribution, broadcast range queries, and monotonically increasing keys.

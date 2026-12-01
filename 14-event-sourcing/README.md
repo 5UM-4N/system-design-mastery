@@ -105,6 +105,13 @@ The race in part 3 is the one to remember. Without the version check, both withd
 7. "A user asks you to delete their data, but your events are immutable. What do you do?" Keep personal data out of events where possible. Otherwise encrypt it per user and delete the key (crypto-shredding), or keep personal data in a separate deletable store referenced by ID.
 8. "How do projections stay in sync with the event store?" Each projection tracks the position of the last event it processed and polls or subscribes for newer ones, so it's eventually consistent. Make projection updates idempotent, since an event may be delivered twice (chapter 06).
 
+## Challenges
+
+Build these yourself in the chapter's code, then run `python challenges.py`. Its tests fail until each challenge works, and pass when you've got it.
+
+1. **A projection across accounts:** keep a balance per account, safely re-runnable. *Hint:* remember the last version read per stream and use `read(stream, after_version=...)`.
+2. **Upcasting an old event name:** read years-old `Debit` events as `Withdrew`. *Hint:* stored events never change; only `apply` needs to understand both names.
+
 ## Go further
 
 - Martin Fowler, [Event Sourcing](https://martinfowler.com/eaaDev/EventSourcing.html) (2005).

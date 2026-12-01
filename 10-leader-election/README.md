@@ -101,6 +101,13 @@ What each part shows:
 7. "Your cluster spans three regions, 2 + 2 + 1 nodes. One region goes offline. What happens?" If the lost region had 2 nodes, the remaining 3 of 5 still form a majority and elect a leader. If you'd split 3 + 2 across two regions instead, losing the 3-node region leaves no majority at all. Spread nodes so no single region holds a majority.
 8. "Why not let the node with the lowest ID always win?" A deterministic rank means a low-ID node that is flaky keeps winning and failing. Every node must also wait for higher-ranked nodes to time out, which slows failover. The Raft authors say they tried a ranking scheme and found randomized timeouts simpler.
 
+## Challenges
+
+Build these yourself in the chapter's code, then run `python challenges.py`. Its tests fail until each challenge works, and pass when you've got it.
+
+1. **Check quorum:** make a cut-off leader step down on its own. *Hint:* in `_send_heartbeats`, count reachable nodes and remember the last time a majority answered.
+2. **Count elections:** measure how often the cluster re-elects. *Hint:* count in `tick`, where nodes become candidates.
+
 ## Go further
 
 - Diego Ongaro and John Ousterhout, [In Search of an Understandable Consensus Algorithm (Raft)](https://raft.github.io/raft.pdf), §5.1-5.2: roles, terms and leader election.
