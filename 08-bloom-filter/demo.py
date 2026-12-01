@@ -6,8 +6,6 @@ the same on every run.
 
 from __future__ import annotations
 
-import sys
-
 from bloom_filter import BloomFilter, optimal_size
 
 CAPACITY = 20_000
@@ -16,9 +14,10 @@ PRESENT = [f"user:{n}" for n in range(CAPACITY)]
 ABSENT = [f"visitor:{n}" for n in range(CAPACITY)]  # never added
 
 
-def python_set_bytes(keys: list[str]) -> int:
-    # The set's own table plus every string object it points to.
-    return sys.getsizeof(set(keys)) + sum(sys.getsizeof(key) for key in keys)
+def raw_key_bytes(keys: list[str]) -> int:
+    # Just the characters of the keys: the least any exact set could store. (Real sets add
+    # per-object and hash-table overhead on top, and that overhead varies by Python version.)
+    return sum(len(key.encode("utf-8")) for key in keys)
 
 
 def measured_false_positive_rate(bloom: BloomFilter) -> float:
@@ -34,8 +33,8 @@ def main() -> None:
     for rate in (0.1, 0.01, 0.001):
         bits, hashes = optimal_size(CAPACITY, rate)
         print(f"      {rate:<14.1%}{bits / CAPACITY:>9.1f}{hashes:>8}{bits / 8 / 1024:>8.1f} KB")
-    print(f"      For comparison, a Python set of the same keys: "
-          f"{python_set_bytes(PRESENT) / 1024:,.0f} KB")
+    print(f"      For comparison, just the raw bytes of the keys: "
+          f"{raw_key_bytes(PRESENT) / 1024:,.0f} KB, before any set overhead")
     print()
 
     bloom = BloomFilter.for_capacity(CAPACITY, TARGET)

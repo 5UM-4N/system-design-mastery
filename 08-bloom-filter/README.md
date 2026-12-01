@@ -48,7 +48,7 @@ SIMULATION: 20,000 generated keys; disk reads are counted, not performed
       10.0%               4.8       3    11.7 KB
       1.0%                9.6       7    23.4 KB
       0.1%               14.4      10    35.1 KB
-      For comparison, a Python set of the same keys: 3,033 KB
+      For comparison, just the raw bytes of the keys: 184 KB, before any set overhead
 
 [2/3] Add 20,000 keys to a 1% filter, then ask about 20,000 keys never added
       false negatives (added keys reported missing): 0
@@ -69,7 +69,7 @@ RESULT: 23.4 KB answered 'definitely not here' for 99% of missing keys,
 
 What to take from it:
 
-- **Size:** a 1% filter for 20,000 keys is 23.4 KB. A Python `set` of the same keys is about 130 times bigger. The filter doesn't store keys at all, only bits.
+- **Size:** a 1% filter for 20,000 keys is 23.4 KB. Just the raw characters of those keys are 184 KB, nearly 8 times more, and a real hash set adds per-entry overhead on top of that. The filter doesn't store keys at all, only bits.
 - **Accuracy:** the measured false-positive rate (0.92%) matches the formula (1.00%) closely, and there were zero false negatives. Of 20,000 lookups for missing keys, only 185 would have touched disk.
 - **The failure mode:** the filter doesn't know it's full. Add 5x the keys it was sized for and it says "probably" to most keys it never saw, without any error or warning. It just quietly stops saving you work.
 
