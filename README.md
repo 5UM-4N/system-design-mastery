@@ -48,6 +48,7 @@ That's chapter 03's real output: adding a server moves 80% of keys with `hash % 
 | 08 | [Bloom Filter](08-bloom-filter/) | 23.4 KB answers "definitely not here" for 99% of missing keys with zero false negatives; overfilled 5x, it's wrong 83% of the time |
 | 12 | [Database Sharding](12-database-sharding/) | Range sharding on increasing IDs sends 100% of new writes to one shard; hashing fixes that but makes every range query ask all shards |
 | 16 | [Geohashing](16-geohashing/) | Two points 69 m apart share no prefix; searching 9 cells checks 454 shops instead of 50,000, while skipping the neighbours misses 52% |
+| 22 | [Inverted Index & Search](22-search-inverted-index/) | A rare-word query checks 405 postings instead of 50,000 titles with identical results; counting matches ranks a keyword-stuffed listing first, BM25 ranks it last |
 
 ### Part 3 · Never losing a write
 
