@@ -48,6 +48,22 @@ def to_html(markdown: str) -> str:
     return re.sub(r"\*([^*]+)\*", r"<i>\1</i>", text)
 
 
+def numbered_items(section: str) -> list[str]:
+    """Each '1. ...' item as one line. An indented line continues the item above it, so an
+    answer wrapped in the README keeps its second line (and its follow-up) on the card."""
+    items: list[str] = []
+    in_item = False
+    for line in section.splitlines():
+        if re.match(r"^\d+\. ", line):
+            items.append(line.strip())
+            in_item = True
+        elif in_item and line[:1].isspace() and line.strip():
+            items[-1] += " " + line.strip()
+        else:
+            in_item = False  # a blank or unindented line ends the item
+    return items
+
+
 def chapter_cards(readme: Path) -> list[tuple[str, str, str]]:
     folder = readme.parent.name  # for example "03-consistent-hashing"
     number, slug = folder.split("-", 1)
@@ -55,10 +71,12 @@ def chapter_cards(readme: Path) -> list[tuple[str, str, str]]:
     section = readme.read_text(encoding="utf-8").split("## Interview angle", 1)[1]
     section = section.split("\n## ", 1)[0]
     cards = []
-    for line in section.splitlines():
-        match = ITEM.match(line)
+    for item in numbered_items(section):
+        match = ITEM.match(item)
         if not match:
-            continue
+            # Never skip a question quietly: a missing card is a bug nobody would notice.
+            raise ValueError(f"{readme}: can't read interview item {item[:60]!r}; "
+                             'expected: N. "Question?" Answer...')
         answer, *follow_up = FOLLOW_UP.split(match["answer"], maxsplit=1)
         front = f"<small>{to_html(title)}</small><br>{to_html(match['question'])}"
         back = to_html(answer.strip())

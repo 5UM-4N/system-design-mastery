@@ -5,7 +5,9 @@ Run from the repo root:  python -m unittest discover tests
 
 from __future__ import annotations
 
+import shutil
 import sys
+import tempfile
 import unittest
 from collections import Counter
 from pathlib import Path
@@ -45,6 +47,29 @@ class FlashcardTest(unittest.TestCase):
                 # means a conversion was missed.
                 for leftover in ('"', "`", "**"):
                     self.assertNotIn(leftover, front + back)
+
+    def write_readme(self, interview_angle: str) -> Path:
+        scratch = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, scratch)
+        folder = scratch / "99-example"
+        folder.mkdir()
+        readme = folder / "README.md"
+        readme.write_text(f"# 99 · Example\n\n## Interview angle\n\n{interview_angle}\n"
+                          "## Red flags\n", encoding="utf-8")
+        return readme
+
+    def test_a_wrapped_answer_keeps_its_second_line_and_follow_up(self) -> None:
+        # Regression test for #30: lines after the first used to be dropped silently.
+        readme = self.write_readme('1. "Why?" First line\n   second line. '
+                                   "*Likely follow-up:* what then?\n")
+        [(_, back, _)] = make_flashcards.chapter_cards(readme)
+        self.assertEqual(back, "First line second line.<br><br><b>Likely follow-up:</b> "
+                               "what then?")
+
+    def test_an_item_it_cannot_read_is_an_error_not_a_missing_card(self) -> None:
+        readme = self.write_readme("1. Why is there no quote around this question?\n")
+        with self.assertRaises(ValueError):
+            make_flashcards.chapter_cards(readme)
 
     def test_a_follow_up_moves_to_its_own_line(self) -> None:
         back = make_flashcards.chapter_cards(ROOT / "01-rate-limiter" / "README.md")[0][1]
