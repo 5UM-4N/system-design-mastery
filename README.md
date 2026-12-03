@@ -151,11 +151,11 @@ Questions, ideas or something you built on a chapter? Start a thread in [Discuss
     <td align="center" width="160">
       <a href="https://github.com/ywxy12138"><img src="https://avatars.githubusercontent.com/u/176694876?v=4&s=200" width="100" alt="Ziheng Wang's GitHub avatar"><br><b>Ziheng Wang</b></a>
     </td>
-  </tr>
-  <tr>
     <td align="center" width="160">
       <a href="https://github.com/jamesyshd19-cmyk"><img src="https://avatars.githubusercontent.com/u/335269212?v=4&s=200" width="100" alt="James Yoshida's GitHub avatar"><br><b>James Yoshida</b></a>
     </td>
+  </tr>
+  <tr>
     <td align="center" width="160">
       <a href="https://github.com/cloudgpuapp"><img src="https://avatars.githubusercontent.com/u/129925370?v=4&s=200" width="100" alt="CloudGPU's GitHub avatar"><br><b>CloudGPU</b></a>
     </td>
