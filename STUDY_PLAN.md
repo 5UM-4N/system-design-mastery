@@ -66,7 +66,7 @@ Short on time? The README's [How to study](README.md#how-to-study) section has a
 
 ## Flashcards
 
-[`flashcards/system-design-mastery.tsv`](flashcards/system-design-mastery.tsv) holds all 192 interview questions from the chapters as an [Anki](https://apps.ankiweb.net/) deck. Anki is a free flashcard app that shows you each card again just before you'd forget it, which is a technique called **spaced repetition**. Each card has the question on the front and the answer hint on the back, plus the likely follow-up where the chapter gives one.
+[`flashcards/system-design-mastery.tsv`](flashcards/system-design-mastery.tsv) holds all 192 interview questions from the chapters as an [Anki](https://apps.ankiweb.net/) deck. Anki is a free flashcard app that shows you each card again just before you'd forget it, which is a technique called **spaced repetition**. Each card has the question on the front and the answer hint on the back, plus the follow-up you'll likely get next.
 
 To import it:
 
