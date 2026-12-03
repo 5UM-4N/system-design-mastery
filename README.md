@@ -10,7 +10,7 @@
 - **Every number is real.** CI checks each README's output against a fresh run on Linux and Windows on every push, and on macOS daily. Nothing is typed by hand.
 - **Built for interviews.** 192 interview questions (8 per chapter), each with an answer hint and the follow-up you'll likely get next, plus 10 full mock interviews and a 96-question terminal quiz.
 - **Sourced.** Every claim about Redis, Stripe, Cassandra, AWS, Raft and the rest links to a primary source: official docs, the original paper, or the engineering blog.
-- **Tested.** 264 unit tests, including property tests ("a hash ring only moves keys to the new node") and chaos tests ("no two Raft nodes ever apply different commands").
+- **Tested.** 272 unit tests, including property tests ("a hash ring only moves keys to the new node") and chaos tests ("no two Raft nodes ever apply different commands").
 
 ## Start in 30 seconds
 
@@ -144,6 +144,20 @@ Questions, ideas or something you built on a chapter? Start a thread in [Discuss
     </td>
     <td align="center" width="160">
       <a href="https://github.com/Codre01"><img src="https://avatars.githubusercontent.com/u/133000578?v=4&s=200" width="100" alt="Olaoye Paul Kolade's GitHub avatar"><br><b>Olaoye Paul Kolade</b></a>
+    </td>
+    <td align="center" width="160">
+      <a href="https://github.com/techkayacodes"><img src="https://avatars.githubusercontent.com/u/74741855?v=4&s=200" width="100" alt="Kemal Codes's GitHub avatar"><br><b>Kemal Codes</b></a>
+    </td>
+    <td align="center" width="160">
+      <a href="https://github.com/ywxy12138"><img src="https://avatars.githubusercontent.com/u/176694876?v=4&s=200" width="100" alt="Ziheng Wang's GitHub avatar"><br><b>Ziheng Wang</b></a>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="160">
+      <a href="https://github.com/jamesyshd19-cmyk"><img src="https://avatars.githubusercontent.com/u/335269212?v=4&s=200" width="100" alt="James Yoshida's GitHub avatar"><br><b>James Yoshida</b></a>
+    </td>
+    <td align="center" width="160">
+      <a href="https://github.com/cloudgpuapp"><img src="https://avatars.githubusercontent.com/u/129925370?v=4&s=200" width="100" alt="CloudGPU's GitHub avatar"><br><b>CloudGPU</b></a>
     </td>
   </tr>
 </table>
