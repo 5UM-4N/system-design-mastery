@@ -150,14 +150,14 @@ Questions, ideas or something you built on a chapter? Start a thread in [Discuss
 
 ## Contributors
 
-<p align="center">
+<p align="left">
   <a href="https://github.com/mannietech15"><img src="assets/contributors/mannietech15.svg" width="136" alt="Manasseh"></a>
   <a href="https://github.com/Codre01"><img src="assets/contributors/Codre01.svg" width="136" alt="Olaoye Paul Kolade"></a>
   <a href="https://github.com/techkayacodes"><img src="assets/contributors/techkayacodes.svg" width="136" alt="Kemal Codes"></a>
   <a href="https://github.com/ywxy12138"><img src="assets/contributors/ywxy12138.svg" width="136" alt="Ziheng Wang"></a>
   <a href="https://github.com/jamesyshd19-cmyk"><img src="assets/contributors/jamesyshd19-cmyk.svg" width="136" alt="James Yoshida"></a>
   <a href="https://github.com/cloudgpuapp"><img src="assets/contributors/cloudgpuapp.svg" width="136" alt="CloudGPU"></a>
-<a href="https://github.com/iyazici00"><img src="assets/contributors/iyazici00.svg" width="136" alt="isodev"></a>
+  <a href="https://github.com/iyazici00"><img src="assets/contributors/iyazici00.svg" width="136" alt="isodev"></a>
 </p>
 
 ## License
