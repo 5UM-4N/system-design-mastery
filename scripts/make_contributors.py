@@ -27,7 +27,7 @@ CONTRIBUTORS = [
 ]
 
 OUT = Path(__file__).resolve().parent.parent / "assets" / "contributors"
-CARD, LINE, TEXT, AMBER = "#151A21", "#2A313B", "#ECE8E1", "#FFB224"
+CARD, LINE, TEXT = "#151A21", "#2A313B", "#ECE8E1"
 SANS = "'Schibsted Grotesk', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"
 W, H, R = 136, 150, 44  # card width, card height, avatar radius
 CX, CY = W / 2, 16 + R + 3  # avatar centre, leaving room for the ring at the top
@@ -56,8 +56,8 @@ def card(login: str, name: str, mime: str, data: bytes) -> str:
         f'stroke="{LINE}"/>\n'
         f'<image href="{image}" x="{CX - R}" y="{CY - R}" width="{2 * R}" height="{2 * R}" '
         f'clip-path="url(#c)" preserveAspectRatio="xMidYMid slice"/>\n'
-        f'<circle cx="{CX}" cy="{CY}" r="{R + 1.5}" fill="none" stroke="{AMBER}" '
-        f'stroke-width="3"/>\n'
+        f'<circle cx="{CX}" cy="{CY}" r="{R + 1}" fill="none" stroke="{LINE}" '
+        f'stroke-width="2"/>\n'
         f'<text x="{CX}" y="{H - 20}" text-anchor="middle" fill="{TEXT}" font-family="{SANS}" '
         f'font-size="{size}" font-weight="700">{label}</text>\n'
         "</svg>\n"
