@@ -75,16 +75,19 @@ def main() -> None:
 
     naive = build(DocumentAPI(SequentialCodes(), check=False))
     counting = [encode_base62(n) for n in range(1, 4_001)]  # their own IDs show the pattern
-    by_counting, _, _ = attack(naive, [i for i in counting if i in naive.owner_of])
+    by_counting, _, _ = attack(naive, counting)  # missing IDs simply answer 404
     companies = {naive.owner_of[doc_id].org for doc_id in by_counting}
     print("[1/4] Only the login is checked. IDs are sequential, so the attacker counts upward:")
     print(f"      read {len(by_counting):,} documents belonging to other people, "
           f"in {len(companies)} of {len(ORGS)} companies\n")
 
     hidden = build(DocumentAPI(RandomCodes(7, random.Random(1)), check=False))
-    others = [i for i in hidden.ids if hidden.owner_of[i] != hidden.attacker]
+    # A leak only counts if the attacker had no right to the document: skip their own and
+    # the ones shared with them, whatever the seed picks.
+    others = [i for i in hidden.ids if hidden.owner_of[i] != hidden.attacker
+              and i not in hidden.shared_with_attacker]
     leaked = rng.sample(others, LEAKED)
-    guessed, *_ = attack(hidden, [g for g in guesses if g in hidden.owner_of])
+    guessed, *_ = attack(hidden, guesses)
     via_leaks, *_ = attack(hidden, leaked)
     print("[2/4] Only the login is checked. IDs are random, 7 characters:")
     print(f"      {GUESSES:,} guessed IDs: read {len(guessed)} documents")
