@@ -24,6 +24,7 @@ CONTRIBUTORS = [
     ("ywxy12138", 176694876, "Ziheng Wang"),
     ("jamesyshd19-cmyk", 335269212, "James Yoshida"),
     ("cloudgpuapp", 129925370, "CloudGPU"),
+    ("iyazici00", 114590000, "isodev"),
 ]
 
 OUT = Path(__file__).resolve().parent.parent / "assets" / "contributors"
