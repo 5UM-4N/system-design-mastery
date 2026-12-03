@@ -1,4 +1,4 @@
-"""Fail if any chapter README shows demo output that differs from a real run of its demo.py.
+"""Fail if any chapter (or design) README shows demo output that differs from a real run.
 
 Every README shows the output of its chapter's demo. If someone changes the code and forgets to
 update the README, the two drift apart. CI runs this script so that can't happen silently.
@@ -65,17 +65,20 @@ def check_chapter(chapter: Path) -> list[str]:
 
 
 def main() -> int:
-    chapters = sorted(
-        path for path in REPO_ROOT.iterdir() if path.is_dir() and CHAPTER_PATTERN.match(path.name)
-    )
+    # The chapters, then the end-to-end designs in designs/, which follow the same rule.
+    chapters = [
+        path for base in (REPO_ROOT, REPO_ROOT / "designs") if base.is_dir()
+        for path in sorted(base.iterdir()) if path.is_dir() and CHAPTER_PATTERN.match(path.name)
+    ]
     problems: list[str] = []
     for chapter in chapters:
         chapter_problems = check_chapter(chapter)
-        print(f"{'FAIL' if chapter_problems else 'ok  '}  {chapter.name}")
+        name = chapter.relative_to(REPO_ROOT).as_posix()
+        print(f"{'FAIL' if chapter_problems else 'ok  '}  {name}")
         problems.extend(chapter_problems)
     for problem in problems:
         print("\n" + problem)
-    print(f"\n{len(chapters)} chapter(s) checked, {len(problems)} problem(s).")
+    print(f"\n{len(chapters)} chapter(s) and design(s) checked, {len(problems)} problem(s).")
     return 1 if problems else 0
 
 

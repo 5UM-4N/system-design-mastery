@@ -33,7 +33,7 @@ Then review your [flashcards](#flashcards) for the day: about 10 minutes.
 - [ ] **Day 11: [08 Bloom Filter](08-bloom-filter/).** How a few kilobytes answer "definitely not here" with no false negatives, and what overfilling does.
 - [ ] **Day 12: [16 Geohashing](16-geohashing/).** Why two close points can share no prefix, and why a nearby search must check the neighbouring cells.
 - [ ] **Day 13: [22 Inverted Index & Search](22-search-inverted-index/).** How postings lists avoid scanning every document, and why BM25 ranks better than counting matches.
-- [ ] **Day 14: mock interview, [Design TinyURL](interviews/02-url-shortener.md).** It draws on chapters 05, 02, 12, 01, 20 and 21, which you've now run.
+- [ ] **Day 14: mock interview, [Design TinyURL](interviews/02-url-shortener.md).** It draws on chapters 05, 02, 12, 01, 20 and 21, which you've now run. Afterwards, run [Design 01: URL shortener](designs/01-url-shortener/) to watch the core of your answer work as one service.
 
 ## Week 3: Never losing a write
 

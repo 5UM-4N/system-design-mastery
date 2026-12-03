@@ -10,7 +10,7 @@
 - **Every number is real.** CI checks each README's output against a fresh run on Linux and Windows on every push, and on macOS daily. Nothing is typed by hand.
 - **Built for interviews.** 192 interview questions (8 per chapter), each with an answer hint and often the follow-up you'll get next, plus 10 full mock interviews, a 96-question terminal quiz, a [4-week study plan](STUDY_PLAN.md) and the questions as [Anki flashcards](STUDY_PLAN.md#flashcards).
 - **Sourced.** Every claim about Redis, Stripe, Cassandra, AWS, Raft and the rest links to a primary source: official docs, the original paper, or the engineering blog.
-- **Tested.** 277 unit tests, including property tests ("a hash ring only moves keys to the new node") and chaos tests ("no two Raft nodes ever apply different commands").
+- **Tested.** 289 unit tests, including property tests ("a hash ring only moves keys to the new node") and chaos tests ("no two Raft nodes ever apply different commands").
 
 ## Start in 30 seconds
 
@@ -80,6 +80,8 @@ Then run `cd 03-consistent-hashing && python demo.py` in its terminal.
 ## Ace the interview: classic prompts and the chapters that answer them
 
 Each prompt has a **full 45-minute mock interview** in [`interviews/`](interviews/): clarifying questions, estimates, API, architecture, deep dives that cite the chapter demos, follow-ups, and the red flags interviewers notice.
+
+**Then run the whole design, not just its parts.** [Design 01: URL shortener](designs/01-url-shortener/) imports chapters 01, 02, 03 and 05 and wires them into one service. Its demo sends 100,000 redirects through it (85% never reach the database), adds a cache server mid-traffic (database reads rise 51% with a hash ring and 179% with `hash % N`), and lets a scraper guess 10,000 codes (it finds 0, and the rate limiter lets only 69 reach the database). More designs are coming; see [`designs/`](designs/).
 
 | When the interviewer says... | Read | What you'll be able to discuss |
 |---|---|---|

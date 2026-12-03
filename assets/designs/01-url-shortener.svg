@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" width="900" height="420" role="img" aria-label="The URL shortener's request path. Clients pass a rate limiter with one token bucket per client (chapter 01); requests over the limit get a 429. Shorten requests get a random code (chapter 05) saved in the database. Redirects go through a hash ring router (chapter 03) to one of four LRU cache servers (chapter 02), and only a cache miss reads the database.">
+<defs><marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#FFB224"/></marker>
+<marker id="mm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8B919B"/></marker>
+<marker id="cm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#FF5A4E"/></marker></defs>
+<rect width="900" height="420" rx="12" fill="#0B0D10" stroke="#262B33" stroke-width="1.5"/>
+<g font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+<text x="40" y="44" font-size="20" font-weight="700" fill="#ECE8E1">Design a URL shortener: four chapters, one request path</text>
+
+<rect x="40" y="120" width="120" height="56" rx="8" fill="#12151A" stroke="#ECE8E1" stroke-width="2"/>
+<text x="100" y="153" font-size="15" fill="#ECE8E1" text-anchor="middle">clients</text>
+<line x1="162" y1="148" x2="208" y2="148" stroke="#FFB224" stroke-width="2.2" marker-end="url(#am)"/>
+
+<rect x="210" y="120" width="170" height="56" rx="8" fill="#12151A" stroke="#ECE8E1" stroke-width="2"/>
+<text x="295" y="146" font-size="15" fill="#ECE8E1" text-anchor="middle">rate limiter</text>
+<text x="295" y="164" font-size="14" fill="#8B919B" text-anchor="middle">bucket per client, ch 01</text>
+<line x1="295" y1="178" x2="295" y2="222" stroke="#FF5A4E" stroke-width="2.2" marker-end="url(#cm)"/>
+<text x="295" y="242" font-size="14" fill="#FF5A4E" text-anchor="middle">429: too many requests</text>
+<line x1="382" y1="148" x2="428" y2="148" stroke="#FFB224" stroke-width="2.2" marker-end="url(#am)"/>
+
+<rect x="430" y="120" width="120" height="56" rx="8" fill="#12151A" stroke="#ECE8E1" stroke-width="2"/>
+<text x="490" y="153" font-size="15" fill="#ECE8E1" text-anchor="middle">app server</text>
+
+<path d="M552,136 L580,136 L580,94 L608,94" fill="none" stroke="#8B919B" stroke-width="2.2" marker-end="url(#mm)"/>
+<text x="612" y="58" font-size="14" fill="#8B919B">shorten</text>
+<rect x="610" y="66" width="170" height="56" rx="8" fill="#12151A" stroke="#ECE8E1" stroke-width="2"/>
+<text x="695" y="92" font-size="15" fill="#ECE8E1" text-anchor="middle">code generator</text>
+<text x="695" y="110" font-size="14" fill="#8B919B" text-anchor="middle">random 7 chars, ch 05</text>
+<path d="M782,94 L830,94 L830,288" fill="none" stroke="#8B919B" stroke-width="2.2" marker-end="url(#mm)"/>
+
+<path d="M552,160 L580,160 L580,202 L608,202" fill="none" stroke="#FFB224" stroke-width="2.2" marker-end="url(#am)"/>
+<text x="612" y="166" font-size="14" fill="#FFB224">redirect</text>
+<rect x="610" y="174" width="170" height="56" rx="8" fill="#12151A" stroke="#ECE8E1" stroke-width="2"/>
+<text x="695" y="200" font-size="15" fill="#ECE8E1" text-anchor="middle">router</text>
+<text x="695" y="218" font-size="14" fill="#8B919B" text-anchor="middle">hash ring, ch 03</text>
+
+<path d="M695,232 L695,262 L136,262 L136,288" fill="none" stroke="#FFB224" stroke-width="2.2" marker-end="url(#am)"/>
+<line x1="276" y1="262" x2="276" y2="288" stroke="#FFB224" stroke-width="2.2" marker-end="url(#am)"/>
+<line x1="416" y1="262" x2="416" y2="288" stroke="#FFB224" stroke-width="2.2" marker-end="url(#am)"/>
+<line x1="556" y1="262" x2="556" y2="288" stroke="#FFB224" stroke-width="2.2" marker-end="url(#am)"/>
+<rect x="76" y="290" width="120" height="56" rx="8" fill="#12151A" stroke="#3DD6B5" stroke-width="2"/>
+<text x="136" y="316" font-size="15" fill="#ECE8E1" text-anchor="middle">cache-1</text>
+<text x="136" y="334" font-size="14" fill="#8B919B" text-anchor="middle">LRU, ch 02</text>
+<rect x="216" y="290" width="120" height="56" rx="8" fill="#12151A" stroke="#3DD6B5" stroke-width="2"/>
+<text x="276" y="316" font-size="15" fill="#ECE8E1" text-anchor="middle">cache-2</text>
+<text x="276" y="334" font-size="14" fill="#8B919B" text-anchor="middle">LRU, ch 02</text>
+<rect x="356" y="290" width="120" height="56" rx="8" fill="#12151A" stroke="#3DD6B5" stroke-width="2"/>
+<text x="416" y="316" font-size="15" fill="#ECE8E1" text-anchor="middle">cache-3</text>
+<text x="416" y="334" font-size="14" fill="#8B919B" text-anchor="middle">LRU, ch 02</text>
+<rect x="496" y="290" width="120" height="56" rx="8" fill="#12151A" stroke="#3DD6B5" stroke-width="2"/>
+<text x="556" y="316" font-size="15" fill="#ECE8E1" text-anchor="middle">cache-4</text>
+<text x="556" y="334" font-size="14" fill="#8B919B" text-anchor="middle">LRU, ch 02</text>
+
+<line x1="618" y1="318" x2="758" y2="318" stroke="#8B919B" stroke-width="2.2" stroke-dasharray="6 5" marker-end="url(#mm)"/>
+<text x="688" y="308" font-size="14" fill="#8B919B" text-anchor="middle">miss only</text>
+<rect x="760" y="290" width="110" height="56" rx="8" fill="#12151A" stroke="#ECE8E1" stroke-width="2"/>
+<text x="815" y="316" font-size="15" fill="#ECE8E1" text-anchor="middle">database</text>
+<text x="815" y="334" font-size="14" fill="#8B919B" text-anchor="middle">code to URL</text>
+
+<text x="40" y="392" font-size="14" fill="#8B919B">Each box is imported unchanged from its chapter. Each code is cached on exactly one server.</text>
+</g>
+</svg>

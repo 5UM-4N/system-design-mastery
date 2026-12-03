@@ -1,6 +1,7 @@
 """Turn each chapter's real `python demo.py` output into an animated terminal SVG.
 
     python scripts/make_terminal_svg.py           write assets/demos/NN-chapter.svg for all
+                                                  (and assets/demos/designs/NN-design.svg)
     python scripts/make_terminal_svg.py --check   fail if any SVG is out of date (used by CI)
 
 The SVG shows a terminal window where the command is typed, then the output appears line by
@@ -86,12 +87,16 @@ def main() -> int:
     check = "--check" in sys.argv
     OUT.mkdir(parents=True, exist_ok=True)
     stale = []
-    for chapter in sorted(p for p in REPO.iterdir() if re.match(r"^\d{2}-", p.name)):
+    # Chapters at the top level, then the end-to-end designs, which record the same way.
+    folders = [p for base in (REPO, REPO / "designs") if base.is_dir()
+               for p in sorted(base.iterdir()) if p.is_dir() and re.match(r"^\d{2}-", p.name)]
+    for chapter in folders:
         svg = render(demo_output(chapter))
-        target = OUT / f"{chapter.name}.svg"
+        target = OUT / f"{chapter.relative_to(REPO).as_posix()}.svg"
+        target.parent.mkdir(parents=True, exist_ok=True)
         if check:
             if not target.exists() or target.read_text(encoding="utf-8") != svg:
-                stale.append(target.name)
+                stale.append(target.relative_to(OUT).as_posix())
         else:
             target.write_text(svg, encoding="utf-8")
             print(f"wrote {target.relative_to(REPO)}")

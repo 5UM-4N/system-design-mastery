@@ -2,6 +2,8 @@
 
 > "Design a URL shortening service like TinyURL or bit.ly."
 
+Want to see the core of this design run? [Design 01: URL shortener](../designs/01-url-shortener/) wires the rate limiter, cache, hash ring and code generator into one service and puts it under traffic.
+
 ## 1. Clarify (5 min)
 
 - **Core features?** *Shorten a URL; redirect a short URL. Optional: custom aliases, expiry, click analytics.*

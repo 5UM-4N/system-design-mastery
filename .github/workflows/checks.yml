@@ -33,10 +33,10 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
       # Deliberately no "pip install" step: if anything needs one, CI should fail.
-      - name: Run every chapter's tests
+      - name: Run every chapter's and design's tests
         shell: bash  # bash exists on all three runners, so one script works everywhere
         run: |
-          for chapter in [0-9][0-9]-*/; do
+          for chapter in [0-9][0-9]-*/ designs/[0-9][0-9]-*/; do
             echo "::group::$chapter"
             (cd "$chapter" && python -m unittest -v) || exit 1
             echo "::endgroup::"
