@@ -137,30 +137,14 @@ Questions, ideas or something you built on a chapter? Start a thread in [Discuss
 
 ## Contributors
 
-<table>
-  <tr>
-    <td align="center" width="160">
-      <a href="https://github.com/mannietech15"><img src="https://avatars.githubusercontent.com/u/221562541?v=4&s=200" width="100" alt="Manasseh's GitHub avatar"><br><b>Manasseh</b></a>
-    </td>
-    <td align="center" width="160">
-      <a href="https://github.com/Codre01"><img src="https://avatars.githubusercontent.com/u/133000578?v=4&s=200" width="100" alt="Olaoye Paul Kolade's GitHub avatar"><br><b>Olaoye Paul Kolade</b></a>
-    </td>
-    <td align="center" width="160">
-      <a href="https://github.com/techkayacodes"><img src="https://avatars.githubusercontent.com/u/74741855?v=4&s=200" width="100" alt="Kemal Codes's GitHub avatar"><br><b>Kemal Codes</b></a>
-    </td>
-    <td align="center" width="160">
-      <a href="https://github.com/ywxy12138"><img src="https://avatars.githubusercontent.com/u/176694876?v=4&s=200" width="100" alt="Ziheng Wang's GitHub avatar"><br><b>Ziheng Wang</b></a>
-    </td>
-    <td align="center" width="160">
-      <a href="https://github.com/jamesyshd19-cmyk"><img src="https://avatars.githubusercontent.com/u/335269212?v=4&s=200" width="100" alt="James Yoshida's GitHub avatar"><br><b>James Yoshida</b></a>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" width="160">
-      <a href="https://github.com/cloudgpuapp"><img src="https://avatars.githubusercontent.com/u/129925370?v=4&s=200" width="100" alt="CloudGPU's GitHub avatar"><br><b>CloudGPU</b></a>
-    </td>
-  </tr>
-</table>
+<p align="center">
+  <a href="https://github.com/mannietech15"><img src="assets/contributors/mannietech15.svg" width="136" alt="Manasseh"></a>
+  <a href="https://github.com/Codre01"><img src="assets/contributors/Codre01.svg" width="136" alt="Olaoye Paul Kolade"></a>
+  <a href="https://github.com/techkayacodes"><img src="assets/contributors/techkayacodes.svg" width="136" alt="Kemal Codes"></a>
+  <a href="https://github.com/ywxy12138"><img src="assets/contributors/ywxy12138.svg" width="136" alt="Ziheng Wang"></a>
+  <a href="https://github.com/jamesyshd19-cmyk"><img src="assets/contributors/jamesyshd19-cmyk.svg" width="136" alt="James Yoshida"></a>
+  <a href="https://github.com/cloudgpuapp"><img src="assets/contributors/cloudgpuapp.svg" width="136" alt="CloudGPU"></a>
+</p>
 
 ## License
 
