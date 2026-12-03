@@ -34,7 +34,7 @@ All in [caching.py](caching.py):
 
 - [`CacheAside`](caching.py#L42-L68): the delete-on-write is [line 68](caching.py#L68), with the comment explaining why.
 - [`WriteThrough`](caching.py#L71-L74) overrides only `set`; [`WriteBack`](caching.py#L77-L96) adds a dirty set ([line 84](caching.py#L84)), `flush` and `crash`.
-- [`simulate_hot_key`](caching.py#L106-L140): one hot entry expiring, under each defence. [Line 128](caching.py#L128) is XFetch's test from the paper: recompute if `now - delta * beta * ln(random()) >= expiry`. Since `ln(random())` is negative, each request "pretends it's slightly later than it is", by a random amount that's usually small and occasionally large.
+- [`simulate_hot_key`](caching.py#L106-L142): one hot entry expiring, under each defence. [Line 128](caching.py#L128) is XFetch's test from the paper: recompute if `now - delta * beta * ln(random()) >= expiry`. Since `ln(random())` is negative, each request "pretends it's slightly later than it is", by a random amount that's usually small and occasionally large.
 
 ## Run it
 

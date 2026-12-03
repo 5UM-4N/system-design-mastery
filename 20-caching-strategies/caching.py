@@ -124,8 +124,10 @@ def simulate_hot_key(arrivals: list[float], expiry: float, recompute: float, mod
             # Still valid. XFetch's test from the paper: recompute early if
             # now - delta * beta * ln(random()) >= expiry. ln(random()) is negative, so this
             # "pretends it's later than it is" by a random amount that's usually small.
+            # random() can return exactly 0.0, where log is undefined; 1.0 (no head start)
+            # is the safe stand-in, and every other draw is unchanged.
             if mode == "xfetch" and lands_at is None and \
-                    now - recompute * beta * math.log(rng.random()) >= expiry:
+                    now - recompute * beta * math.log(rng.random() or 1.0) >= expiry:
                 loads, waited, lands_at = loads + 1, waited + 1, now + recompute
                 first_start = now if first_start is None else first_start
             continue

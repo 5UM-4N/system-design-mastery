@@ -94,6 +94,15 @@ class StampedeTest(unittest.TestCase):
             self.assertLessEqual(result.waited, 3)
             self.assertGreater(result.early_by, 0)
 
+    def test_xfetch_survives_a_random_draw_of_exactly_zero(self) -> None:
+        # Regression for issue #21: random() can return 0.0, and log(0.0) is undefined.
+        class ZeroRng(random.Random):
+            def random(self) -> float:
+                return 0.0
+
+        result = simulate_hot_key([1.0, 2.0], 10.0, 1.0, "xfetch", ZeroRng())
+        self.assertEqual(result.db_loads, 0)  # a zero draw gives no head start
+
     def test_nothing_happens_before_expiry_without_xfetch(self) -> None:
         result = simulate_hot_key([1.0, 2.0, 3.0], 10.0, 0.2, "naive", random.Random(1))
         self.assertEqual((result.db_loads, result.waited), (0, 0))
