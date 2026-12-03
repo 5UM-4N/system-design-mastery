@@ -6,7 +6,7 @@ change is slow, and a crash in the middle of a rewrite leaves it half old, half 
 change to the end of a log file and force it to disk. After a crash, replay the log.
 
 Reading order:
-    1. WriteAheadLog  - append records (length + checksum + JSON), read back the valid prefix.
+    1. WriteAheadLog  - append records (length + checksums + JSON), read back the valid prefix.
     2. KeyValueStore  - log first, then apply; recover on start-up; checkpoint to keep the log
                         short.
 
@@ -27,7 +27,10 @@ import struct
 import zlib
 from pathlib import Path
 
-HEADER = struct.Struct(">II")  # payload length, CRC32 of payload; 8 bytes, big-endian
+# payload length, CRC32 of that length, CRC32 of the payload: 12 bytes, big-endian.
+# The length gets its own checksum because recovery trusts it to find where the record ends.
+HEADER = struct.Struct(">III")
+LENGTH = struct.Struct(">I")
 
 
 class CorruptLogError(RuntimeError):
@@ -43,7 +46,9 @@ class WriteAheadLog:
     def append(self, record: dict[str, str]) -> None:
         # sort_keys + fixed separators: the same record always encodes to the same bytes.
         payload = json.dumps(record, sort_keys=True, separators=(",", ":")).encode("utf-8")
-        self._file.write(HEADER.pack(len(payload), zlib.crc32(payload)) + payload)
+        length = len(payload)
+        header = HEADER.pack(length, zlib.crc32(LENGTH.pack(length)), zlib.crc32(payload))
+        self._file.write(header + payload)
         self._file.flush()  # Python's buffer -> the OS
         if self.sync:
             os.fsync(self._file.fileno())  # the OS -> the disk. Only now is it durable.
@@ -64,7 +69,12 @@ class WriteAheadLog:
         while offset < len(data):
             if offset + HEADER.size > len(data):
                 return records, offset, True  # torn in the middle of a header
-            length, checksum = HEADER.unpack_from(data, offset)
+            length, length_check, checksum = HEADER.unpack_from(data, offset)
+            if zlib.crc32(LENGTH.pack(length)) != length_check:
+                # A damaged length would send us to the wrong place, maybe past the end of the
+                # file, where it would look exactly like a torn write. A crash cuts bytes off;
+                # it doesn't change them. So this is corruption unless nothing follows it.
+                return records, offset, offset + HEADER.size == len(data)
             end = offset + HEADER.size + length
             if end > len(data):
                 return records, offset, True  # torn in the middle of the payload

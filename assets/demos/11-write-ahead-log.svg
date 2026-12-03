@@ -12,14 +12,14 @@
 <text class="l a3" x="24" y="130" fill="#ECE8E1">      recovered: replayed 6 records -&gt; 4 keys, identical to before: True</text>
 <text class="l a4" x="24" y="148" fill="#ECE8E1"></text>
 <text class="l a5" x="24" y="166" fill="#ECE8E1">[2/3] Crash halfway through writing a 7th record (a torn write)</text>
-<text class="l a6" x="24" y="184" fill="#ECE8E1">      recovered: replayed 6 records, discarded 28 bytes of half-written junk at the end</text>
+<text class="l a6" x="24" y="184" fill="#ECE8E1">      recovered: replayed 6 records, discarded 30 bytes of half-written junk at the end</text>
 <text class="l a7" x="24" y="202" fill="#ECE8E1">      user:6 present: False (it was never fully written, so it was never acknowledged)</text>
 <text class="l a8" x="24" y="220" fill="#ECE8E1">      Separately: flip one byte inside record 1 of 7. That&#x27;s not a torn write:</text>
-<text class="l a9" x="24" y="238" fill="#ECE8E1">      there are good records after it. The store refused to start, and the log is still 374 bytes:</text>
+<text class="l a9" x="24" y="238" fill="#ECE8E1">      there are good records after it. The store refused to start, and the log is still 402 bytes:</text>
 <text class="l a10" x="24" y="256" fill="#ECE8E1">      nothing was deleted. (Cutting at the damage would have thrown away 6 good records.)</text>
 <text class="l a11" x="24" y="274" fill="#ECE8E1"></text>
 <text class="l a12" x="24" y="292" fill="#ECE8E1">[3/3] 2,000 writes to 50 keys. Recovery time grows with the log, not the data:</text>
-<text class="l a13" x="24" y="310" fill="#ECE8E1">      before checkpoint: log 106,490 bytes, recovery replays 2,000 records</text>
+<text class="l a13" x="24" y="310" fill="#ECE8E1">      before checkpoint: log 114,490 bytes, recovery replays 2,000 records</text>
 <text class="l a14" x="24" y="328" fill="#ECE8E1">      after checkpoint:  snapshot 1,090 bytes, recovery replays 0 records, 50 keys</text>
 <text class="l a15" x="24" y="346" fill="#ECE8E1"></text>
 <text class="l a16" x="24" y="364" fill="#FFB224">RESULT: every acknowledged write survived the crashes; the half-written record was</text>

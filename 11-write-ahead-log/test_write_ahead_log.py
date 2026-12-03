@@ -58,7 +58,7 @@ class StoreTest(unittest.TestCase):
         store.set("a", "1")
         store.close()
         with open(self.wal, "ab") as file:
-            file.write(b"\x00\x00")  # 2 of 8 header bytes
+            file.write(b"\x00\x00")  # 2 of 12 header bytes
         store = KeyValueStore(self.dir, sync=False)
         self.assertEqual((store.data, store.discarded_bytes), ({"a": "1"}, 2))
         store.close()
@@ -74,6 +74,42 @@ class StoreTest(unittest.TestCase):
         with self.assertRaises(CorruptLogError):
             KeyValueStore(self.dir, sync=False)
         self.assertEqual(self.wal.read_bytes(), bytes(raw))
+
+    def test_a_damaged_length_in_the_middle_is_corruption_not_a_torn_write(self) -> None:
+        # Regression for issue #4: a length pointing past the end of the file used to look
+        # like a torn write, and recovery deleted every good record after it.
+        store = KeyValueStore(self.dir, sync=False)
+        for n in range(8):
+            store.set(f"k{n}", f"v{n}")
+        store.close()
+        raw = bytearray(self.wal.read_bytes())
+        record = len(raw) // 8  # all 8 records have the same size
+        raw[2 * record] ^= 0x01  # top byte of record 3's length: now claims about 16 MB
+        self.wal.write_bytes(bytes(raw))
+        with self.assertRaises(CorruptLogError):
+            KeyValueStore(self.dir, sync=False)
+        self.assertEqual(self.wal.read_bytes(), bytes(raw))
+
+    def test_one_damaged_byte_anywhere_never_silently_loses_more_than_the_last_record(
+            self) -> None:
+        store = KeyValueStore(self.dir, sync=False)
+        for n in range(4):
+            store.set(f"k{n}", f"v{n}")
+        store.close()
+        clean = self.wal.read_bytes()
+        for position in range(len(clean)):
+            with self.subTest(position=position):
+                raw = bytearray(clean)
+                raw[position] ^= 0x01
+                self.wal.write_bytes(bytes(raw))
+                try:
+                    store = KeyValueStore(self.dir, sync=False)
+                except CorruptLogError:
+                    continue  # refusing to start is always safe
+                store.close()
+                # Only the last record may be cut off: it may be a torn write.
+                self.assertEqual({k: store.data[k] for k in ("k0", "k1", "k2")},
+                                 {"k0": "v0", "k1": "v1", "k2": "v2"})
 
     def test_checkpoint_empties_the_log_and_keeps_the_data(self) -> None:
         store = KeyValueStore(self.dir, sync=False)

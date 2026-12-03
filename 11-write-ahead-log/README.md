@@ -20,6 +20,8 @@ Appending is cheap: it's a sequential write to the end of one file, with no seek
 
 **Torn writes.** A crash can land *in the middle* of appending a record, leaving half a record at the end of the file. So every record carries its **length** and a **checksum** (CRC32). On recovery, a record that's cut short or fails its checksum *at the very end* is a torn write. It was never fully written, so it was never acknowledged, and it's safe to cut off.
 
+**The length needs its own checksum.** Recovery trusts the length to find where each record ends. If one damaged bit makes a length in the *middle* of the log point past the end of the file, that record looks exactly like a torn write, and recovery would cut off every good record after it. So the length carries a second CRC32. A length that fails it is damage, not a crash: a crash cuts bytes off the end, it doesn't change bytes already written.
+
 **Corruption is different.** A bad record with valid records *after* it can't be a torn write, because a crash only damages the last thing being written. That means a bad disk, a bug, or something editing the file. The safe response is to **stop and ask a human**, not to "repair" the log by deleting everything after the damage.
 
 **Checkpoints.** The log grows forever, and recovery time grows with it. Periodically, write the whole current state to a **snapshot** file and start an empty log. Recovery then loads the snapshot and replays only the short log.
@@ -28,11 +30,11 @@ Appending is cheap: it's a sequential write to the end of one file, with no seek
 
 All in [write_ahead_log.py](write_ahead_log.py):
 
-- [`append`](write_ahead_log.py#L43-L49): `[length][crc32][json]`, then `flush` (Python's buffer to the OS), then `fsync` (the OS to the disk).
-- [`read_valid`](write_ahead_log.py#L55-L75): walks records until the first bad one, and reports *where* the damage is. Damage that reaches the end of the file is a torn write; anything else is corruption.
-- [`_recover`](write_ahead_log.py#L90-L105): raises `CorruptLogError` on mid-log damage, and cuts off a torn tail. The cut matters: otherwise new records would be appended *after* the junk and could never be read back.
-- [`set`](write_ahead_log.py#L113-L116): log, *then* apply. The comment explains why the other order loses acknowledged writes.
-- [`checkpoint`](write_ahead_log.py#L123-L137): writes the snapshot to a temporary file, fsyncs it, and swaps it in with `os.replace`, which is atomic. A crash between the swap and emptying the log leaves a new snapshot plus the old log. Replaying `set`/`delete` twice gives the same result, so that window is harmless. A test proves it.
+- [`append`](write_ahead_log.py#L46-L54): `[length][crc32 of length][crc32 of json][json]`, then `flush` (Python's buffer to the OS), then `fsync` (the OS to the disk).
+- [`read_valid`](write_ahead_log.py#L60-L85): walks records until the first bad one, and reports *where* the damage is. Damage that reaches the end of the file is a torn write; anything else is corruption. It checks the length's checksum before trusting the length.
+- [`_recover`](write_ahead_log.py#L100-L115): raises `CorruptLogError` on mid-log damage, and cuts off a torn tail. The cut matters: otherwise new records would be appended *after* the junk and could never be read back.
+- [`set`](write_ahead_log.py#L123-L126): log, *then* apply. The comment explains why the other order loses acknowledged writes.
+- [`checkpoint`](write_ahead_log.py#L133-L147): writes the snapshot to a temporary file, fsyncs it, and swaps it in with `os.replace`, which is atomic. A crash between the swap and emptying the log leaves a new snapshot plus the old log. Replaying `set`/`delete` twice gives the same result, so that window is harmless. A test proves it.
 
 ## Run it
 
@@ -55,14 +57,14 @@ SIMULATION: real files in a temporary folder; crashes are simulated
       recovered: replayed 6 records -> 4 keys, identical to before: True
 
 [2/3] Crash halfway through writing a 7th record (a torn write)
-      recovered: replayed 6 records, discarded 28 bytes of half-written junk at the end
+      recovered: replayed 6 records, discarded 30 bytes of half-written junk at the end
       user:6 present: False (it was never fully written, so it was never acknowledged)
       Separately: flip one byte inside record 1 of 7. That's not a torn write:
-      there are good records after it. The store refused to start, and the log is still 374 bytes:
+      there are good records after it. The store refused to start, and the log is still 402 bytes:
       nothing was deleted. (Cutting at the damage would have thrown away 6 good records.)
 
 [3/3] 2,000 writes to 50 keys. Recovery time grows with the log, not the data:
-      before checkpoint: log 106,490 bytes, recovery replays 2,000 records
+      before checkpoint: log 114,490 bytes, recovery replays 2,000 records
       after checkpoint:  snapshot 1,090 bytes, recovery replays 0 records, 50 keys
 
 RESULT: every acknowledged write survived the crashes; the half-written record was
@@ -114,7 +116,7 @@ What makes an interviewer mark you down on this topic:
 
 - Acknowledging a write before it's fsynced.
 - Updating memory before the log, so a crash loses an acknowledged write.
-- Treating any bad record as a torn write and truncating everything after it.
+- Treating any bad record as a torn write and truncating everything after it, including a mid-log record whose damaged length points past the end of the file.
 - No checkpoints, so recovery time grows without limit.
 
 ## Challenges
