@@ -107,6 +107,16 @@ class CacheClusterTest(unittest.TestCase):
         between_old = [c for c in codes if cluster.server_for(c) not in (before[c], "e")]
         self.assertGreater(len(between_old), len(codes) // 2)
 
+    def test_adding_a_server_twice_fails_and_keeps_its_cache(self) -> None:
+        # Regression test for #28: the duplicate used to empty the server's cache first.
+        cluster = CacheCluster(["a", "b"], 100, "ring")  # room for every code: no evictions
+        codes = [f"code{n}" for n in range(20)]
+        for code in codes:
+            cluster.put(code, "url")
+        with self.assertRaises(ValueError):
+            cluster.add_server("a")
+        self.assertTrue(all(cluster.get(code) == "url" for code in codes))
+
     def test_every_lookup_goes_to_exactly_one_server(self) -> None:
         cluster = CacheCluster(["a", "b", "c"], 10, "ring")
         for n in range(30):

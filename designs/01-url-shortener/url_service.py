@@ -58,6 +58,10 @@ class CacheCluster:
             self.add_server(server)
 
     def add_server(self, name: str) -> None:
+        if name in self._servers:
+            # Check before touching anything: replacing the cache first would empty a live
+            # server's cache and only then fail.
+            raise ValueError(f"cache server {name!r} is already in the cluster")
         # A new server starts empty: every code that now routes to it is a miss at first.
         # How many codes move is the whole difference between the two routers.
         self._servers[name] = LRUCache(self._capacity)

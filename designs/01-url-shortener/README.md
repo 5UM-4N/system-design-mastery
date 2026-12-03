@@ -28,12 +28,12 @@ Nothing here is re-implemented. Each part is imported, unchanged, from the chapt
 
 ## The code
 
-All in [url_service.py](url_service.py), 129 lines:
+All in [url_service.py](url_service.py), 133 lines:
 
 - [Lines 28 to 34](url_service.py#L28-L34) put the four chapter folders on the import path and import them. If one chapter fixes a bug, this design gets the fix too.
-- [`CacheCluster`](url_service.py#L45-L78): one LRU cache per server, and a `routing` setting (`"ring"` or `"modulo"`) so the demo can compare the two routers on identical traffic.
-- [`_admit`](url_service.py#L94-L102): the rate limit check, which runs before any other work, so a refused request costs a dictionary lookup and never a database read.
-- [`redirect`](url_service.py#L113-L126): rate limit, then the code's cache server, then the database only on a miss. An unknown code is never cached, so every guess at one costs a database read. That's the reason the rate limiter matters.
+- [`CacheCluster`](url_service.py#L45-L82): one LRU cache per server, and a `routing` setting (`"ring"` or `"modulo"`) so the demo can compare the two routers on identical traffic.
+- [`_admit`](url_service.py#L98-L106): the rate limit check, which runs before any other work, so a refused request costs a dictionary lookup and never a database read.
+- [`redirect`](url_service.py#L117-L130): rate limit, then the code's cache server, then the database only on a miss. An unknown code is never cached, so every guess at one costs a database read. That's the reason the rate limiter matters.
 
 ## Run it
 
