@@ -8,7 +8,7 @@
 
 - **Runnable, not just readable.** `python demo.py` prints the concept happening. No frameworks, no `pip install`: Python 3.11+ standard library only.
 - **Every number is real.** CI checks each README's output against a fresh run on Linux and Windows on every push, and on macOS daily. Nothing is typed by hand.
-- **Built for interviews.** 192 interview questions (8 per chapter), each with an answer hint and the follow-up you'll likely get next, plus 10 full mock interviews and a 96-question terminal quiz.
+- **Built for interviews.** 192 interview questions (8 per chapter), each with an answer hint and often the follow-up you'll get next, plus 10 full mock interviews, a 96-question terminal quiz, a [4-week study plan](STUDY_PLAN.md) and the questions as [Anki flashcards](STUDY_PLAN.md#flashcards).
 - **Sourced.** Every claim about Redis, Stripe, Cassandra, AWS, Raft and the rest links to a primary source: official docs, the original paper, or the engineering blog.
 - **Tested.** 277 unit tests, including property tests ("a hash ring only moves keys to the new node") and chaos tests ("no two Raft nodes ever apply different commands").
 
@@ -115,12 +115,16 @@ A 96-question multiple-choice quiz (4 per chapter, separate from the 192 intervi
 4. **A deterministic demo** whose real output is in the README, plus what to notice in it.
 5. **Trade-offs**: the approach against its alternatives, and what the chapter deliberately leaves out.
 6. **How it's done in production**, with every claim linked to a primary source.
-7. **8 interview questions**, each with an answer hint and the likely follow-up.
+7. **8 interview questions**, each with an answer hint, and the likely follow-up for the ones that usually get one.
 8. **Red flags**: the mistakes that make interviewers mark you down.
 9. **Two hands-on challenges** in `challenges.py`, with tests that pass once you've built them.
 10. **Go further**: papers, docs and talks.
 
 ## How to study
+
+**Have a month? Follow the [4-week study plan](STUDY_PLAN.md):** one chapter a day, a mock interview every week, checkboxes to tick in your fork, and all 192 interview questions as an [Anki flashcard deck](STUDY_PLAN.md#flashcards).
+
+Shorter routes:
 
 - **Interview in two weeks:** 01, 05, 02, 03, 04, 13, 06, 12. Run each demo, then answer that chapter's interview questions out loud before reading the hints.
 - **Fundamentals first:** go in number order. Later chapters import earlier ones (05 uses 02's cache, 12 uses 03's hash, 18 builds on 10's election), so each one builds on what you've already read.
