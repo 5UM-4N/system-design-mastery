@@ -46,6 +46,12 @@ Every chapter on one page: the idea, the trade-off, a number worth remembering (
 | [17 Merkle Trees](17-merkle-trees/) | Hash of hashes; equal roots mean equal data, and you descend only where they differ | Leaves too big send extra data; too small make the tree large | 47 comparisons found 3 bad keys among 100,000 | "How do replicas find what differs?" |
 | [18 Raft Consensus](18-raft-consensus/) | A replicated log; commit on a majority; only up-to-date nodes can win votes | Every write costs a majority round trip | 0 safety violations in 200 chaos runs with the vote rule, 190 without | "How do machines agree on a sequence of writes?" |
 
+## Security
+
+| Chapter | The idea in one line | The trade-off | Remember | Answers |
+|---|---|---|---|---|
+| [25 Authorization](25-authorization/) | Check "may this user do this to this object?" on every request, in one place, deny by default | A 404 hides which IDs exist but confuses users who should ask for access | Checking only the login, one user read 2,987 others' documents; checking every request, 0 | "How do you stop users reading each other's data?" |
+
 ## Rules of thumb that come up in every interview
 
 - **A majority of n is n / 2 + 1** (rounded down for the division). 5 nodes survive 2 failures; 4 survive only 1.

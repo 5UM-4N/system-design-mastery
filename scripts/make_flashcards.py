@@ -32,7 +32,7 @@ HEADERS = [
 ]
 
 # '1. "Question?" Answer...' The question ends at the first quote followed by a space,
-# which every README writes as ?" or ." (checked by the test, which expects 192 cards).
+# which every README writes as ?" or ." (checked by the test, which expects 8 cards per chapter).
 ITEM = re.compile(r'^\d+\. "(?P<question>.+?[?.!])" (?P<answer>.+)$')
 FOLLOW_UP = re.compile(r"\*(?:Likely )?[Ff]ollow-up:\*")
 

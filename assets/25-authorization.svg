@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" width="900" height="420" role="img" aria-label="The same request from a logged-in user of another company, for a document that isn't theirs. With only a login check, the API returns the document. With a policy check on every request, deny by default, it answers 404, the same answer as for an ID that doesn't exist.">
+<defs><marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#FFB224"/></marker>
+<marker id="cm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#FF5A4E"/></marker>
+<marker id="tm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3DD6B5"/></marker></defs>
+<rect width="900" height="420" rx="12" fill="#0B0D10" stroke="#262B33" stroke-width="1.5"/>
+<g font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+<text x="40" y="44" font-size="20" font-weight="700" fill="#ECE8E1">Logged in is not the same as allowed</text>
+<text x="40" y="70" font-size="14" fill="#8B919B">eve works at globex. Document aZ3 belongs to alice at acme. Same request, two APIs:</text>
+
+<rect x="40" y="170" width="150" height="72" rx="8" fill="#12151A" stroke="#ECE8E1" stroke-width="2"/>
+<text x="115" y="200" font-size="15" fill="#ECE8E1" text-anchor="middle">eve, logged in</text>
+<text x="115" y="222" font-size="14" fill="#FFB224" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">GET /docs/aZ3</text>
+<path d="M192,190 L215,190 L215,132 L238,132" fill="none" stroke="#FFB224" stroke-width="2.2" marker-end="url(#am)"/>
+<path d="M192,222 L215,222 L215,296 L238,296" fill="none" stroke="#FFB224" stroke-width="2.2" marker-end="url(#am)"/>
+
+<text x="240" y="98" font-size="14" fill="#8B919B">LOGIN CHECK ONLY</text>
+<rect x="240" y="108" width="150" height="48" rx="8" fill="#12151A" stroke="#ECE8E1" stroke-width="2"/>
+<text x="315" y="137" font-size="15" fill="#ECE8E1" text-anchor="middle">valid session?</text>
+<line x1="392" y1="132" x2="438" y2="132" stroke="#FFB224" stroke-width="2.2" marker-end="url(#am)"/>
+<text x="415" y="122" font-size="14" fill="#8B919B" text-anchor="middle">yes</text>
+<rect x="440" y="108" width="150" height="48" rx="8" fill="#12151A" stroke="#ECE8E1" stroke-width="2"/>
+<text x="515" y="137" font-size="15" fill="#ECE8E1" text-anchor="middle">load doc aZ3</text>
+<line x1="592" y1="132" x2="638" y2="132" stroke="#FF5A4E" stroke-width="2.2" marker-end="url(#cm)"/>
+<rect x="640" y="108" width="220" height="48" rx="8" fill="#12151A" stroke="#FF5A4E" stroke-width="2"/>
+<text x="750" y="129" font-size="15" fill="#FF5A4E" text-anchor="middle">200: alice's document</text>
+<text x="750" y="147" font-size="14" fill="#8B919B" text-anchor="middle">leaked across companies</text>
+
+<text x="240" y="262" font-size="14" fill="#8B919B">CHECK EVERY REQUEST</text>
+<rect x="240" y="272" width="150" height="48" rx="8" fill="#12151A" stroke="#ECE8E1" stroke-width="2"/>
+<text x="315" y="301" font-size="15" fill="#ECE8E1" text-anchor="middle">valid session?</text>
+<line x1="392" y1="296" x2="438" y2="296" stroke="#FFB224" stroke-width="2.2" marker-end="url(#am)"/>
+<text x="415" y="286" font-size="14" fill="#8B919B" text-anchor="middle">yes</text>
+<rect x="440" y="226" width="150" height="140" rx="8" fill="#12151A" stroke="#ECE8E1" stroke-width="2"/>
+<text x="515" y="252" font-size="15" fill="#ECE8E1" text-anchor="middle">is_allowed?</text>
+<text x="456" y="280" font-size="14" fill="#8B919B">same company?</text>
+<text x="456" y="302" font-size="14" fill="#8B919B">owner?</text>
+<text x="456" y="324" font-size="14" fill="#8B919B">shared with you?</text>
+<text x="456" y="346" font-size="14" fill="#8B919B">else: no</text>
+<line x1="592" y1="296" x2="638" y2="296" stroke="#3DD6B5" stroke-width="2.2" marker-end="url(#tm)"/>
+<text x="615" y="286" font-size="14" fill="#8B919B" text-anchor="middle">no</text>
+<rect x="640" y="272" width="220" height="48" rx="8" fill="#12151A" stroke="#3DD6B5" stroke-width="2"/>
+<text x="750" y="293" font-size="15" fill="#3DD6B5" text-anchor="middle">404: no document aZ3</text>
+<text x="750" y="311" font-size="14" fill="#8B919B" text-anchor="middle">same as a missing ID</text>
+
+<text x="40" y="398" font-size="14" fill="#8B919B">Deny by default: every "yes" needs a rule. Random IDs only hide documents; this check protects them.</text>
+</g>
+</svg>

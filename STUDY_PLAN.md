@@ -1,6 +1,6 @@
 # The 4-week study plan
 
-All 24 chapters in 4 weeks: one chapter a day for six days, then a full mock interview on day 7. Each week ends with a 45-minute mock interview, and every mock is placed after the chapters it draws on.
+Chapters 01 to 24 in 4 weeks: one chapter a day for six days, then a full mock interview on day 7. Each week ends with a 45-minute mock interview, and every mock is placed after the chapters it draws on.
 
 **Track your progress.** Fork the repo, then tick the boxes in your fork as you go: open this file on GitHub, click the pencil, change `[ ]` to `[x]` and commit. Your fork becomes a record of what you've studied.
 
@@ -58,6 +58,7 @@ Then review your [flashcards](#flashcards) for the day: about 10 minutes.
 ## After the 4 weeks
 
 - [ ] The other four mock interviews, now that you've run every chapter they use: [distributed cache](interviews/03-distributed-cache.md), [notification service](interviews/06-notification-service.md), [job scheduler](interviews/08-job-scheduler.md) and [coordination service](interviews/09-coordination-service.md).
+- [ ] [25 Authorization](25-authorization/): why a valid login isn't permission, and why random IDs hide data without protecting it. New chapters are added to this list as they're published.
 - [ ] The full quiz, a few times: `python quiz.py` asks 10 random questions across all chapters.
 - [ ] The second challenge in every chapter where you only did one.
 - [ ] The night before your interview: [CHEATSHEET.md](CHEATSHEET.md).
@@ -66,7 +67,7 @@ Short on time? The README's [How to study](README.md#how-to-study) section has a
 
 ## Flashcards
 
-[`flashcards/system-design-mastery.tsv`](flashcards/system-design-mastery.tsv) holds all 192 interview questions from the chapters as an [Anki](https://apps.ankiweb.net/) deck. Anki is a free flashcard app that shows you each card again just before you'd forget it, which is a technique called **spaced repetition**. Each card has the question on the front and the answer hint on the back, plus the follow-up you'll likely get next.
+[`flashcards/system-design-mastery.tsv`](flashcards/system-design-mastery.tsv) holds all 200 interview questions from the chapters as an [Anki](https://apps.ankiweb.net/) deck. Anki is a free flashcard app that shows you each card again just before you'd forget it, which is a technique called **spaced repetition**. Each card has the question on the front and the answer hint on the back, plus the follow-up you'll likely get next.
 
 To import it:
 
