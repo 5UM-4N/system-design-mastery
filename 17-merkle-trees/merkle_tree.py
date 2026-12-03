@@ -107,8 +107,15 @@ class MerkleTree:
 
 def verify(leaf: bytes, index: int, leaf_count: int, path: list[bytes], root: bytes) -> bool:
     """Recompute the root from one leaf and its proof. Needs no other data."""
+    if not 0 <= index < leaf_count:
+        return False  # past the end, the walk would quietly check the last leaf instead
+
     def climb(start: int, end: int, remaining: list[bytes]) -> bytes:
         if end - start == 1:
+            if remaining:
+                # Extra hashes would be ignored, so a padded proof would still pass. A proof
+                # must be exactly the path for this index in a tree of this size.
+                raise ValueError("proof too long for this tree")
             return leaf_hash(leaf)
         middle = start + _split(end - start)
         sibling, rest = remaining[-1], remaining[:-1]  # the top-most sibling is last
@@ -118,8 +125,8 @@ def verify(leaf: bytes, index: int, leaf_count: int, path: list[bytes], root: by
 
     try:
         return climb(0, leaf_count, path) == root
-    except IndexError:
-        return False  # proof too short for this tree
+    except (IndexError, ValueError):
+        return False  # proof too short (IndexError) or too long (ValueError) for this tree
 
 
 def root_without_domain_separation(leaves: list[bytes]) -> bytes:

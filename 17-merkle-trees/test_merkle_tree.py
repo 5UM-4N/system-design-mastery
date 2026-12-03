@@ -70,6 +70,18 @@ class ProofTest(unittest.TestCase):
         self.assertFalse(verify(b"item-5!", 5, 16, proof, tree.root))
         self.assertFalse(verify(b"item-5", 6, 16, proof, tree.root))
 
+    def test_an_index_past_the_end_fails(self) -> None:
+        # Regression for issue #5: the walk used to fall through to the last leaf.
+        tree = MerkleTree(data(5))
+        for index in (5, 99, -1):
+            self.assertFalse(verify(data(5)[4], index, 5, tree.proof(4), tree.root), index)
+
+    def test_a_padded_or_shortened_proof_fails(self) -> None:
+        tree = MerkleTree(data(5))
+        proof = tree.proof(4)
+        self.assertFalse(verify(data(5)[4], 4, 5, [b"junk"] + proof, tree.root))
+        self.assertFalse(verify(data(5)[4], 4, 5, proof[1:], tree.root))
+
     def test_proof_length_is_logarithmic(self) -> None:
         self.assertEqual(len(MerkleTree(data(1024)).proof(0)), 10)
 
