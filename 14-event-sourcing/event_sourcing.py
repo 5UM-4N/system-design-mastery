@@ -69,6 +69,8 @@ class Account:
             self.balance += event.amount
         elif event.kind == "Withdrew":
             self.balance -= event.amount
+        else:  # skipping an unknown event would replay history wrong, silently
+            raise ValueError(f"unknown event kind {event.kind!r} at version {event.version}")
         self.version = event.version
         self.events_applied += 1
 

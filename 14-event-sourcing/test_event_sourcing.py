@@ -45,6 +45,15 @@ class AccountTest(unittest.TestCase):
         reloaded = Account.load(store, "a")
         self.assertEqual((reloaded.balance, reloaded.version, reloaded.is_open), (120, 4, True))
 
+    def test_an_unknown_event_kind_stops_the_replay(self) -> None:
+        # Skipping it would give a wrong state that looks right; failing loudly is the only safe
+        # choice for history you can't change.
+        store = EventStore()
+        store.append("acct", "Opened", 0, expected_version=0)
+        store.append("acct", "Refunded", 10, expected_version=1)
+        with self.assertRaises(ValueError):
+            Account.load(store, "acct")
+
     def test_time_travel_stops_at_a_version(self) -> None:
         store = EventStore()
         opened_with(store, "a", 100, 50, 25)
