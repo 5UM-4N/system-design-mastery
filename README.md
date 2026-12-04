@@ -4,13 +4,13 @@
 
 **Most system design resources tell you how things work. This one lets you run them.**
 
-25 core system design concepts, each as roughly 150 lines of readable Python that you run with one command, and that **shows you the idea working**: the double charge an idempotency key prevents, the 80% of keys that move when you add a server to `hash % N`, the committed write a Raft cluster refuses to lose. Each chapter then tells you what real systems do differently, and what interviewers will ask you about it.
+26 core system design concepts, each as roughly 150 lines of readable Python that you run with one command, and that **shows you the idea working**: the double charge an idempotency key prevents, the 80% of keys that move when you add a server to `hash % N`, the committed write a Raft cluster refuses to lose. Each chapter then tells you what real systems do differently, and what interviewers will ask you about it.
 
 - **Runnable, not just readable.** `python demo.py` prints the concept happening. No frameworks, no `pip install`: Python 3.11+ standard library only.
 - **Every number is real.** CI checks each README's output against a fresh run on Linux and Windows on every push, and on macOS daily. Nothing is typed by hand.
-- **Built for interviews.** 200 interview questions (8 per chapter), each with an answer hint and the follow-up you'll likely get next, plus 10 full mock interviews, a 100-question terminal quiz, a [4-week study plan](STUDY_PLAN.md) and the questions as [Anki flashcards](STUDY_PLAN.md#flashcards).
+- **Built for interviews.** 208 interview questions (8 per chapter), each with an answer hint and the follow-up you'll likely get next, plus 10 full mock interviews, a 104-question terminal quiz, a [4-week study plan](STUDY_PLAN.md) and the questions as [Anki flashcards](STUDY_PLAN.md#flashcards).
 - **Sourced.** Every claim about Redis, Stripe, Cassandra, AWS, Raft and the rest links to a primary source: official docs, the original paper, or the engineering blog.
-- **Tested.** 340 unit tests, including property tests ("a hash ring only moves keys to the new node") and chaos tests ("no two Raft nodes ever apply different commands").
+- **Tested.** 357 unit tests, including property tests ("a hash ring only moves keys to the new node") and chaos tests ("no two Raft nodes ever apply different commands").
 
 ## Start in 30 seconds
 
@@ -83,6 +83,12 @@ Then run `cd 03-consistent-hashing && python demo.py` in its terminal.
 |---|---|---|
 | 25 | [Authorization](25-authorization/) | Checking only the login lets one employee read 2,987 other people's documents; random IDs hide them until IDs leak (25 of 25 read); checking every request: 0. Answering 403 reveals 1,987 real IDs, 404 reveals 0 |
 
+### Part 6 · Planning
+
+| # | Chapter | What the demo proves |
+|---|---|---|
+| 26 | [Capacity Estimation](26-capacity-estimation/) | Rounding every input to one digit changes no estimate by more than 22%; Little's Law predicts 154.2 requests in flight and the simulation measures 154.3; one worker at 95% busy takes 16x its work time, at 50% 2x |
+
 ## Ace the interview: classic prompts and the chapters that answer them
 
 Each prompt has a **full 45-minute mock interview** in [`interviews/`](interviews/): clarifying questions, estimates, API, architecture, deep dives that cite the chapter demos, follow-ups, and the red flags interviewers notice.
@@ -109,11 +115,11 @@ python quiz.py        # 10 random questions across all chapters
 python quiz.py 03     # every question for one chapter
 ```
 
-A 100-question multiple-choice quiz (4 per chapter, separate from the 200 interview questions), each with an explanation and the chapter to reread if you miss it. Every chapter also has two hands-on challenges: build the feature, then run `python challenges.py` to check it.
+A 104-question multiple-choice quiz (4 per chapter, separate from the 208 interview questions), each with an explanation and the chapter to reread if you miss it. Every chapter also has two hands-on challenges: build the feature, then run `python challenges.py` to check it.
 
 ## Night-before cheat sheet
 
-[CHEATSHEET.md](CHEATSHEET.md) puts all 25 chapters on one page: the idea, the trade-off, the number to remember from each demo, and the interview question it answers.
+[CHEATSHEET.md](CHEATSHEET.md) puts all 26 chapters on one page: the idea, the trade-off, the number to remember from each demo, and the interview question it answers.
 
 ## What's inside every chapter
 
@@ -130,7 +136,7 @@ A 100-question multiple-choice quiz (4 per chapter, separate from the 200 interv
 
 ## How to study
 
-**Have a month? Follow the [4-week study plan](STUDY_PLAN.md):** one chapter a day, a mock interview every week, checkboxes to tick in your fork, and all 200 interview questions as an [Anki flashcard deck](STUDY_PLAN.md#flashcards).
+**Have a month? Follow the [4-week study plan](STUDY_PLAN.md):** one chapter a day, a mock interview every week, checkboxes to tick in your fork, and all 208 interview questions as an [Anki flashcard deck](STUDY_PLAN.md#flashcards).
 
 Shorter routes:
 
@@ -139,6 +145,7 @@ Shorter routes:
 - **Distributed systems deep dive:** 09, 10, 15, 17, 18, after 03 and 11.
 - **Data at scale:** 19, 20, 21, 22, 23, then 24 to see where a request's time goes.
 - **Security:** 05, then 25: why unguessable IDs aren't the same as access control.
+- **Before any mock interview:** 26, to size the system in the first five minutes and say why you plan for 70% busy.
 
 The best way to learn any chapter: change one constant in `demo.py`, predict the new output, then run it.
 
