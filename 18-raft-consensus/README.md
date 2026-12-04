@@ -32,11 +32,11 @@ Raft keeps a **replicated log**: every node stores the same list of commands (`s
 
 All in [raft.py](raft.py). It **extends chapter 10's `Cluster` by importing it** ([line 31](raft.py#L31)), so elections, terms, timeouts and partitions are reused, not rewritten.
 
-- [`_up_to_date`](raft.py#L72-L76) and [`_request_votes`](raft.py#L78-L98): chapter 10's one-vote-per-term rule plus the log check. `check_log_on_vote=False` turns the check off so the demo can show what breaks.
-- [`_send_heartbeats`](raft.py#L102-L110): calls chapter 10's version for terms and timers, then replicates.
-- [`_append_entries`](raft.py#L112-L128): the consistency check and back-off, then "the leader's log wins from the agreement point on".
-- [`_advance_commit`](raft.py#L130-L141): majority counting, with the current-term rule on [line 135](raft.py#L135).
-- [`safety_violations`](raft.py#L149-L153): the property everything protects. Any two nodes must have applied the same command at every position they've both applied.
+- [`_up_to_date`](raft.py#L72-L76) and [`_grants_vote`](raft.py#L78-L82): chapter 10's one-vote-per-term rule plus the log check. Chapter 10 runs the election; this chapter overrides only the vote rule and [`_become_leader`](raft.py#L84-L90), which sets up the replication state. `check_log_on_vote=False` turns the check off so the demo can show what breaks.
+- [`_send_heartbeats`](raft.py#L94-L102): calls chapter 10's version for terms and timers, then replicates.
+- [`_append_entries`](raft.py#L104-L120): the consistency check and back-off, then "the leader's log wins from the agreement point on".
+- [`_advance_commit`](raft.py#L122-L133): majority counting, with the current-term rule on [line 127](raft.py#L127).
+- [`safety_violations`](raft.py#L141-L145): the property everything protects. Any two nodes must have applied the same command at every position they've both applied.
 
 ## Run it
 
