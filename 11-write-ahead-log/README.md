@@ -30,11 +30,11 @@ Appending is cheap: it's a sequential write to the end of one file, with no seek
 
 All in [write_ahead_log.py](write_ahead_log.py):
 
-- [`append`](write_ahead_log.py#L46-L54): `[length][crc32 of length][crc32 of json][json]`, then `flush` (Python's buffer to the OS), then `fsync` (the OS to the disk).
-- [`read_valid`](write_ahead_log.py#L60-L85): walks records until the first bad one, and reports *where* the damage is. Damage that reaches the end of the file is a torn write; anything else is corruption. It checks the length's checksum before trusting the length.
-- [`_recover`](write_ahead_log.py#L100-L115): raises `CorruptLogError` on mid-log damage, and cuts off a torn tail. The cut matters: otherwise new records would be appended *after* the junk and could never be read back.
-- [`set`](write_ahead_log.py#L123-L126): log, *then* apply. The comment explains why the other order loses acknowledged writes.
-- [`checkpoint`](write_ahead_log.py#L133-L147): writes the snapshot to a temporary file, fsyncs it, and swaps it in with `os.replace`, which is atomic. A crash between the swap and emptying the log leaves a new snapshot plus the old log. Replaying `set`/`delete` twice gives the same result, so that window is harmless. A test proves it.
+- [`append`](write_ahead_log.py#L58-L66): `[length][crc32 of length][crc32 of json][json]`, then `flush` (Python's buffer to the OS), then `fsync` (the OS to the disk).
+- [`read_valid`](write_ahead_log.py#L72-L97): walks records until the first bad one, and reports *where* the damage is. Damage that reaches the end of the file is a torn write; anything else is corruption. It checks the length's checksum before trusting the length.
+- [`_recover`](write_ahead_log.py#L114-L129): raises `CorruptLogError` on mid-log damage, and cuts off a torn tail. The cut matters: otherwise new records would be appended *after* the junk and could never be read back.
+- [`set`](write_ahead_log.py#L137-L140): log, *then* apply. The comment explains why the other order loses acknowledged writes.
+- [`checkpoint`](write_ahead_log.py#L147-L163): writes the snapshot to a temporary file, fsyncs it, and swaps it in with `os.replace`, which is atomic. Then it fsyncs the *directory* ([`fsync_directory`](write_ahead_log.py#L36-L45)) before emptying the log: the rename must be on disk first, or a power cut could keep the empty log and lose the new snapshot. A crash between the swap and emptying the log leaves a new snapshot plus the old log. Replaying `set`/`delete` twice gives the same result, so that window is harmless. A test proves it.
 
 ## Run it
 
@@ -89,7 +89,7 @@ What to notice:
 
 - **Group commit.** fsync is slow, roughly one disk flush each. Batching writes that arrive close together into a single fsync, and acknowledging all of them after it, keeps full durability with far higher throughput. The demo's part 3 turns fsync off entirely just to run quickly.
 - **Checkpoint frequency** trades write work (rewriting the snapshot) against recovery time (log length). Real databases checkpoint incrementally instead of rewriting everything at once.
-- **Renames aren't fully durable until the directory is synced.** On Linux, after `os.replace`, the directory entry itself can still be lost in a power cut unless the directory is fsynced too. This chapter skips that to stay portable to Windows.
+- **Renames aren't fully durable until the directory is synced.** A file's name lives in its directory. On Linux, fsync on the file "does not necessarily ensure that the entry in the directory containing the file has also reached disk"; that needs an fsync on the directory too. The store does this after creating the log and after every checkpoint's rename. Python can't open a directory on Windows, so there the step is skipped.
 - **The log is also a replication stream.** Ship the same records to a replica and let it replay them, and you have a copy that follows the primary. Many databases replicate this way.
 - **What this chapter leaves out:** transactions (several changes committed together), log segments (many smaller files instead of one), and checksums on the snapshot itself.
 
@@ -131,4 +131,5 @@ Build these yourself in the chapter's code, then run `python challenges.py`. Its
 - PostgreSQL, [Write-Ahead Logging (WAL)](https://www.postgresql.org/docs/current/wal-intro.html): the rule and crash recovery.
 - SQLite, [Write-Ahead Logging](https://www.sqlite.org/wal.html): WAL mode and checkpoints.
 - Chang et al., [Bigtable](https://static.googleusercontent.com/media/research.google.com/en//archive/bigtable-osdi06.pdf) (OSDI 2006), §5.3: the commit log, recovery, and group commit.
+- Linux man page, [fsync(2)](https://man7.org/linux/man-pages/man2/fsync.2.html): why syncing a file doesn't sync its directory entry.
 - Python docs, [`os.fsync`](https://docs.python.org/3/library/os.html#os.fsync) and [`os.replace`](https://docs.python.org/3/library/os.html#os.replace).
