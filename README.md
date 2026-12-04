@@ -171,6 +171,8 @@ Questions, ideas or something you built on a chapter? Start a thread in [Discuss
   <a href="https://github.com/MMH5429"><img src="assets/contributors/MMH5429.svg" width="136" alt="MMH5429"></a>
 </p>
 
+If this repo helped a concept click, a star helps the next learner find it.
+
 ## License
 
 [MIT](LICENSE)
