@@ -87,6 +87,30 @@ What to notice:
 - **Part 3 is the fix.** With the policy checked on every request, trying all 3,000 real IDs read 0 documents that weren't theirs. The 10 they own and the 3 shared with them still work: authorization should refuse the wrong people, not everyone.
 - **Part 4: what the refusal says matters.** Answering 403 told the attacker that 1,987 of their probes were real IDs. Answering 404 made those documents look like the 2,000 made-up IDs, so the probes revealed 0.
 
+## Predict, then run
+
+Change one line in [demo.py](demo.py), write down what you expect, then run it. Each answer quotes the real output, and CI re-runs every experiment, so the answers can't go stale.
+
+1. **`CODE_LENGTH = 3`**: random IDs of 3 characters instead of 7. How many documents do 10,000 guesses read now?
+   <details><summary>Answer</summary>
+
+   <!-- predict: CODE_LENGTH = 7 => CODE_LENGTH = 3 -->
+   ```text
+   10,000 guessed IDs: read 122 documents
+   ```
+   122. There are only 62^3 = 238,328 possible IDs and 3,000 of them are real, so about 1 guess in 79 hits a document: 10,000 x 3,000 / 238,328 is about 126 expected. At 7 characters, 62^7 is about 3.5 trillion, and the same 10,000 guesses expect about 0.000009 hits. Random IDs make guessing hopeless only when the space is huge, and they never stop a leaked ID: still 25 of 25.
+   </details>
+
+2. **`CODE_LENGTH = 4`**: 4 characters. Safe enough?
+   <details><summary>Answer</summary>
+
+   <!-- predict: CODE_LENGTH = 7 => CODE_LENGTH = 4 -->
+   ```text
+   10,000 guessed IDs: read 2 documents
+   ```
+   2 documents, close to the 2.03 the arithmetic predicts. Small, but an attacker doesn't stop at 10,000 guesses: a script makes millions a day. Every extra character multiplies the space by 62. Even so, the ID length is not the defence; the check in part 3 is, which reads 0 whatever the IDs look like.
+   </details>
+
 ## Trade-offs
 
 Who decides what? The three common models, which real systems mix:
