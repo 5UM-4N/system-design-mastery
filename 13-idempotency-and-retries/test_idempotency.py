@@ -93,6 +93,18 @@ class IdempotencyStoreTest(unittest.TestCase):
         self.store.handle("k", {}, self.charge)  # forgotten: runs again
         self.assertEqual(self.calls, 2)
 
+    def test_an_interrupted_operation_releases_its_key(self) -> None:
+        # Regression test: only Exception released the key, so an interrupt (a BaseException)
+        # left it "in progress" forever, and _expire_old never removes unfinished entries.
+        store = IdempotencyStore(ttl_seconds=60, clock=lambda: 0.0)
+
+        def interrupted() -> str:
+            raise KeyboardInterrupt
+
+        with self.assertRaises(KeyboardInterrupt):
+            store.handle("k1", {"amount": 5}, interrupted)
+        self.assertEqual(store.handle("k1", {"amount": 5}, lambda: "charged"), "charged")
+
     def test_empty_key_and_bad_ttl_raise(self) -> None:
         with self.assertRaises(ValueError):
             self.store.handle("", {}, self.charge)

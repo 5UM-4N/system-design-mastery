@@ -86,7 +86,7 @@ class IdempotencyStore:
         self._entries[key] = _Entry(params, None, self._clock(), done=False)
         try:
             response = operation()
-        except Exception:
+        except BaseException:  # even Ctrl-C: else the key stays "in progress" forever
             del self._entries[key]  # nothing happened, so a retry may run it for real
             raise
         self._entries[key] = _Entry(params, response, self._entries[key].created_at, done=True)
