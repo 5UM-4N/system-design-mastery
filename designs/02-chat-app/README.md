@@ -84,24 +84,38 @@ What to notice:
 
 ## Predict, then run
 
-Change one constant at the top of [demo.py](demo.py). Write down your prediction first, then run it and compare. The answers below are from real runs; open them only after you've guessed.
+Change one line in [demo.py](demo.py), write down what you expect, then run it. Each answer quotes the real output, and CI re-runs every experiment, so the answers can't go stale.
 
-1. `SKEW = 1_000, 0.010` (chat-2's clock 10 ms behind instead of 80): how many replies sort above their question now?
+1. **`PAIRS, SKEW = 1_000, 0.010`** (chat-2's clock 10 ms behind instead of 80): how many replies sort above their question now?
    <details><summary>Answer</summary>
 
-   0 (0.0%). Every reply comes at least 20 ms after its question, more than the 10 ms skew, so the timestamps happen to get it right. That's the trap: a small skew hides the bug in testing, and it appears in production the day a clock drifts further.
+   <!-- predict: PAIRS, SKEW = 1_000, 0.080 => PAIRS, SKEW = 1_000, 0.010 -->
+   ```text
+   by server timestamp: 0 (0.0%); by sequence number: 0
+   ```
+   None. Every reply comes at least 20 ms after its question, more than the 10 ms skew, so the timestamps happen to get it right. That's the trap: a small skew hides the bug in testing, and it appears in production the day a clock drifts further.
    </details>
 
-2. `REQUEST_LOSS, REPLY_LOSS = 0.4, 0.0` (twice the request loss, no reply loss): how many duplicates without `client_message_id`?
+2. **`REQUEST_LOSS, REPLY_LOSS = 0.4, 0.0`** (twice the request loss, no reply loss): how many duplicates without `client_message_id`?
    <details><summary>Answer</summary>
 
-   0, even though the phone needed 3,351 attempts, more than before. Only a lost *reply* leaves a stored message the phone doesn't know about. A lost request leaves nothing behind to duplicate.
+   <!-- predict: MESSAGES, REQUEST_LOSS, REPLY_LOSS = 2_000, 0.2, 0.2 => MESSAGES, REQUEST_LOSS, REPLY_LOSS = 2_000, 0.4, 0.0 -->
+   ```text
+   so her phone resends: 3,351 attempts in all. Messages stored:
+   without client_message_id   2,000  (0 duplicates)
+   ```
+   None, even though the phone needed more attempts than before. Only a lost *reply* leaves a stored message the phone doesn't know about. A lost request leaves nothing behind to duplicate.
    </details>
 
-3. `CRASH = 0.0` (phones never crash): how many redeliveries, and how many notices are dropped as already covered?
+3. **`CRASH = 0.0`** (phones never crash): how many redeliveries, and how many notices are still dropped as already covered?
    <details><summary>Answer</summary>
 
-   0 redeliveries, but still 21,607 dropped notices (8,393 log reads). Stale notices don't come from failures: they come from phones catching up on many messages at once. Crashes only add redeliveries on top.
+   <!-- predict: MEMBERS, GROUP_MESSAGES, OFFLINE, CRASH = 100, 300, 20, 0.05 => MEMBERS, GROUP_MESSAGES, OFFLINE, CRASH = 100, 300, 20, 0.0 -->
+   ```text
+   notices sent: 29,700; handed out: 29,700 (0 redelivered after a crash)
+   notices already covered by an earlier log read, dropped: 21,607
+   ```
+   No redeliveries, but still 21,607 dropped notices. Stale notices don't come from failures: they come from phones catching up on many messages at once. Crashes only add redeliveries on top.
    </details>
 
 ## What this design leaves out
