@@ -163,7 +163,22 @@ class PaymentService:
         return problems
 
     def refund(self, charge: Charge) -> None:
-        """Give the money back, and record why. The original events stay as they were."""
-        self.provider.refund(charge)
-        version = len(self.ledger.read(charge.payment))
-        self.ledger.append(charge.payment, "Refunded", charge.amount, expected_version=version)
+        """Give one charge's money back, once, however often this is called.
+
+        A refund belongs to a charge, not a payment (a payment charged twice keeps one charge),
+        so it gets the charge's own stream. Expected version 0 makes the ledger itself refuse a
+        second refund, for good, where an idempotency key would be forgotten after a day."""
+        if self.order_of.get(charge.payment) != charge.order:
+            raise KeyError(f"charge {charge.id} is for a payment this ledger doesn't know")
+        stream = self.refund_stream(charge)
+        if self.ledger.read(stream):
+            return  # refunded and recorded already
+        self.provider.refund(charge)  # before recording: a crash here is safe to retry
+        try:
+            self.ledger.append(stream, "Refunded", charge.amount, expected_version=0)
+        except ConcurrencyError:
+            pass  # a concurrent call recorded the same refund first
+
+    @staticmethod
+    def refund_stream(charge: Charge) -> str:
+        return f"refund/{charge.id}"  # one stream per refunded charge

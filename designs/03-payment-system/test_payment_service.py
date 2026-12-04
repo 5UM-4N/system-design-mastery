@@ -139,11 +139,42 @@ class ReconcileTest(unittest.TestCase):
         drain(service, clock)
         for charge in service.reconcile()["charged twice"]:
             service.refund(charge)
-        # The refund lands on the same payment: it must not make the order look unpaid.
+        # The refund belongs to the extra charge: the payment itself still succeeded.
         self.assertEqual(service.reconcile(), {"charged twice": [], "charged, marked failed": []})
-        self.assertEqual([e.kind for e in service.ledger.read(payment)],
-                         ["Requested", "Succeeded", "Refunded"])
+        self.assertEqual(service.status(payment), "Succeeded")
         self.assertEqual(len(provider.charges) - len(provider.refunded), 1)
+
+    def test_refunding_the_same_charge_twice_records_one_refund(self) -> None:
+        # Regression for #39: a retried refund wrote a second Refunded event, so the ledger
+        # showed $200 refunded on a $100 charge.
+        service, provider, clock = make()
+        service.pay("order-1", 100, "key-1")
+        drain(service, clock)
+        charge = provider.charges[0]
+        service.refund(charge)
+        service.refund(charge)  # a retry, a double click, a job that ran twice
+        refunds = service.ledger.read(service.refund_stream(charge))
+        self.assertEqual([(e.kind, e.amount) for e in refunds], [("Refunded", 100)])
+        self.assertEqual(provider.refunded, {charge.id})
+
+    def test_each_extra_charge_of_one_payment_is_refunded_once(self) -> None:
+        # One payment can have several charges; refunding one must not block the others.
+        service, provider, clock = make(["reply", "reply"], provider_keys=False)
+        service.pay("order-1", 500, "key-1")
+        drain(service, clock)
+        extras = service.reconcile()["charged twice"]
+        self.assertEqual(len(extras), 2)
+        for charge in extras + extras:  # every refund attempted twice
+            service.refund(charge)
+        self.assertEqual(provider.refunded, {charge.id for charge in extras})
+        self.assertTrue(all(len(service.ledger.read(service.refund_stream(c))) == 1
+                            for c in extras))
+
+    def test_a_charge_the_ledger_does_not_know_cannot_be_refunded(self) -> None:
+        service, provider, _ = make()
+        with self.assertRaises(KeyError):
+            service.refund(Charge("ch_9", "order-9", "pay_9", 100))
+        self.assertEqual(provider.refunded, set())
 
     def test_the_provider_refuses_a_key_reused_for_another_charge(self) -> None:
         provider = CardProvider(0.0, 0.0, random.Random(0))

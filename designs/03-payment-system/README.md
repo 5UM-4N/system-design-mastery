@@ -12,7 +12,7 @@ One idea carries the whole design: **every retry of a payment, at every hop, mus
 
 - **Pay:** the shop sends an **idempotency key** (one per order) and reuses it on every retry. The API stores the first answer for each key and returns it for every repeat, so a retry never creates a second payment.
 - **Charge:** the API records a `Requested` event in the **ledger** and puts a charge job on a queue. A worker takes the job and asks the **provider** (the Stripe-like company that actually moves money) to charge the card, sending the *payment's own ID* as the provider's idempotency key. Then it records `Succeeded` and acks the job. A crash or a timeout before the ack means the job comes back and is tried again, with the same key.
-- **Check:** every night, **reconciliation** compares two independent records of the same money, the ledger and the provider's own list of charges, and refunds any charge the ledger can't explain. A refund is a new `Refunded` event; nothing in the ledger is ever edited.
+- **Check:** every night, **reconciliation** compares two independent records of the same money, the ledger and the provider's own list of charges, and refunds any charge the ledger can't explain. A refund is a new `Refunded` event in that charge's own stream, so the same charge can never be refunded twice; nothing in the ledger is ever edited.
 
 ## Built from three chapters
 
@@ -28,13 +28,13 @@ The provider simulation, the worker and reconciliation are this design's own cod
 
 ## The code
 
-All in [payment_service.py](payment_service.py), 169 lines:
+All in [payment_service.py](payment_service.py), 184 lines:
 
 - [Lines 29 to 36](payment_service.py#L29-L36) put the three chapter folders on the import path and import them. If a chapter fixes a bug, this design gets the fix too.
 - [`CardProvider.charge`](payment_service.py#L62-L75): the simulated provider. A lost request charges nothing, a lost reply charges the card and then says nothing, and the caller can't tell them apart. A repeated key returns the original charge instead of making a new one.
 - [`pay`](payment_service.py#L96-L103) and [`_create`](payment_service.py#L105-L112): the API runs `_create` through chapter 13's store, so a retry gets the same payment ID. `_create` records `Requested` and queues the charge, then returns at once: the card is charged off the request path.
 - [`work`](payment_service.py#L117-L146): the worker. The key decision is [line 129](payment_service.py#L129): the provider key is the payment ID, the same on every attempt. On a timeout it leaves the job, so it comes back ([line 132](payment_service.py#L132)), and it records `Succeeded` with a version check ([line 142](payment_service.py#L142)) before it acks.
-- [`reconcile`](payment_service.py#L148-L163) and [`refund`](payment_service.py#L165-L169): every charge the provider made must belong to an order the ledger says was paid, at most once per order. Anything else is refunded, and the refund is recorded as a new event.
+- [`reconcile`](payment_service.py#L148-L163) and [`refund`](payment_service.py#L165-L180): every charge the provider made must belong to an order the ledger says was paid, at most once per order. Anything else is refunded, and the refund is recorded as a new event. A refund belongs to a charge, not a payment, so it gets the charge's own stream, and the version check (chapter 14) makes the ledger refuse a second one, however often `refund` is retried.
 
 ## Run it
 

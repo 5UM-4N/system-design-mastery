@@ -82,7 +82,9 @@ def main() -> None:
         for charge in charges:
             worst.refund(charge)
     refunded = sum(charge.amount for charges in before.values() for charge in charges)
-    events_after = sum(len(worst.ledger.read(p)) for p in worst.order_of)
+    streams = list(worst.order_of) + [worst.refund_stream(charge)  # refunds have their own
+                                      for charges in before.values() for charge in charges]
+    events_after = sum(len(worst.ledger.read(stream)) for stream in streams)
     kept = all(worst.ledger.read(p)[:len(old)] == old for p, old in history.items())
     events_before = sum(len(old) for old in history.values())
     print("[3/3] Nightly reconciliation on the no-keys system: refund every charge the ledger "
