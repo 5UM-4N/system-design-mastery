@@ -8,7 +8,7 @@
 
 - **Runnable, not just readable.** `python demo.py` prints the concept happening. No frameworks, no `pip install`: Python 3.11+ standard library only.
 - **Every number is real.** CI checks each README's output against a fresh run on Linux and Windows on every push, and on macOS daily. Nothing is typed by hand.
-- **Built for interviews.** 208 interview questions (8 per chapter), each with an answer hint and the follow-up you'll likely get next, plus 10 full mock interviews, a 104-question terminal quiz, a [4-week study plan](STUDY_PLAN.md) and the questions as [Anki flashcards](STUDY_PLAN.md#flashcards).
+- **Built for interviews.** 208 interview questions (8 per chapter), each with an answer hint and the follow-up you'll likely get next, plus 11 full mock interviews, a 104-question terminal quiz, a [4-week study plan](STUDY_PLAN.md) and the questions as [Anki flashcards](STUDY_PLAN.md#flashcards).
 - **Sourced.** Every claim about Redis, Stripe, Cassandra, AWS, Raft and the rest links to a primary source: official docs, the original paper, or the engineering blog.
 - **Tested.** 389 unit tests, including property tests ("a hash ring only moves keys to the new node") and chaos tests ("no two Raft nodes ever apply different commands").
 
@@ -109,6 +109,7 @@ Each prompt has a **full 45-minute mock interview** in [`interviews/`](interview
 | ["Design a job scheduler"](interviews/08-job-scheduler.md) | 09, 10, 06, 13 | Leases and fencing so a job runs once, electing the scheduler, queues for the work |
 | ["Design a config or coordination service"](interviews/09-coordination-service.md) | 10, 18, 09, 11, 19 | Terms and majorities, log replication, odd cluster sizes, leases built on consensus, why async replication isn't enough |
 | ["Design a chat or messaging app"](interviews/10-chat-app.md) | 06, 04, 12, 13, 19, 21, 22 | Per-conversation ordering, connection balancing, sharding by user, duplicate-safe delivery, read-your-writes, media on a CDN, history search |
+| ["Design a news feed"](interviews/11-news-feed.md) (Twitter, Instagram) | 06, 02, 12, 03, 20, 21, 26 | Push vs. pull vs. hybrid fan-out, the celebrity problem, timelines as a cache of post IDs, caching only active users, sharding by user, hot post lists, sizing the fan-out workers |
 
 ## Test yourself
 

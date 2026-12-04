@@ -11,4 +11,4 @@ Every design imports its chapters unchanged: nothing is copied or re-implemented
 | 03 | [Payment system](03-payment-system/) | 06, 13, 14 | 525 of 2,000 orders charged more than once without idempotency keys, 188 with keys at the API only, 0 with the same key passed to the card provider; calling a timeout a failure charges 93 customers for failed orders; reconciliation refunds all 732 extra charges |
 | 04 | [News feed](04-news-feed/) | 02, 06 | Pushing to every follower falls 158 s behind because of a few celebrities; pulling reads 25.5 post lists per timeline; the hybrid has no lag with 10% of push's writes and 49% of pull's reads, and all three show 10,000 of 10,000 users the same timeline |
 
-Designs 01 to 03 each pair with a [mock interview](../interviews/): the interview gives the full 45-minute answer, and the design runs its core.
+Designs 01 to 04 each pair with a [mock interview](../interviews/): the interview gives the full 45-minute answer, and the design runs its core.

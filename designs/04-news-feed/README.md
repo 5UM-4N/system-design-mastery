@@ -2,6 +2,8 @@
 
 "Design Twitter's home timeline" (or Instagram's feed, or Facebook's) is a classic system design interview question. The core is one decision: do you copy each post into every follower's timeline when it's posted, or build each timeline when it's read? Both answers break, in opposite directions, and the reason is the celebrity with millions of followers. This design runs both, then the hybrid that real systems use, on the same traffic.
 
+It's the runnable companion to the [news feed mock interview](../../interviews/11-news-feed.md). Read that for the full 45-minute answer (requirements, estimates, API, follow-ups); run this to see the core of it work.
+
 ## The design
 
 ![A post is appended to its author's post list, the source of truth. Authors with 1,000 followers or fewer get fan-out jobs on a queue, and workers copy the post into each active follower's cached timeline. A reader gets their cached timeline merged with the newest posts of followed authors who have more than 1,000 followers, pulled at read time.](../../assets/designs/04-news-feed.svg)
