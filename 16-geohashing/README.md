@@ -75,6 +75,31 @@ What it shows:
 - **The edge problem is huge, not rare.** Skipping the neighbours missed 52% of real results, because with a 0.5 km radius and cells about 0.7 km across, most search circles cross a cell edge.
 - **The 9-cell search was exact,** identical to checking all 50,000 shops, while distance-checking only 454 per search.
 
+## Predict, then run
+
+Change one line in [demo.py](demo.py), write down what you expect, then run it. Each answer quotes the real output, and CI re-runs every experiment, so the answers can't go stale.
+
+1. **`PRECISION = 5`**: one character shorter, so each cell is about 3 km x 5 km. Still correct? How many shops does each search check?
+   <details><summary>Answer</summary>
+
+   <!-- predict: PRECISION = 6 => PRECISION = 5 -->
+   ```text
+   geohash cell + 8 neighbours                         12,157     exact
+   ```
+   Still exact, because a 3 km cell is far wider than the 0.5 km radius. But each search now checks 12,157 shops instead of 454: the 9 cells cover about 9 x 15 square km instead of 9 x 0.5. Too coarse is correct but slow.
+   </details>
+
+2. **`PRECISION = 7`**: one character longer, cells about 100 m across. Faster?
+   <details><summary>Answer</summary>
+
+   <!-- predict: PRECISION = 6 => PRECISION = 7 -->
+   ```text
+   geohash cell + 8 neighbours                             14  20 wrong
+   RESULT: searching 9 cells checked 14 shops instead of 50,000, but 20 of 20 searches
+   ```
+   Much faster and completely wrong. A 0.5 km circle reaches far past a 100 m cell's 8 neighbours, so every search missed shops. Too fine is fast but wrong. The right length is the longest one whose cells are still at least the radius across; for 0.5 km at London's latitude, that's 6. Real systems pick the length per query from the radius.
+   </details>
+
 ## Trade-offs
 
 | | Geohash | Quadtree | Hexagonal grid (H3) |

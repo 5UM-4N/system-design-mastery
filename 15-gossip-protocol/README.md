@@ -80,6 +80,41 @@ What to notice:
 - **Robustness.** With 30% of messages lost *and* 200 of the 1,000 nodes dead, the update still reached every live node in 14 rounds instead of 10. There was no retry logic and no failover code: randomness routes around failure by itself.
 - **The detection trade-off.** A 2-round timeout noticed the crash one round later, but under 20% message loss it wrongly suspected healthy peers in almost every possible pair (2,429 of 2,450). A 6-round timeout took 7 rounds to notice but raised 58 false suspicions. The diagram above shows the slow tail too: 12 of 16 after round 2, then 15, then 16.
 
+## Predict, then run
+
+Change one line in [demo.py](demo.py), write down what you expect, then run it. Each answer quotes the real output, and CI re-runs every experiment, so the answers can't go stale.
+
+1. **`FANOUT = 2`**: every node gossips with 2 peers a round instead of 1. Twice as fast? Twice the messages?
+   <details><summary>Answer</summary>
+
+   <!-- predict: FANOUT = 1 => FANOUT = 2 -->
+   ```text
+   10,000                       8         13.3               32.0
+   RESULT: 10,000 nodes learned an update in 8 rounds, each node sending 4 messages
+   ```
+   Neither. 10,000 nodes now take 8 rounds instead of 11, not 5 or 6, and each node sends 32 messages in all instead of 22, not 44. Doubling the per-round cost bought about a quarter fewer rounds: spreading is already logarithmic, so extra fanout mostly sends rumours to nodes that already know. It did help detection: with 2 heartbeat partners a round, the 6-round timeout made 0 false accusations instead of 58.
+   </details>
+
+2. **`LOSS, CRASHED = 0.7, 0.2`**: 70% of messages lost. Does the rumour still reach every live node?
+   <details><summary>Answer</summary>
+
+   <!-- predict: LOSS, CRASHED = 0.3, 0.2 => LOSS, CRASHED = 0.7, 0.2 -->
+   ```text
+   rounds until every live node knows: 27 (vs 10 with no failures)
+   ```
+   Yes, in 27 rounds instead of 10. Gossip has no single path that can break: every round, every node that knows tries again with a new random peer, so loss slows it down but doesn't stop it. That's why systems use gossip for membership and cluster state, where "eventually, despite failures" matters more than "right now".
+   </details>
+
+3. **`TIMEOUTS = (2, 12)`**: compare the 2-round timeout with a 12-round one.
+   <details><summary>Answer</summary>
+
+   <!-- predict: TIMEOUTS = (2, 6) => TIMEOUTS = (2, 12) -->
+   ```text
+   12       +13 rounds   +19 rounds            0
+   ```
+   No false alarms, but the first node notices the crash only after 13 rounds and the last after 19, against +7 and +13 with a timeout of 6. That is the trade-off every failure detector makes: a longer timeout buys fewer wrong suspicions with a slower reaction to real deaths.
+   </details>
+
 ## Trade-offs
 
 | | Gossip | Central coordinator | Broadcast to all |
