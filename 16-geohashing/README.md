@@ -28,7 +28,7 @@ All in [geohash.py](geohash.py):
 - [`bounds`](geohash.py#L53-L66): the reverse, from geohash to its rectangle.
 - [`neighbours`](geohash.py#L69-L82): steps one cell-width from the centre in all 8 directions and re-encodes. It wraps around the date line and skips steps past a pole.
 - [`haversine_km`](geohash.py#L85-L90): the real distance along the Earth's surface, used to filter candidates exactly.
-- [`GeoIndex.nearby`](geohash.py#L102-L110): cell plus neighbours, then the exact filter. `include_neighbours=False` exists to demonstrate the bug.
+- [`GeoIndex.nearby`](geohash.py#L104-L112): cell plus neighbours, then the exact filter. `include_neighbours=False` exists to demonstrate the bug.
 
 ## Run it
 
