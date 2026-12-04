@@ -35,7 +35,7 @@ The fix has four parts:
 All in [authorization.py](authorization.py):
 
 - [`is_allowed`](authorization.py#L48-L61) is the whole policy: tenant check first ([line 54](authorization.py#L54)), then one rule per "yes", then deny by default ([line 61](authorization.py#L61)). An unknown action raises an error instead of quietly becoming a yes or a no.
-- [`_load`](authorization.py#L81-L92) is the only way endpoints reach a document. It checks the policy and, by default, raises the same `NotFound` with the same message for "missing" and "not yours".
+- [`_load`](authorization.py#L81-L92) is the only way endpoints reach a document. It checks the policy and, by default, raises the same `NotFound` with the same message for "missing" and "not yours". The one exception ([line 88](authorization.py#L88)): a user who may already read the document gets `Forbidden`, because its existence is no secret to them.
 - [`share`](authorization.py#L109-L115) checks the *target* too: an owner may not share a company document with someone outside the company.
 - [`list_readable`](authorization.py#L117-L122) filters by the same policy, because a list endpoint is an endpoint.
 - [`DocumentAPI(check=False)`](authorization.py#L72-L79) is the bug: login only. The demo runs both versions on identical data.
