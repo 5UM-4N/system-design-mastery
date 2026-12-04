@@ -35,7 +35,7 @@ All in [search.py](search.py):
 - [`search_all`](search.py#L60-L82): sort the lists by length and start from the shortest ([line 66](search.py#L66)), then merge-walk each next list, or switch to binary search when it is more than 8 times longer ([line 68](search.py#L68)).
 - [`_probe`](search.py#L84-L95): the binary-search intersection. It counts the steps a binary search takes, so the demo can report a fair "postings checked".
 - [`bm25`](search.py#L97-L113): idf on [line 106](search.py#L106), saturating and length-normalized tf on [line 111](search.py#L111).
-- [`complete`](search.py#L115-L122): two `bisect` calls find the block of words that start with the prefix.
+- [`complete`](search.py#L115-L126): two `bisect` calls find the block of words that start with the prefix.
 
 ## Run it
 

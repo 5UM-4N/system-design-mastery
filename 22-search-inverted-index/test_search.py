@@ -79,6 +79,9 @@ class CompleteTest(unittest.TestCase):
         index = index_of("water bottle", "waterproof jacket", "waterproof boots", "wallet")
         self.assertEqual(index.complete("wat"), [("waterproof", 2), ("water", 1)])
         self.assertEqual(index.complete("zzz"), [])
+        # Regression test: the prefix wasn't lowercased like the indexed words, so "Wat" found
+        # nothing.
+        self.assertEqual(index.complete("Wat"), index.complete("wat"))
 
     def test_new_documents_update_suggestions(self) -> None:
         index = index_of("water")
