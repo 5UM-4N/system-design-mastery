@@ -30,8 +30,8 @@ All in [message_queue.py](message_queue.py):
 
 - [`receive`](message_queue.py#L66-L85): finds the oldest visible message, bumps its receive count, sets `visible_at = now + timeout`, and issues a new receipt. That makes every earlier receipt stale. It returns a *copy*, so a consumer can't edit the queue's record by accident.
 - [Lines 74-79](message_queue.py#L74-L79): the dead-letter move, checked *before* handing the message out again.
-- [`delete`](message_queue.py#L87-L96): succeeds only with the latest receipt. A late ack still works if nobody else has taken the message since, which avoids a pointless duplicate.
-- [`Topic.publish`](message_queue.py#L115-L119): one ID, many copies, so consumers in different queues can trace the same event.
+- [`delete`](message_queue.py#L87-L99): succeeds only with the latest receipt. A late ack still works if nobody else has taken the message since, which avoids a pointless duplicate.
+- [`Topic.publish`](message_queue.py#L118-L122): one ID, many copies, so consumers in different queues can trace the same event.
 
 ## Run it
 

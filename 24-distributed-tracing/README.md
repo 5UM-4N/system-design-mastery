@@ -34,8 +34,8 @@ All in [tracing.py](tracing.py):
 - [`format_traceparent` and `parse_traceparent`](tracing.py#L42-L52): build and read the header. A malformed header returns `None`, so the receiver starts a new trace instead of crashing.
 - [`Tracer.start`](tracing.py#L85-L92): with no parent, start a new trace and make the head-sampling decision ([line 88](tracing.py#L88)); with one, keep its trace ID and its decision ([line 91](tracing.py#L91)).
 - [`Tracer.finish`](tracing.py#L94-L97): only sampled spans are kept ([line 96](tracing.py#L96)).
-- [`critical_path`](tracing.py#L107-L129): the backwards walk. `_waited_on` picks the child that finished last before the cursor ([line 126](tracing.py#L126)) and moves the cursor to that child's start ([line 128](tracing.py#L128)).
-- [`TailSampler.keep`](tracing.py#L140-L144): errors and slow traces always, a fraction of the rest.
+- [`critical_path`](tracing.py#L107-L130): the backwards walk. `_waited_on` picks the child that finished last before the cursor ([line 127](tracing.py#L127)) and moves the cursor to that child's start ([line 129](tracing.py#L129)).
+- [`TailSampler.keep`](tracing.py#L141-L145): errors and slow traces always, a fraction of the rest.
 
 ## Run it
 

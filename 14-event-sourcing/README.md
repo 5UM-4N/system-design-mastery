@@ -28,8 +28,8 @@ All in [event_sourcing.py](event_sourcing.py):
 
 - [`EventStore.append`](event_sourcing.py#L42-L50): the concurrency check is [lines 45-47](event_sourcing.py#L45-L47). `expected_version=None` skips it, which exists only so the demo can show the race.
 - [`Account.apply`](event_sourcing.py#L64-L73): the fold. Every state change in the system is one of these branches.
-- [`Account.load`](event_sourcing.py#L76-L85): replay from the start or from a snapshot, optionally stopping at a version.
-- [`Account.withdraw`](event_sourcing.py#L87-L93): a command. It checks the rules against the loaded state, then appends with `expected_version=self.version`, so it fails if anyone else got there first.
+- [`Account.load`](event_sourcing.py#L76-L88): replay from the start or from a snapshot, optionally stopping at a version.
+- [`Account.withdraw`](event_sourcing.py#L90-L96): a command. It checks the rules against the loaded state, then appends with `expected_version=self.version`, so it fails if anyone else got there first.
 - `Event` is a frozen dataclass: trying to change one raises an error, and a test checks it.
 
 ## Run it
