@@ -35,9 +35,13 @@ def raw_key(url: str) -> str:
 
 @lru_cache(maxsize=100_000)  # the same URLs repeat constantly; parse each spelling once
 def normalized_key(url: str) -> str:
-    """Drop tracking parameters and sort the rest: same page, same key."""
+    """Drop tracking parameters and sort the rest: same page, same key.
+
+    keep_blank_values: `?download` is a real parameter. Dropping it would give that URL the
+    same key as the plain one, and the edge would serve one response for both."""
     parts = urlsplit(url)
-    query = sorted((k, v) for k, v in parse_qsl(parts.query) if k not in TRACKING_PARAMS)
+    query = sorted((k, v) for k, v in parse_qsl(parts.query, keep_blank_values=True)
+                   if k not in TRACKING_PARAMS)
     return f"{parts.scheme}://{parts.netloc}{parts.path}?{urlencode(query)}"
 
 

@@ -24,6 +24,11 @@ class CacheKeyTest(unittest.TestCase):
         self.assertNotEqual(normalized_key("https://s.example/p?lang=en"),
                             normalized_key("https://s.example/p?lang=fr"))
 
+    def test_a_parameter_without_a_value_still_matters(self) -> None:
+        # Regression test: blank values were dropped, so ?download and the plain URL shared a key.
+        self.assertNotEqual(normalized_key("https://s.example/file?download"),
+                            normalized_key("https://s.example/file"))
+
     def test_raw_key_keeps_every_spelling(self) -> None:
         self.assertNotEqual(raw_key("https://s.example/p?a=1&b=2"),
                             raw_key("https://s.example/p?b=2&a=1"))

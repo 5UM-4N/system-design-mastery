@@ -24,10 +24,10 @@ A **CDN** (content delivery network) runs caches, called **edges**, in many citi
 
 All in [cdn.py](cdn.py):
 
-- [`normalized_key`](cdn.py#L37-L41): strip tracking parameters, sort the rest, rebuild. `raw_key` is the naive version, kept so the demo can compare them.
-- [`Origin.fetch`](cdn.py#L54-L61): a matching `If-None-Match` gets a 304 and costs no body bytes ([line 59](cdn.py#L59)).
-- [`Edge.get`](cdn.py#L80-L98): the four outcomes in order: fresh HIT, STALE within the stale-while-revalidate window ([line 88](cdn.py#L88)), REVALIDATED (a 304) or MISS.
-- [`_refresh`](cdn.py#L100-L104): the conditional request ([line 102](cdn.py#L102)). Turn off `use_etags` and every refresh downloads the whole page again.
+- [`normalized_key`](cdn.py#L37-L45): strip tracking parameters, sort the rest, rebuild. `raw_key` is the naive version, kept so the demo can compare them.
+- [`Origin.fetch`](cdn.py#L58-L65): a matching `If-None-Match` gets a 304 and costs no body bytes ([line 63](cdn.py#L63)).
+- [`Edge.get`](cdn.py#L84-L102): the four outcomes in order: fresh HIT, STALE within the stale-while-revalidate window ([line 92](cdn.py#L92)), REVALIDATED (a 304) or MISS.
+- [`_refresh`](cdn.py#L104-L108): the conditional request ([line 106](cdn.py#L106)). Turn off `use_etags` and every refresh downloads the whole page again.
 
 ## Run it
 
