@@ -10,7 +10,7 @@
 - **Every number is real.** CI checks each README's output against a fresh run on Linux and Windows on every push, and on macOS daily. Nothing is typed by hand.
 - **Built for interviews.** 208 interview questions (8 per chapter), each with an answer hint and the follow-up you'll likely get next, plus 10 full mock interviews, a 104-question terminal quiz, a [4-week study plan](STUDY_PLAN.md) and the questions as [Anki flashcards](STUDY_PLAN.md#flashcards).
 - **Sourced.** Every claim about Redis, Stripe, Cassandra, AWS, Raft and the rest links to a primary source: official docs, the original paper, or the engineering blog.
-- **Tested.** 384 unit tests, including property tests ("a hash ring only moves keys to the new node") and chaos tests ("no two Raft nodes ever apply different commands").
+- **Tested.** 386 unit tests, including property tests ("a hash ring only moves keys to the new node") and chaos tests ("no two Raft nodes ever apply different commands").
 
 ## Start in 30 seconds
 
@@ -169,6 +169,7 @@ Questions, ideas or something you built on a chapter? Start a thread in [Discuss
   <a href="https://github.com/iyazici00"><img src="assets/contributors/iyazici00.svg" width="136" alt="isodev"></a>
   <a href="https://github.com/omkar31official-stack"><img src="assets/contributors/omkar31official-stack.svg" width="136" alt="Omkar Thakarkar"></a>
   <a href="https://github.com/MMH5429"><img src="assets/contributors/MMH5429.svg" width="136" alt="MMH5429"></a>
+  <a href="https://github.com/Tejaa11"><img src="assets/contributors/Tejaa11.svg" width="136" alt="Tejas Dadhich"></a>
 </p>
 
 If this repo helped a concept click, a star helps the next learner find it.
