@@ -72,7 +72,7 @@ class Forbidden(PermissionError):
 class DocumentAPI:
     """An in-memory document service. `check=False` is the bug: it trusts any logged-in user."""
 
-    def __init__(self, ids: CodeStrategy, check: bool = True, hide_existence: bool = True):
+    def __init__(self, ids: CodeStrategy, check: bool = True, hide_existence: bool = True) -> None:
         self._ids = ids
         self.check = check
         self.hide_existence = hide_existence
@@ -92,7 +92,7 @@ class DocumentAPI:
         return doc
 
     def create(self, user: User, title: str) -> str:
-        doc_id = self._ids.next_code(self._docs)  # type: ignore[arg-type]  # only keys are read
+        doc_id = self._ids.next_code(self._docs)  # it only needs the taken IDs
         self._docs[doc_id] = Document(doc_id, user.org, user.id, title)
         return doc_id
 
