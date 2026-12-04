@@ -31,6 +31,8 @@ No Python on this machine? Open the repo in your browser instead, with Python re
 
 Then run `cd 03-consistent-hashing && python demo.py` in its terminal.
 
+**Have an hour?** [START_HERE.md](START_HERE.md) is a guided first hour: four demos, and a question to answer before each one, so you find out what you actually expected.
+
 ## The chapters
 
 ### Part 1 · Handling traffic
