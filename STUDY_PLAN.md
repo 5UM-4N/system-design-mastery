@@ -60,6 +60,7 @@ Then review your [flashcards](#flashcards) for the day: about 10 minutes.
 - [ ] The other four mock interviews, now that you've run every chapter they use: [distributed cache](interviews/03-distributed-cache.md), [notification service](interviews/06-notification-service.md), [job scheduler](interviews/08-job-scheduler.md) and [coordination service](interviews/09-coordination-service.md).
 - [ ] [25 Authorization](25-authorization/): why a valid login isn't permission, and why random IDs hide data without protecting it.
 - [ ] [26 Capacity Estimation](26-capacity-estimation/): turning "100 million a month" into servers with Little's Law, and why latency bends near 100% busy. Every mock interview opens with an estimate, so read it before your next one. New chapters are added to this list as they're published.
+- [ ] [Design 04: news feed](designs/04-news-feed/): "design Twitter's timeline" run three ways, push, pull and the hybrid, on the same traffic. Change one constant and watch the cost move between writes and reads.
 - [ ] The full quiz, a few times: `python quiz.py` asks 10 random questions across all chapters.
 - [ ] The second challenge in every chapter where you only did one.
 - [ ] The night before your interview: [CHEATSHEET.md](CHEATSHEET.md).
