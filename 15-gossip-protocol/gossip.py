@@ -50,11 +50,6 @@ class Cluster:
         if size < 2 or not 1 <= fanout < size or not 0 <= loss < 1 or timeout < 1:
             raise ValueError("need size >= 2, 1 <= fanout < size, 0 <= loss < 1, timeout >= 1")
         self.nodes = [Node(i) for i in range(size)]
-        for node in self.nodes:
-            # Every node knows the membership, so it starts as if it heard from every peer at
-            # round 0. Otherwise a peer that died before its first heartbeat reached anyone
-            # would have no entry here and could never be suspected.
-            node.last_heard = {peer.id: 0 for peer in self.nodes if peer is not node}
         self.fanout = fanout
         self.loss = loss
         self.timeout = timeout
@@ -114,5 +109,8 @@ class Cluster:
     def suspects(self, observer: int) -> set[int]:
         """Peers whose heartbeat `observer` hasn't seen rise for more than `timeout` rounds."""
         node = self.nodes[observer]
-        return {peer for peer, heard in node.last_heard.items()
-                if peer != observer and self.round - heard > self.timeout}
+        # Every node knows the membership, so a peer it has never heard from counts as heard at
+        # round 0: one that died before its first heartbeat reached anyone is still suspected.
+        # Defaulting here, not filling last_heard up front, avoids a size x size table.
+        return {peer.id for peer in self.nodes if peer.id != observer
+                and self.round - node.last_heard.get(peer.id, 0) > self.timeout}

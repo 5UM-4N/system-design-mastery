@@ -28,9 +28,9 @@ A cluster of 5,000 nodes needs every node to know a few things: which nodes are 
 All in [gossip.py](gossip.py):
 
 - [`Node.merge`](gossip.py#L36-L44): higher version wins, and a tie goes to the larger value; a rising heartbeat records when that peer was last heard from.
-- [`tick`](gossip.py#L81-L94): every live node bumps its heartbeat, then gossips with random peers. All exchanges in a round use the views **as they were at the start of the round**, so news can't hop several times within one round. An earlier draft of this chapter forgot that and made gossip look faster than it really is.
-- [`_random_peers`](gossip.py#L96-L100): picks peers by index without building a list of everyone else, which would cost size × size per round. That's what made the 10,000-node run go from minutes to seconds.
-- [`suspects`](gossip.py#L114-L118): the timeout rule.
+- [`tick`](gossip.py#L76-L89): every live node bumps its heartbeat, then gossips with random peers. All exchanges in a round use the views **as they were at the start of the round**, so news can't hop several times within one round. An earlier draft of this chapter forgot that and made gossip look faster than it really is.
+- [`_random_peers`](gossip.py#L91-L95): picks peers by index without building a list of everyone else, which would cost size × size per round. That's what made the 10,000-node run go from minutes to seconds.
+- [`suspects`](gossip.py#L109-L116): the timeout rule.
 
 ## Run it
 
