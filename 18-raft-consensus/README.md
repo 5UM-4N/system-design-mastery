@@ -89,6 +89,31 @@ What each part shows:
 3. **A partition.** The cut-off leader accepted two writes but could never commit them (2 of 5 isn't a majority). After healing, they were discarded and every node agreed.
 4. **The chaos test.** 200 runs of random crashes, restarts, partitions and writes. With Raft's voting rule, no run ever had two nodes apply different commands at the same position. Without it, 190 of 200 did: a node with a stale log won an election and overwrote committed writes.
 
+## Predict, then run
+
+Change one line in [demo.py](demo.py), write down what you expect, then run it. Each answer quotes the real output, and CI re-runs every experiment, so the answers can't go stale.
+
+1. **`RUNS, STEPS = 5, 60`**: a small chaos test, the kind you might write first. Does it catch the broken voting rule?
+   <details><summary>Answer</summary>
+
+   <!-- predict: RUNS, STEPS = 200, 600 => RUNS, STEPS = 5, 60 -->
+   ```text
+   Raft: candidate's log must be current                0
+   ignore the logs when voting                          0
+   ```
+   No. Both rules pass, so this test can't tell a correct implementation from a broken one. The bug needs a particular sequence (a node misses writes, then wins an election) and 5 short runs rarely produce it. A green consensus test proves little unless you've seen it go red against a known bug, which is why this chapter runs the broken rule too.
+   </details>
+
+2. **`RUNS, STEPS = 200, 100`**: as many runs, each one sixth as long.
+   <details><summary>Answer</summary>
+
+   <!-- predict: RUNS, STEPS = 200, 600 => RUNS, STEPS = 200, 100 -->
+   ```text
+   ignore the logs when voting                         40
+   ```
+   40 unsafe runs instead of 190. Longer runs give crashes, restarts and partitions more chances to line up badly. Correct Raft stays at 0 either way: its safety doesn't depend on luck, only the broken rule's failure rate does.
+   </details>
+
 ## Trade-offs
 
 | | Raft (majority quorum) | Primary + async replica | Single node |
