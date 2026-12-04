@@ -43,7 +43,7 @@ Then review your [flashcards](#flashcards) for the day: about 10 minutes.
 - [ ] **Day 18: [14 Event Sourcing](14-event-sourcing/).** Rebuilding state from events, and how a version check stops two servers overdrawing an account.
 - [ ] **Day 19: [19 Database Replication](19-database-replication/).** Stale reads from replicas, and which confirmed writes async and semi-sync failover can lose.
 - [ ] **Day 20: [23 Stream Processing & Windowing](23-stream-windowing/).** Event time against arrival time, watermarks, and allowed lateness.
-- [ ] **Day 21: two mock interviews,** [Design nearby drivers](interviews/07-nearby-drivers.md) and [Design a chat app](interviews/10-chat-app.md). Do one in the morning and one later, each against the clock.
+- [ ] **Day 21: two mock interviews,** [Design nearby drivers](interviews/07-nearby-drivers.md) and [Design a chat app](interviews/10-chat-app.md). Do one in the morning and one later, each against the clock. Afterwards, run [Design 02: chat app](designs/02-chat-app/) to watch the chat answer's ordering, retries and delivery hold up under failures.
 
 ## Week 4: Coordinating many machines
 
