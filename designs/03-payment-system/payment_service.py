@@ -89,7 +89,8 @@ class PaymentService:
         self.timeout_means_failed = timeout_means_failed
         # 24 hours, the minimum Stripe documents for keeping its own keys.
         self._requests = IdempotencyStore(ttl_seconds=24 * 3600, clock=clock)
-        self.ledger = EventStore()  # one stream per payment
+        # One stream per payment, and one per refunded charge.
+        self.ledger = EventStore(kinds=("Requested", "Succeeded", "Failed", "Refunded"))
         self.jobs = Queue("charge-jobs", visibility_timeout, clock=clock)
         self.order_of: dict[str, str] = {}  # payment ID -> order
 
