@@ -78,6 +78,23 @@ RESULT: a crash before the ack meant 2 messages were delivered twice;
 
 Part 2 is the whole chapter in miniature. Worker A charged three cards but acked only one before crashing, so two messages came back and worker B received them again, each now on receive #2. Without a check, two customers are charged twice. When A woke up and tried to ack with receipt `r2`, it was refused, because B had taken that message with receipt `r4`.
 
+## Predict, then run
+
+Change one line in [demo.py](demo.py), write down what you expect, then run it. Each answer quotes the real output, and CI re-runs every experiment, so the answers can't go stale.
+
+1. **`TIMEOUT = 60.0`**: double the visibility timeout. Worker A still crashes at the start, and worker B still looks at t=31. How many cards get charged twice now?
+   <details><summary>Answer</summary>
+
+   <!-- predict: TIMEOUT = 30.0  # => TIMEOUT = 60.0  # -->
+   ```text
+   t=31: the other 0 became visible again. Worker B takes them:
+   t=40: worker A comes back and acks with its old receipt r2: accepted
+   Without an idempotency check: 0 cards charged twice. With one: 0.
+   t=183: 'pay ???' not received           queue 0, dead-letter 1
+   ```
+   None: at t=31 the messages are still hidden, so B gets nothing, and when A comes back at t=40 its receipt is still the latest, so its ack works. A longer timeout means fewer duplicates from slow workers. The price shows in part 3: work from a worker that really crashed now waits a full minute before anyone retries it, and the poison message takes 183 seconds to reach the dead-letter queue instead of 93. Set the timeout a little above the slowest normal processing time: shorter causes duplicates, longer delays recovery.
+   </details>
+
 ## Trade-offs
 
 | Delivery guarantee | What can happen | How you get it |
