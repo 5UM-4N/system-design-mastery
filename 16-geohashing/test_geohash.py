@@ -86,7 +86,7 @@ class GeoIndexTest(unittest.TestCase):
             lon = -74.00 + rng.uniform(-0.15, 0.15)
             points.append((str(n), lat, lon))
             index.add(str(n), lat, lon)
-        # Precision 5 cells around 40.7N are ~4.89 km tall and ~3.70 km wide.
+        # Precision 5 cells around 40.7N are about 4.89 km tall and 3.70 km wide.
         for _ in range(40):
             lat = 40.70 + rng.uniform(-0.12, 0.12)
             lon = -74.00 + rng.uniform(-0.12, 0.12)
@@ -99,15 +99,15 @@ class GeoIndexTest(unittest.TestCase):
             self.assertEqual(index.nearby(lat, lon, radius), exact)
 
     def test_radius_beyond_cell_limit_can_miss_points(self) -> None:
-        index = GeoIndex(6)  # ~0.61 km tall cells
+        index = GeoIndex(6)  # cells about 0.61 km tall
         origin_lat, origin_lon = 48.85, 2.35
-        far_lat = origin_lat + 0.015  # ~1.67 km north, more than two cells away
+        far_lat = origin_lat + 0.015  # about 1.67 km north, more than two cells away
         self.assertLess(haversine_km(origin_lat, origin_lon, far_lat, origin_lon), 2.0)
         index.add("two-cells-away", far_lat, origin_lon)
         self.assertEqual(index.nearby(origin_lat, origin_lon, 2.0), set())
 
     def test_nearby_handles_date_line_and_poles(self) -> None:
-        # Across the 180-degree meridian at precision 4 (~20 km x ~39 km cells).
+        # Across the 180-degree meridian at precision 4 (cells about 20 km x 39 km).
         dl_index = GeoIndex(4)
         dl_index.add("west-side", 0.0, -179.99)
         dl_index.add("east-side", 0.0, 179.99)
