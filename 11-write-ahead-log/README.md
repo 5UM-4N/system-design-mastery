@@ -79,6 +79,32 @@ What to notice:
 - **One flipped byte, two possible reactions.** A naive "stop at the first bad record and truncate" recovery would have silently deleted 6 good records after the damage. This store refuses to start instead and leaves the file untouched. That's a production outage instead of silent data loss, and a human can usually do better than either.
 - **Recovery time depends on the log, not the data.** 2,000 writes to only 50 keys meant replaying 2,000 records, about 104 KB of log, for a state that fits in a 1 KB snapshot. After the checkpoint, recovery replays nothing.
 
+## Predict, then run
+
+Change one line in [demo.py](demo.py), write down what you expect, then run it. Each answer quotes the real output, and CI re-runs every experiment, so the answers can't go stale.
+
+1. **`DAMAGED_BYTE = -1`**: the bad disk flips the *last* byte of the log instead of a byte in record 1. Does the store refuse to start again?
+   <details><summary>Answer</summary>
+
+   <!-- predict: DAMAGED_BYTE = 30  # => DAMAGED_BYTE = -1  # -->
+   ```text
+   exactly like a torn write: the store started with 6 of 7 records, and the last
+   like a torn write and was cut off: user:6, acknowledged, is gone; and a
+   ```
+   No, it starts, and an acknowledged write is gone. Damage at the very end of the log looks exactly like a crash mid-append, so recovery cuts it off as junk. From the bytes alone, the store can't tell "never finished" from "finished, then damaged". A checksum detects damage; it can't tell you what caused it. This is one reason real databases keep copies on other machines ([chapter 19](../19-database-replication/)): a single disk can't protect you from its own failures.
+   </details>
+
+2. **`WRITES, KEYS = 2_000, 2_000`**: every write goes to a different key. How big is the snapshot now, compared with the log?
+   <details><summary>Answer</summary>
+
+   <!-- predict: WRITES, KEYS = 2_000, 50  # => WRITES, KEYS = 2_000, 2_000  # -->
+   ```text
+   before checkpoint: log 117,780 bytes, recovery replays 2,000 records
+   after checkpoint:  snapshot 45,780 bytes, recovery replays 0 records, 2,000 keys
+   ```
+   The snapshot grows from 1,090 bytes to 45,780, because a snapshot holds the *data* and there are now 2,000 keys. The log barely changed: it holds the *history*, 2,000 writes either way. Checkpoints win biggest when the same keys are written over and over (counters, balances, sessions). Recovery still replays 0 records, but now it has to load a bigger snapshot.
+   </details>
+
 ## Trade-offs
 
 | | fsync every write | Group commit | No fsync |

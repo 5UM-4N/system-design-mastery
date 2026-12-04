@@ -74,6 +74,22 @@ What each part shows:
 - **Two nodes believed they were leader at the same time.** Node 2 (term 2) was cut off with one follower. It kept believing it led, because nothing told it otherwise, while the majority side elected node 4 in term 3. The protocol doesn't prevent that belief. It prevents node 2 from *achieving* anything with it, because node 2 can't get a majority to accept its decisions. When the network healed, node 2 saw term 3 and stepped down.
 - **Fixed timeouts deadlock the election.** In this simulation, nodes with identical timeouts become candidates in exactly the same tick, so 100 of 100 clusters never elected anyone. Real networks add small delays that would eventually break the tie, but slowly and unpredictably. Randomized timeouts elected a leader in 179 ms on average.
 
+## Predict, then run
+
+Change one line in [demo.py](demo.py), write down what you expect, then run it. Each answer quotes the real output, and CI re-runs every experiment, so the answers can't go stale.
+
+1. **`SIZE = 4`**: an even number of nodes. The partition now splits them 2 and 2. Who leads during the split?
+   <details><summary>Answer</summary>
+
+   <!-- predict: SIZE = 5 => SIZE = 4 -->
+   ```text
+   during: nodes that believe they lead: node 2 (term 2)
+   after healing: node 2 (term 7)
+   saw a higher term. Each side had 2 of 4 votes: neither could elect anyone.
+   ```
+   Nobody new. A majority of 4 is 3, and neither half has 3, so the side without the old leader keeps starting elections it can never win: its term climbs while it waits. The old leader still *believes* it leads, but it can't reach a majority either, so in a real system none of its writes could commit. A 4-node cluster survives only 1 failure, the same as 3 nodes, and it can split evenly. That's why consensus clusters use odd sizes: 3, 5 or 7.
+   </details>
+
 ## Trade-offs
 
 | Election timeout | Short | Long |
