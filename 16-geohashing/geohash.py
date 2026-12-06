@@ -56,10 +56,9 @@ def bounds(geohash: str) -> tuple[float, float, float, float]:
         raise ValueError("geohash must not be empty")
     lat_range, lon_range, use_lon = [-90.0, 90.0], [-180.0, 180.0], True
     for char in geohash:
-        try:
-            value = BASE32.index(char)
-        except ValueError:
-            raise ValueError(f"invalid geohash character {char!r}") from None
+        value = BASE32.find(char)
+        if value == -1:
+            raise ValueError(f"invalid geohash character {char!r} in {geohash!r}")
         for shift in range(4, -1, -1):
             span = lon_range if use_lon else lat_range
             middle = (span[0] + span[1]) / 2
