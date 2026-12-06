@@ -40,11 +40,19 @@ def normalized_key(url: str) -> str:
     keep_blank_values: `?download` is a real parameter. Dropping it would give that URL the
     same key as the plain one, and the edge would serve one response for both."""
     parts = urlsplit(url)
+    scheme = parts.scheme.lower()
+    host = (parts.hostname or "").lower()
+    port = parts.port
+    default_port = {"http": 80, "https": 443}.get(scheme)
+    if port is not None and port != default_port:
+        netloc = f"{host}:{port}"
+    else:
+        netloc = host
     # Sort by name only. sorted() is stable, so a repeated parameter keeps its values in the
     # order sent: ?sort=price&sort=date may be a different page from ?sort=date&sort=price.
     query = sorted(((k, v) for k, v in parse_qsl(parts.query, keep_blank_values=True)
                     if k not in TRACKING_PARAMS), key=lambda pair: pair[0])
-    return f"{parts.scheme}://{parts.netloc}{parts.path}?{urlencode(query)}"
+    return f"{scheme}://{netloc}{parts.path}?{urlencode(query)}"
 
 
 class Origin:
